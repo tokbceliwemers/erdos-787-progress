@@ -1676,6 +1676,10 @@ void verify_file(const string& path) {
             cerr << "FAIL: invalid/duplicate/unsorted elements at n=" << n << endl;
             exit(1);
         }
+        if (n > MAX_N) {
+            cerr << "FAIL: n=" << n << " exceeds MAX_N=" << MAX_N << "; use verify_witnesses_143.cpp for n > 128" << endl;
+            exit(1);
+        }
         Graph128 g2, g0;
         g2.build(A, sA, 2);
         g0.build(A, sA, 0);

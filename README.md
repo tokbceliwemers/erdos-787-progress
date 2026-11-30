@@ -55,9 +55,28 @@ A finite mixed-radix obstruction to parity-based merging is also machine-checked
 
 ## Visual Overview
 
+### Visual Explainer Guides (`code/generate_educational_figures.py`)
+
+![Primer: Sum-Avoidance and Doubling Breakdown](figures/primer_sum_avoiding_and_doubling.png)
+*Why $M(A_7)=2$ via pair-sum collisions, how `CS43` partitions $A_{43}$ into 6 cliques forcing $M(A_{43})=6$, and how doubling + `oddBlock` ($K_{16}$) breaks $k^2+k+1=57$ at $k=7$ ($n=59$).*
+
+![Ruzsa Multi-Scale Checkerboard D_d Explainer](figures/ruzsa_multiscale_checkerboard_explainer.png)
+*Why a single sphere fails ($M(S) \ge |S|/2^d$ across orthants), how multi-scale checkerboard $D_d$ halves coset overhead via norm-drop $\Delta=2$, and verified crossovers ($D_5$ at $L=37$ in Lean, tight $D_d$, and $E_8$).*
+
+![Post-Audit Asymptotic Landscape](figures/asymptotic_landscape_audit.png)
+*Post-audit asymptotic map contrasting Beker's unconditional IMRN 2026 lower bound ($1/68$), unverified/conditional exponent candidates ($1/44$, $1/36$, $1/13$), Green's $(\ln n)^2$ Cayley/$k$-configuration wall, and Ruzsa's $\exp(\sqrt{8\ln 2 \cdot \ln n})$ construction.*
+
+![Structural Barriers Guide](figures/structural_barriers_guide.png)
+*Four verified obstructions blocking closure: `SepRuzsa(2,8)` relation-quotient & cone-ray calibration, $L=17$ separator routing & $4^d$ dense-shell runs, the Lean $K=1, L=4$ mixed-radix parity counterexample (`18 ∉ host`), and dense 4-cycle energy vs. sparse reflection matchings.*
+
+![Empirical Frontier and Verification Architecture](figures/verification_and_horizon_map.png)
+*Certified bounds and conflict-graph edge density across $n = 1 \dots 143$, alongside the 6-stage verification pipeline.*
+
+### Comprehensive 3x3 Technical Atlas
+
 ![Erdős Problem #787 Visual Atlas](figures/erdos_787_all_figures.png)
 
-*Unified 3x3 atlas summarizing conflict topologies, exact $g(n)$ thresholds ($k \le 6$), the $k \ge 7$ breakdown of $k^2+k+1$, verified witnesses ($n \le 143$), $D_d$/$E_8$ crossovers, and the asymptotic corridor.*
+*Unified 3x3 atlas summarizing conflict topologies, exact $g(n)$ thresholds ($k \le 6$), the $k \ge 7$ breakdown of $k^2+k+1$, verified witnesses ($n \le 143$), $D_d$/$E_8$ crossovers, and the earlier asymptotic summary (see the post-audit asymptotic landscape figure above for unverified `1/44` vs. unconditional `1/68` distinction).*
 
 ---
 
@@ -98,8 +117,8 @@ python code/solve_k6_pos.py all_waves --save-certs data/k6_certs.jsonl.gz --drat
 - [problems/](problems/): Full specification of the open asymptotic problem ([asymptotic_problem.md](problems/asymptotic_problem.md)).
 - [proofs/](proofs/): 10 zero-`sorry` Pure Lean 4 standalone verification modules (`Lean 4.27`–`4.36+` compatible).
 - [data/](data/): Dual-verified exact witnesses for $n = 1..143$, complete `k = 6` exact integer Farkas certificate archive ([k6_farkas_certs.jsonl.gz](data/k6_farkas_certs.jsonl.gz), `1,645,192` certs), and [n100_bound_table.md](data/n100_bound_table.md).
-- [code/](code/): Strict-exact SAT+Farkas solvers (`solve_k6_pos.py`, `gordan_dll.cpp`, `k6_pos_solver.cpp`), witness verifier, and lattice executables.
-- [figures/](figures/): 9 updated publication figures plus the unified 3x3 visual atlas [figures/erdos_787_all_figures.png](figures/erdos_787_all_figures.png).
+- [code/](code/): Strict-exact SAT+Farkas solvers (`solve_k6_pos.py`, `gordan_dll.cpp`, `k6_pos_solver.cpp`), witness verifier, lattice executables, figure generator (`generate_educational_figures.py`), and 20 Python calibration/barrier verifiers.
+- [figures/](figures/): 5 illustrated conceptual guides ([primer_sum_avoiding_and_doubling.png](figures/primer_sum_avoiding_and_doubling.png), [ruzsa_multiscale_checkerboard_explainer.png](figures/ruzsa_multiscale_checkerboard_explainer.png), [asymptotic_landscape_audit.png](figures/asymptotic_landscape_audit.png), [structural_barriers_guide.png](figures/structural_barriers_guide.png), [verification_and_horizon_map.png](figures/verification_and_horizon_map.png)), plus the 9 original publication figures and unified 3x3 visual atlas [figures/erdos_787_all_figures.png](figures/erdos_787_all_figures.png).
 
 **Refined residual palette bound:** Applying the one-block triangle theorem to a forest-selected set $B$ shows that, if $N=|B|\ge4k^2$, its residual witness palette has $q\ge cN\log(2k)/k$. Thus a palette within a constant factor of this minimum forces $E_+(B)\ge N^3/(16Ck\log(2k))$ and a polynomial-BSG structured source subset; a palette larger by a polynomial factor either still yields such a subset or exports more colors to upper layers. The subset remains ambient-conflicted, so the global step is open ([paper/cross_layer_matching_rigidity.md](paper/cross_layer_matching_rigidity.md)).
 

@@ -324,13 +324,13 @@ All finite thresholds ($k = 1 \dots 4$), all 56 constructed witnesses ($A_3 \dot
 
 | Result / Theorem | Lean 4 Module | Key Identifier |
 | :--- | :--- | :--- |
-| **Sum-Avoidance Duality & Jump Discriminant** | [`Erdos787Standalone.lean`](../proofs/Erdos787Standalone.lean) | `isSumAvoiding_iff_independent`, `jump_point_odd_square` |
+| **Sum-Avoidance Duality & Jump Discriminant** | [`Erdos787Standalone.lean`](../proofs/Erdos787Standalone.lean) | `conflictAdj_symm`, `discriminant_jump_nat` |
 | **Exact Thresholds ($k = 1, 2, 3$)** | [`ThresholdsStandalone.lean`](../proofs/ThresholdsStandalone.lean) | `n_max_1_exact`, `n_max_2_exact`, `n_max_3_exact` |
 | **Exact Threshold ($k = 4$, Hinted-RUP + Farkas)** | [`Threshold45Standalone.lean`](../proofs/Threshold45Standalone.lean) | `n_max_4_exact` ($n_{\max}(4) = 21$) |
 | **Exact Witness Bounds (`A3..A51`)** | [`WitnessesStandalone.lean`](../proofs/WitnessesStandalone.lean) | `all_seven_witnesses_certified` |
 | **All 49 New Witnesses (`A52..A100`)** | [`NewWitnessesStandalone.lean`](../proofs/NewWitnessesStandalone.lean) | `all_49_new_witnesses_certified` |
 | **Infinite Doubling ($k \ge 6$) & $59 > 57$** | [`InfiniteFamilyStandalone.lean`](../proofs/InfiniteFamilyStandalone.lean) | `infinite_family_n_max_ge`, `k7_beats_projective_bound` |
-| **Spherical $K_4$-Freeness, $60^\circ$ Caps, & Radix Carries** | [`GeometryAndCarriesStandalone.lean`](../proofs/GeometryAndCarriesStandalone.lean) | `spherical_k4_freeness`, `directional_cap_sum_avoiding` |
+| **Spherical $K_4$-Freeness, $60^\circ$ Caps, & Radix Carries** | [`GeometryAndCarriesStandalone.lean`](../proofs/GeometryAndCarriesStandalone.lean) | `spherical_k4_freeness`, `directionalCapVec_sum_avoiding` |
 | **Single-Sphere Orthant Bound, Dyadic Cascades, Full $D_d$ Crossover & Quasipolynomial Scaling** | [`AsymptoticClosureStandalone.lean`](../proofs/AsymptoticClosureStandalone.lean) | `single_sphere_orthant_lower_bound`, `checkerboard_Dd_normSq_drop`, `dd_beats_quadratic_explicit`, `ruzsa_beats_quadratic_explicit`, `ruzsa_quasipolynomial_nat` |
 
 ---
