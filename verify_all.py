@@ -18,6 +18,7 @@ LEAN_MODULES = [
     "GeometryAndCarriesStandalone.lean",
     "AsymptoticClosureStandalone.lean",
     "MixedRadixParityCounterexampleStandalone.lean",
+    "RelationCalibrationStandalone.lean",
 ]
 
 AXIOM_PROBES = [
@@ -57,7 +58,7 @@ def audit_standard_axioms(output):
 def check_lean():
     if not shutil.which("lean"):
         raise RuntimeError("`lean` not found in PATH")
-    print("[1/5] Compiling all 9 Pure Lean 4 standalone modules and auditing axioms...")
+    print(f"[1/6] Compiling all {len(LEAN_MODULES)} Pure Lean 4 standalone modules and auditing axioms...")
     for mod in LEAN_MODULES:
         p = os.path.join(ROOT, "proofs", mod)
         txt = open(p, "r", encoding="utf-8").read()
@@ -68,7 +69,8 @@ def check_lean():
                 raise RuntimeError(f"Unexpected sorry in {mod}:{ln_no}")
             if "native_decide" in ln and "zero `native_decide`" not in ln:
                 raise RuntimeError(f"Unexpected native_decide in {mod}:{ln_no}")
-        run(["lean", p])
+        out = run(["lean", p])
+        audit_standard_axioms(out)
         print(f"  PASS proofs/{mod}")
 
     with tempfile.TemporaryDirectory() as tmp:
@@ -98,7 +100,7 @@ def check_lean():
 def check_witnesses():
     if not shutil.which("g++"):
         raise RuntimeError("`g++` not found in PATH")
-    print("[2/5] Compiling C++ dual-exact witness verifier and auditing n = 1..143...")
+    print("[2/6] Compiling C++ dual-exact witness verifier and auditing n = 1..143...")
     with tempfile.TemporaryDirectory() as tmp:
         exe = os.path.join(tmp, "verify_witnesses_143.exe" if os.name == "nt" else "verify_witnesses_143")
         src = os.path.join(ROOT, "code", "verify_witnesses_143.cpp")
@@ -119,7 +121,7 @@ def check_witnesses():
 def check_sat_farkas():
     if not shutil.which("g++"):
         raise RuntimeError("`g++` not found in PATH")
-    print("[3/5] Verifying k=4,5 exact SAT + integer Farkas + DRAT proof pipeline...")
+    print("[3/6] Verifying k=4,5 exact SAT + integer Farkas + DRAT proof pipeline...")
     lib_ext = ".dll" if platform.system().lower().startswith("win") else (".dylib" if platform.system().lower() == "darwin" else ".so")
     gordan_out = os.path.join(tempfile.gettempdir(), f"erdos787_gordan{lib_ext}")
     cmd = ["g++", "-O3", "-shared"]
@@ -153,7 +155,7 @@ def check_sat_farkas():
 def check_lattices():
     if not shutil.which("g++"):
         raise RuntimeError("`g++` not found in PATH")
-    print("[4/5] Compiling and running C++ lattice & finite template executables...")
+    print("[4/6] Compiling and running C++ lattice & finite template executables...")
     cpp_tests = [
         ("ruzsa_lattice_test.cpp", False),
         ("ruzsa_variants_test.cpp", False),
@@ -176,7 +178,7 @@ def check_lattices():
 
 
 def check_algebra():
-    print("[5/5] Verifying infinite doubling sequence and closed-form identities...")
+    print("[5/6] Verifying infinite doubling sequence and closed-form identities...")
     F = [
         -42, -26, -24, -22, -20, -18, -16, -14, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -2, -1, 0,
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 22, 24, 26, 42,
@@ -194,10 +196,19 @@ def check_algebra():
     print("  PASS algebraic jump identities and F_0..F_5 doubling sizes")
 
 
+def check_calibration():
+    print("[6/6] Running Ruzsa calibration barrier checks (quotient scaling, cone/Freiman, separators)...")
+    out = run([sys.executable, os.path.join(ROOT, "code", "verify_ruzsa_calibration.py")])
+    if "'zd_hosts': 7" not in out or "'dd_hosts': 3" not in out or "'layer_cut_cases': 5" not in out:
+        raise RuntimeError(f"Unexpected verify_ruzsa_calibration.py output:\n{out}")
+    print(f"  PASS code/verify_ruzsa_calibration.py -> {out}")
+
+
 if __name__ == "__main__":
     check_lean()
     check_witnesses()
     check_sat_farkas()
     check_lattices()
     check_algebra()
+    check_calibration()
     print("ALL PUBLISH PACKAGE VERIFICATIONS PASSED (EXIT 0).")

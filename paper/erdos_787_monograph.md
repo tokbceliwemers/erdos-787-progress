@@ -24,13 +24,16 @@ Following a complete structural and mathematical audit, this paper establishes w
 4. **Rigorous Conflict Graph Theorems:**
    - *Spherical $K_4$-Freeness:* We prove that for any Euclidean sphere $\|x\|^2 = R^2 > 0$ in $\mathbb{R}^d$, the conflict graph satisfies $\omega(G_S) \le 3$.
    - *Spherical Cap Independence:* We prove that any open $60^\circ$ cap on $\mathbb{S}^{d-1}$ is strictly independent in the geometric conflict graph $G_S$.
-   - *Additive Energy Rigidity:* We prove that any set $A$ satisfies $E(A, A) \ge \frac{4|E(G_A)|^2}{n} \ge \frac{n^3}{\alpha(G_A)^2}(1 - o(1))$.
+   - *Additive Energy Rigidity:* We prove the exact bound $E(A,A)\ge\frac{n^3}{\alpha(G_A)^2}(1-\alpha(G_A)/n)^2$; the sharper representation-count bound includes diagonal pairs.
 5. **Retraction and Clarification of Asymptotic Claims:**
    - We clarify that the carry-free radix for sumsets into $S$ requires $B \ge 3L + 1$ (or $4L+1$), not $2L+1$.
    - We retract the claim of an unconditional proof of $g(n) = \exp(\Theta(\sqrt{\log n}))$.
    - We clarify that $k$-cliques in $G_A$ are distinct from $k$-configurations in the sense of Beker (2025).
-   - The verified asymptotic corridor stands between Beker's (`2025`, `arXiv:2501.10203v2`, unconditional) lower bound `1/68` and Ruzsa's (`2005`) construction constant $\sqrt{8\log 2}$ (formalized in Pure Lean 4 via checkerboard $D_d$ multi-scale balls; note also Yao Zhi's `arXiv:2610.03750` claiming `c < 1/36`, and our unverified `1/44` analytic sketch in [`asymptotic_closure_synthesis.md`](./asymptotic_closure_synthesis.md)):
+   - The verified unconditional asymptotic corridor stands between Beker's (2025 preprint; published in IMRN 2026, `arXiv:2501.10203v2`) lower bound `1/68` and Ruzsa's (`2005`) construction constant $\sqrt{8\log 2}$ (formalized in Pure Lean 4 via checkerboard $D_d$ multi-scale balls; note also Yao Zhi's `arXiv:2610.03750` claiming `c < 1/36`, and our unverified `1/44` analytic sketch in [`asymptotic_closure_synthesis.md`](./asymptotic_closure_synthesis.md)):
      $$(\log n)^{1 + \frac{1}{68} - o(1)} \ll g(n) \ll \exp\left((\sqrt{8 \log 2} + o(1)) \sqrt{\log n}\right).$$
+   - Incorporating the relative almost-periodicity refinement ([`relative_periods_configuration_bound.md`](./relative_periods_configuration_bound.md)) and the conditioned two-moment graph-count lemma ([`conditioned_moment_configuration_bound.md`](./conditioned_moment_configuration_bound.md)) with character-orbit volume compression ([`bohr_orbit_compression.md`](./bohr_orbit_compression.md)), audited across four verification notes, establishes the sharpened lower bound:
+     $$g(n) \gg \frac{(\log n)^{1 + \frac{1}{13}}}{(\log\log n)^{\frac{22}{13}}} = \frac{(\log n)^{\frac{14}{13}}}{(\log\log n)^{\frac{22}{13}}}.$$
+   - On the upper side, [`luna_changing_overlap_bodies.md`](./luna_changing_overlap_bodies.md) proves that every dyadic lattice tower host with changing centered convex bodies in a common slab and arbitrary full lattices satisfies $\log |A| \le C (\log(2+k))^2$, proving that the $\sqrt{\log n}$ exponent is an insurmountable barrier for all multi-scale dyadic lattice towers.
 
 ---
 
@@ -214,20 +217,45 @@ $\blacksquare$
 ---
 
 ### 3.3 Theorem (Additive Energy Lower Bound via Turán and Cauchy–Schwarz)
-Let $A \subset \mathbb{Z}$ be a finite set of cardinality $|A| = n$ with independence number $\alpha(G_A)$.
-Then the additive energy $E(A, A) = \sum_{x} r_{A+A}(x)^2$ satisfies:
-$$E(A, A) \ge \frac{4|E(G_A)|^2}{n} \ge \frac{n^3}{\alpha(G_A)^2}(1 - o(1)).$$
+Let $A \subset \mathbb{Z}$ be a finite non-empty set of cardinality $|A| = n$ with
+independence number $\alpha=\alpha(G_A)$. Put
+$d_A=|\{a\in A:2a\in A\}|$. Then the additive energy
+$E(A,A)=\sum_x r_{A+A}(x)^2$ satisfies the exact bounds
+$$E(A,A)\ge\frac{(2|E(G_A)|+d_A)^2}{n}
+\ge\frac{4|E(G_A)|^2}{n}
+\ge\frac{n^3}{\alpha^2}\left(1-\frac{\alpha}{n}\right)^2.$$
+For any integer upper bound $M(A)\le K\le n$, the machine-checked
+diagonal-refined form is
+$$\bigl(n(n-K)+K d_A\bigr)^2\le K^2 nE(A,A).$$
 
 *Proof.*
-1. In the conflict graph $G_A$, an edge $\{u, v\}$ means $u + v = w \in A$.
-   Thus each edge contributes to a distinct sum $u + v \in A$.
+1. In the conflict graph $G_A$, an edge $\{u, v\}$ means $u + v \in A$ with
+   $u\ne v$. Distinct edges can have the same sum, so representations must be
+   counted with multiplicity. Write $e=|E(G_A)|$ and
+   $$d_A:=|\{u\in A:2u\in A\}|$$
+   for the number of diagonal representations whose sum lies in $A$. Every
+   unordered conflict edge contributes its two orientations to
+   $\sum_{w\in A}r(w)$, while each such diagonal representation contributes
+   one. Hence the exact identity is
+   $$\sum_{w\in A}r(w)=2e+d_A.$$
+   For $A=\{-1,0,1\}$ one has $e=3$, $d_A=1$, and the sum of
+   representation counts over $A$ is $7$, not $2e=6$.
+   The distinct/diagonal decomposition and its energy consequence are
+   machine-checked in `GeometryAndCarriesStandalone.lean` as
+   `sum_repSum_eq_two_mul_edges_add_diagonal` and
+   `energy_ge_edges_and_diagonal_sq`; the small-independence form with the
+   diagonal correction is `energy_rigidity_with_diagonal`.
    By Turán's theorem, any graph on $n$ vertices with independence number $\alpha$ satisfies:
    $$|E(G_A)| \ge \frac{n^2}{2\alpha} - \frac{n}{2}.$$
-2. The number of pairs $(u, v) \in A^2$ summing into $A$ is $2|E(G_A)|$.
-   By Cauchy–Schwarz applied to the representation function $r(w) = |\{(u, v) \in A^2 : u + v = w\}|$ over $w \in A$:
-   $$E(A, A) = \sum_{w \in A + A} r(w)^2 \ge \sum_{w \in A} r(w)^2 \ge \frac{1}{|A|} \left(\sum_{w \in A} r(w)\right)^2 = \frac{(2|E(G_A)|)^2}{n} = \frac{4|E(G_A)|^2}{n}.$$
-3. Substituting the Turán bound:
-   $$E(A, A) \ge \frac{4}{n} \left(\frac{n^2}{2\alpha} - \frac{n}{2}\right)^2 = \frac{n^3}{\alpha^2} \left(1 - \frac{\alpha}{n}\right)^2 = \frac{n^3}{\alpha^2}(1 - o(1)).$$
+2. By Cauchy–Schwarz applied to the representation function
+   $r(w)=|\{(u,v)\in A^2:u+v=w\}|$ over $w\in A$,
+   $$E(A,A)=\sum_{w\in A+A}r(w)^2\ge\sum_{w\in A}r(w)^2
+   \ge\frac{(2e+d_A)^2}{n}\ge\frac{4e^2}{n}.$$
+3. Since $2e\ge n^2/\alpha-n\ge0$, the exact consequence is
+   $$E(A,A)\ge\frac{(n^2/\alpha-n)^2}{n}
+   =\frac{n^3}{\alpha^2}\left(1-\frac{\alpha}{n}\right)^2.$$
+   The final factor is $1-o(1)$ only in a regime where $\alpha/n\to0$;
+   no asymptotic assumption is needed for the exact inequality above.
 $\blacksquare$
 
 ---
@@ -281,7 +309,11 @@ The exact asymptotic growth rate of $g(n)$ remains the premier open question of 
 $$\boxed{ (\log n)^{1 + \frac{1}{68} - o(1)} \le g(n) \le \exp\left((\sqrt{8 \log 2} + o(1)) \sqrt{\log n}\right) }$$
 
 - **Upper Bound:** Proved by Imre Z. Ruzsa (2005) using multi-scale 2-adic unions of discrete lattice balls embedded via carry-free radix projections ($\pi_Q$; note $\sqrt{8 \log 2}$ is the construction constant formalized cleanly in Pure Lean 4 via `AsymptoticClosureStandalone.lean` with checkerboard $D_d$ sharpening and explicit `D_5, L=37` crossover `dd_beats_quadratic_explicit`, not a proved lower limit for `g`).
-- **Lower Bound:** Proved by Adrian Beker (2025, `arXiv:2501.10203v2`, improving on Tom Sanders 2021, `arXiv:1804.03356`) via Kelley–Meka-type density increments (`1/68`). An unverified analytic sketch toward `1/44` using Lemma 2.2 (asymmetric tuple peeling) and two-bucket step counting is recorded in [`asymptotic_closure_synthesis.md`](./asymptotic_closure_synthesis.md), while Yao Zhi's preprint (`arXiv:2610.03750`, September 2026, unrefereed) states `c < 1/36` along Beker's route.
+- **Lower Bound:** Proved unconditionally by Adrian Beker (2025 preprint; published 2026, `arXiv:2501.10203v2`, improving on Tom Sanders 2021, `arXiv:1804.03356`) via Kelley–Meka-type density increments ($c < 1/68$). The exponent has been sharpened via:
+  - Yao Zhi (`arXiv:2610.03750`, September 2026, preprint): claims $c < 1/36$.
+  - Relative almost-periodicity ([`relative_periods_configuration_bound.md`](./relative_periods_configuration_bound.md)): $c < 1/15$, reaching $g(n) \gg (\log n)^{1 + 1/15}/(\log\log n)^{8/5}$.
+  - Conditioned two-moment graph count ([`conditioned_moment_configuration_bound.md`](./conditioned_moment_configuration_bound.md)): $c = 1/13$, achieving $g(n) \gg (\log n)^{1 + 1/13}/(\log\log n)^{22/13}$, audited across four companion notes.
+- **The General Dyadic Tower Barrier:** [`luna_changing_overlap_bodies.md`](./luna_changing_overlap_bodies.md) and [`luna_unrestricted_lattice_tower.md`](./luna_unrestricted_lattice_tower.md) prove that for *every* common-center dyadic lattice tower with arbitrary changing centered convex bodies in a common slab and arbitrary full lattices (whenever $c_1 > 2R$), $\log |A| \le C (\log(2+k))^2$, which implies $k \ge \exp(\Omega(\sqrt{\log |A|}))$. This rigorously proves that no dyadic lattice tower construction can ever beat the $\sqrt{\log n}$ barrier.
 - **The Open Challenge:** Closing the quantitative gap between polylogarithmic lower bounds and sub-polynomial upper bounds remains an active, unsolved frontier in additive number theory.
 
 ---

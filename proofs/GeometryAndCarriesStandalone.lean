@@ -22,7 +22,11 @@ underlying the asymptotic theory of Erdős Problem #787:
 4. **Integer Cauchy-Schwarz, Turán / Caro-Wei Rigidity, and Additive Energy Inequality**
    - List Cauchy-Schwarz `(∑ f(i))^2 ≤ n * ∑ f(i)^2`
    - Representation counts `repSum`, `repSumDistinct`, and additive energy `energy`
-   - `n * energy A ≥ (∑_{w ∈ A} repSum A w)^2` and `∑_{w ∈ A} repSumDistinct A w = 2 * numConflictEdges A`
+   - `n * energy A ≥ (∑_{w ∈ A} repSum A w)^2`,
+     `∑ repSumDistinct = 2 * numConflictEdges`, and the exact all-pairs identity
+     `∑ repSum = 2 * numConflictEdges + numDiagonalConflictPairs`, yielding
+     `energy_ge_edges_and_diagonal_sq` and the diagonal-refined Turán bound
+     `energy_rigidity_with_diagonal`
    - Turán / Caro-Wei conflict bound and combined small-α additive energy rigidity
 -/
 
@@ -1085,6 +1089,35 @@ private theorem sumNat_nodup_contains_single (s : Int) (W : List Int) (hW : W.No
   rw [hcongr, h]
   simp
 
+private theorem sumNat_nodup_eq_weight (s : Int) (W : List Int) (f : Int → Nat)
+    (hW : W.Nodup) :
+    sumNat (W.map fun w => ind (decide (s = w)) * f w) =
+      if W.contains s then f s else 0 := by
+  induction W with
+  | nil => simp [sumNat]
+  | cons w ws ih =>
+    rcases List.nodup_cons.mp hW with ⟨hnot, hws⟩
+    by_cases hsw : s = w
+    · subst w
+      have hzero :
+          sumNat (ws.map fun w => ind (decide (s = w)) * f w) = 0 := by
+        have hz :
+            sumNat (ws.map fun w => ind (decide (s = w)) * f w) =
+              sumNat (ws.map fun _ => 0) := by
+          apply sumNat_map_congr
+          intro w hw
+          have hs_ne : s ≠ w := fun h => hnot (h ▸ hw)
+          simp [ind, hs_ne]
+        rw [hz, sumNat_map_const]
+        simp
+      simp only [List.map_cons, sumNat]
+      rw [hzero]
+      simp [ind]
+    · have hfirst : ind (decide (s = w)) = 0 := by simp [ind, hsw]
+      simp only [List.map_cons, sumNat, hfirst, Nat.zero_mul, Nat.zero_add]
+      rw [ih hws]
+      simp [hsw]
+
 
 /-! ### Representation Counts, Additive Energy, and Conflict Edges -/
 
@@ -1101,6 +1134,11 @@ def repSumDistinctNat (A : List Int) (w : Int) : Nat :=
 
 def repSumDistinct (A : List Int) (w : Int) : Int :=
   (repSumDistinctNat A w : Int)
+
+/-- Number of diagonal ordered representations `(x, x)` whose sum lies in `A`.
+For a duplicate-free `A`, this is the number of `x ∈ A` with `2*x ∈ A`. -/
+def numDiagonalConflictPairs (A : List Int) : Nat :=
+  sumNat (A.map fun x => ind (A.contains (x + x)))
 
 /-- Additive energy `E(A, A) = #{(x1, x2, x3, x4) ∈ A^4 : x1 + x2 = x3 + x4}`. -/
 def energyNat (A : List Int) : Nat :=
@@ -1371,6 +1409,110 @@ theorem sum_repSumDistinct_int_eq_two_mul_edges (A : List Int) (hA : A.Nodup) :
     rfl
   rw [hsum, hnat, Int.natCast_mul]
   rfl
+
+/-- Exact representation count including the diagonal pairs `(x, x)`.
+For duplicate-free `A`, the total number of ordered representations of elements
+of `A` as sums of two elements of `A` is twice the conflict-edge count plus the
+number of diagonal representations. -/
+theorem sum_repSum_eq_two_mul_edges_add_diagonal (A : List Int) (hA : A.Nodup) :
+    sumNat (A.map (repSumNat A)) =
+      2 * numConflictEdges A + numDiagonalConflictPairs A := by
+  have h1 : sumNat (A.map (repSumNat A)) =
+      sumNat (A.map fun w => sumNat (A.map fun u =>
+        sumNat (A.map fun v => ind (decide (u + v = w))))) := by
+    apply sumNat_map_congr
+    intro w _
+    exact repSumNat_eq_ind A w
+  rw [h1]
+  rw [sumNat_swap A (fun w u =>
+    sumNat (A.map fun v => ind (decide (u + v = w)))) A]
+  have hswap : sumNat (A.map fun u =>
+      sumNat (A.map fun w => sumNat (A.map fun v => ind (decide (u + v = w))))) =
+      sumNat (A.map fun u =>
+        sumNat (A.map fun v => sumNat (A.map fun w => ind (decide (u + v = w))))) := by
+    apply sumNat_map_congr
+    intro u _
+    exact sumNat_swap A (fun w v => ind (decide (u + v = w))) A
+  rw [hswap]
+  have heval : sumNat (A.map fun u => sumNat (A.map fun v =>
+      sumNat (A.map fun w => ind (decide (u + v = w))))) =
+      sumNat (A.map fun u => sumNat (A.map fun v => ind (A.contains (u + v)))) := by
+    apply sumNat_map_congr
+    intro u _
+    apply sumNat_map_congr
+    intro v _
+    exact sumNat_nodup_contains_single (u + v) A hA
+  rw [heval]
+  have hsplit : sumNat (A.map fun u => sumNat (A.map fun v =>
+      ind (A.contains (u + v)))) =
+      sumNat (A.map fun u => sumNat (A.map fun v =>
+        ind (decide (u ≠ v) && A.contains (u + v)))) +
+      sumNat (A.map fun u => sumNat (A.map fun v =>
+        ind (decide (u = v) && A.contains (u + v)))) := by
+    rw [← sumNat_map_add]
+    apply sumNat_map_congr
+    intro u _
+    rw [← sumNat_map_add]
+    apply sumNat_map_congr
+    intro v _
+    by_cases huv : u = v <;> simp [huv, ind]
+  rw [hsplit]
+  have hdist : sumNat (A.map fun u => sumNat (A.map fun v =>
+      ind (decide (u ≠ v) && A.contains (u + v)))) = twoNumConflictEdges A := by
+    unfold twoNumConflictEdges
+    apply sumNat_map_congr
+    intro u _
+    rw [length_filter_eq_sumNat]
+  have hdiag : sumNat (A.map fun u => sumNat (A.map fun v =>
+      ind (decide (u = v) && A.contains (u + v)))) =
+      numDiagonalConflictPairs A := by
+    unfold numDiagonalConflictPairs
+    apply sumNat_map_congr
+    intro u hu
+    have hcongr : sumNat (A.map fun v =>
+        ind (decide (u = v) && A.contains (u + v))) =
+        sumNat (A.map fun v =>
+          ind (decide (u = v)) * ind (A.contains (u + v))) := by
+      apply sumNat_map_congr
+      intro v _
+      exact ind_and _ _
+    rw [hcongr]
+    have hcollapse := sumNat_nodup_eq_weight u A
+      (fun v => ind (A.contains (u + v))) hA
+    have hu_mem : A.contains u = true := by simp [hu]
+    rw [hcollapse, hu_mem]
+    rfl
+  rw [hdist, hdiag, twoNumConflictEdges_eq_two_mul]
+
+/-- Cauchy--Schwarz energy bound using the exact representation count,
+including diagonal pairs. -/
+theorem energy_ge_edges_and_diagonal_sq (A : List Int) (hA : A.Nodup) :
+    (2 * numConflictEdges A + numDiagonalConflictPairs A) ^ 2 ≤
+      A.length * energyNat A := by
+  have hcount := sum_repSum_eq_two_mul_edges_add_diagonal A hA
+  have hcast_count :
+      (sumNat (A.map (repSumNat A)) : Int) =
+        ((2 * numConflictEdges A + numDiagonalConflictPairs A : Nat) : Int) :=
+    congrArg Int.ofNat hcount
+  have hsum_rep : (sumNat (A.map (repSumNat A)) : Int) =
+      sumInt (A.map (repSum A)) := by
+    rw [← sumInt_map_ofNat (repSumNat A) A]
+    rfl
+  have hsum : sumInt (A.map (repSum A)) =
+      ((2 * numConflictEdges A + numDiagonalConflictPairs A : Nat) : Int) := by
+    calc
+      _ = (sumNat (A.map (repSumNat A)) : Int) := hsum_rep.symm
+      _ = _ := hcast_count
+  have henergy := energy_ineq_all A hA
+  rw [hsum] at henergy
+  unfold energy at henergy
+  have henergy_nat_mul :
+      (2 * numConflictEdges A + numDiagonalConflictPairs A) *
+        (2 * numConflictEdges A + numDiagonalConflictPairs A) ≤
+        A.length * energyNat A := by
+    apply Int.ofNat_le.mp
+    simpa [Int.natCast_add, Int.natCast_mul] using henergy
+  simpa [Nat.pow_two] using henergy_nat_mul
 
 /--
 Theorem 4.6 (Exact Identity When `A` Contains No Doubles `x + x`):
@@ -1815,5 +1957,59 @@ theorem energy_rigidity_from_small_alpha (A : List Int) (hA : A.Nodup) (K : Nat)
     rw [h2, h3]
   rw [h_rearrange1, h_rearrange2] at hedge_sq
   exact Nat.le_trans hedge_sq (Nat.mul_le_mul_left (K * K) hE_nat)
+
+/-- Exact small-independence energy bound retaining the diagonal
+representation count. This strengthens `energy_rigidity_from_small_alpha`:
+  `(n*(n-K) + K*d_A)^2 ≤ K^2 * n * E(A,A)`. -/
+theorem energy_rigidity_with_diagonal (A : List Int) (hA : A.Nodup) (K : Nat)
+    (_hK_le : K ≤ A.length)
+    (halpha : ∀ B : List Int, B.Nodup → (∀ b ∈ B, b ∈ A) →
+      IsSumAvoiding A B → B.length ≤ K) :
+    (A.length * (A.length - K) + K * numDiagonalConflictPairs A) *
+      (A.length * (A.length - K) + K * numDiagonalConflictPairs A) ≤
+      K * K * (A.length * energyNat A) := by
+  have htur := turan_conflict_bound A hA K halpha
+  have hedge : A.length * (A.length - K) ≤ 2 * K * numConflictEdges A := by
+    have hmul_sub : A.length * (A.length - K) =
+        A.length * A.length - K * A.length := by
+      rw [Nat.mul_sub_left_distrib, Nat.mul_comm A.length K]
+    have hmul_add : K * (2 * numConflictEdges A + A.length) =
+        2 * K * numConflictEdges A + K * A.length := by
+      rw [Nat.mul_add, Nat.mul_left_comm K 2 (numConflictEdges A),
+        ← Nat.mul_assoc 2 K (numConflictEdges A)]
+    omega
+  have hcombine : A.length * (A.length - K) +
+      K * numDiagonalConflictPairs A ≤
+      K * (2 * numConflictEdges A + numDiagonalConflictPairs A) := by
+    calc
+      _ ≤ 2 * K * numConflictEdges A + K * numDiagonalConflictPairs A :=
+        Nat.add_le_add_right hedge _
+      _ = K * (2 * numConflictEdges A + numDiagonalConflictPairs A) := by
+        rw [Nat.mul_add]
+        congr 1
+        calc
+          2 * K * numConflictEdges A = (K * 2) * numConflictEdges A := by
+            rw [Nat.mul_comm 2 K]
+          _ = K * (2 * numConflictEdges A) := by rw [Nat.mul_assoc]
+  have hcombine_sq :
+      (A.length * (A.length - K) + K * numDiagonalConflictPairs A) *
+        (A.length * (A.length - K) + K * numDiagonalConflictPairs A) ≤
+      (K * (2 * numConflictEdges A + numDiagonalConflictPairs A)) *
+        (K * (2 * numConflictEdges A + numDiagonalConflictPairs A)) :=
+    Nat.mul_le_mul hcombine hcombine
+  have henergy := energy_ge_edges_and_diagonal_sq A hA
+  have henergy_product :
+      (2 * numConflictEdges A + numDiagonalConflictPairs A) *
+        (2 * numConflictEdges A + numDiagonalConflictPairs A) ≤
+        A.length * energyNat A := by
+    simpa [Nat.pow_two] using henergy
+  have henergy_scaled := Nat.mul_le_mul_left (K * K) henergy_product
+  have hscale :
+      (K * (2 * numConflictEdges A + numDiagonalConflictPairs A)) *
+        (K * (2 * numConflictEdges A + numDiagonalConflictPairs A)) =
+      K * K * ((2 * numConflictEdges A + numDiagonalConflictPairs A) *
+        (2 * numConflictEdges A + numDiagonalConflictPairs A)) := by
+    simp [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+  exact Nat.le_trans hcombine_sq (hscale ▸ henergy_scaled)
 
 end Erdos787GeometryAndCarries
