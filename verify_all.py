@@ -43,16 +43,21 @@ def run(cmd, cwd=ROOT):
     return res.stdout.strip()
 
 
-def audit_standard_axioms(output):
+def audit_standard_axioms(output, require_lines=False):
     allowed = {"propext", "Classical.choice", "Quot.sound"}
+    seen_lines = 0
     for line in output.splitlines():
-        if "depends on axioms:" not in line:
-            continue
-        raw = line.split("depends on axioms:", 1)[1].strip().strip("[]")
-        dependencies = {axiom.strip() for axiom in raw.split(",") if axiom.strip()}
-        unexpected = dependencies - allowed
-        if unexpected:
-            raise RuntimeError(f"Non-standard axiom dependency: {line}")
+        if "depends on axioms:" in line:
+            seen_lines += 1
+            raw = line.split("depends on axioms:", 1)[1].strip().strip("[]")
+            dependencies = {axiom.strip() for axiom in raw.split(",") if axiom.strip()}
+            unexpected = dependencies - allowed
+            if unexpected:
+                raise RuntimeError(f"Non-standard axiom dependency: {line}")
+        elif "does not depend on any axioms" in line:
+            seen_lines += 1
+    if require_lines and seen_lines == 0:
+        raise RuntimeError("Axiom audit produced no #print axioms output.")
 
 
 def check_lean():
@@ -61,7 +66,8 @@ def check_lean():
     print(f"[1/6] Compiling all {len(LEAN_MODULES)} Pure Lean 4 standalone modules and auditing axioms...")
     for mod in LEAN_MODULES:
         p = os.path.join(ROOT, "proofs", mod)
-        txt = open(p, "r", encoding="utf-8").read()
+        with open(p, "r", encoding="utf-8") as f:
+            txt = f.read()
         for ln_no, ln in enumerate(txt.splitlines(), 1):
             if re.match(r"^\s*axiom\s+", ln):
                 raise RuntimeError(f"Unexpected axiom in {mod}:{ln_no}")
@@ -74,26 +80,31 @@ def check_lean():
         print(f"  PASS proofs/{mod}")
 
     with tempfile.TemporaryDirectory() as tmp:
-        src = open(os.path.join(ROOT, "proofs", "AsymptoticClosureStandalone.lean"), "r", encoding="utf-8").read()
+        with open(os.path.join(ROOT, "proofs", "AsymptoticClosureStandalone.lean"), "r", encoding="utf-8") as f:
+            src = f.read()
         probe = src + "\n" + "\n".join(f"#print axioms {thm}" for thm in AXIOM_PROBES) + "\n"
         probe_path = os.path.join(tmp, "audit_axioms.lean")
-        open(probe_path, "w", encoding="utf-8").write(probe)
+        with open(probe_path, "w", encoding="utf-8") as f:
+            f.write(probe)
         out = run(["lean", probe_path])
-        audit_standard_axioms(out)
+        audit_standard_axioms(out, require_lines=True)
         print("  PASS axiom audit (only [propext, Classical.choice, Quot.sound])")
 
     with tempfile.TemporaryDirectory() as tmp:
         src = os.path.join(ROOT, "proofs", "MixedRadixParityCounterexampleStandalone.lean")
-        probe = open(src, "r", encoding="utf-8").read() + "\n" + "\n".join(
+        with open(src, "r", encoding="utf-8") as f:
+            src_txt = f.read()
+        probe = src_txt + "\n" + "\n".join(
             [
                 "#print axioms Erdos787MixedRadixCounterexample.pair_values_are_distinct_and_in_host",
                 "#print axioms Erdos787MixedRadixCounterexample.pair_sum_is_not_in_any_layer",
             ]
         ) + "\n"
         probe_path = os.path.join(tmp, "audit_mixed_radix_axioms.lean")
-        open(probe_path, "w", encoding="utf-8").write(probe)
+        with open(probe_path, "w", encoding="utf-8") as f:
+            f.write(probe)
         out = run(["lean", probe_path])
-        audit_standard_axioms(out)
+        audit_standard_axioms(out, require_lines=True)
         print("  PASS mixed-radix counterexample axiom audit")
 
 
@@ -109,9 +120,11 @@ def check_witnesses():
         print(" ", run([exe, os.path.join(ROOT, "data", "verified_100_143.txt"), "1"]))
         # Negative / tamper test: mutate alpha on a witness row and confirm verifier fails
         tampered = os.path.join(tmp, "tampered_witness.txt")
-        first_row = open(os.path.join(ROOT, "data", "verified_100_143.txt"), "r", encoding="utf-8").readline().split()
+        with open(os.path.join(ROOT, "data", "verified_100_143.txt"), "r", encoding="utf-8") as f:
+            first_row = f.readline().split()
         first_row[1] = str(int(first_row[1]) - 1)
-        open(tampered, "w", encoding="utf-8").write(" ".join(first_row) + "\n")
+        with open(tampered, "w", encoding="utf-8") as f:
+            f.write(" ".join(first_row) + "\n")
         res = subprocess.run([exe, tampered, "1"], cwd=ROOT, text=True, capture_output=True)
         if res.returncode == 0:
             raise RuntimeError("Witness verifier failed negative control (accepted tampered witness)!")

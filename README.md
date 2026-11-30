@@ -107,7 +107,7 @@ python code/solve_k6_pos.py --verify-certs k6_all_certs.jsonl
 Or with optional per-subcase PySAT `cd195` DRAT proof logging:
 
 ```bash
-python code/solve_k6_pos.py all_waves --save-certs data/k6_certs.jsonl.gz --drat-dir tmp/k6_drat
+python code/solve_k6_pos.py all_waves --save-certs tmp/k6_farkas_certs.jsonl.gz --drat-dir tmp/k6_drat
 ```
 
 ## Directory Layout

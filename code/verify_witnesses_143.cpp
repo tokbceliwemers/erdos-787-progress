@@ -221,13 +221,16 @@ int main(int argc, char** argv) {
     while (getline(fin, line)) {
         if (line.empty()) continue;
         istringstream iss(line);
-        int n, alpha, col3;
+        int n = 0, alpha = 0, col3 = 0;
         string tag;
-        iss >> n >> alpha >> col3 >> tag;
+        if (!(iss >> n >> alpha >> col3 >> tag) || n <= 0 || n > MAX_N) {
+            cerr << "Malformed header or invalid n in witness row\n";
+            return 1;
+        }
         vector<int64_t> A;
         int64_t x;
         while (iss >> x) A.push_back(x);
-        if ((int)A.size() != n || n > MAX_N) {
+        if ((int)A.size() != n) {
             cerr << "Size error at n=" << n << " got=" << A.size() << "\n";
             return 1;
         }
@@ -246,6 +249,10 @@ int main(int argc, char** argv) {
             return 1;
         }
         rows++;
+    }
+    if (rows == 0) {
+        cerr << "No witness rows found in " << argv[1] << "\n";
+        return 1;
     }
     cout << "DUAL_VERIFIED file=" << argv[1] << " rows=" << rows << " PASS\n";
     return 0;

@@ -12,12 +12,15 @@ struct Triple {
 
 static bool verify_integer_core(int m, const vector<Triple>& eqs, const vector<int>& sub,
                                 const vector<int64_t>& Y) {
+    if (m <= 0 || m > 64 || sub.size() != Y.size() || sub.empty()) return false;
     __int128 col_sum[64];
     for (int t = 0; t < m; ++t) col_sum[t] = 0;
     for (size_t idx = 0; idx < sub.size(); ++idx) {
         int64_t y = Y[idx];
         if (y == 0) continue;
+        if (sub[idx] < 0 || (size_t)sub[idx] >= eqs.size()) return false;
         const Triple& tr = eqs[sub[idx]];
+        if (tr.i < 0 || tr.j <= tr.i || tr.l <= tr.j || tr.l >= m) return false;
         for (int t = 0; t <= tr.i; ++t) col_sum[t] += y;
         for (int t = tr.j + 1; t <= tr.l; ++t) col_sum[t] -= y;
     }
@@ -53,6 +56,7 @@ static bool try_extract_exact_Y(int m, const vector<Triple>& eqs, const vector<i
         int64_t p0 = 0, q0 = 1, p1 = 1, q1 = 0;
         long double rem = ax;
         for (int it = 0; it < 40; ++it) {
+            if (rem > 1e18L) break;
             int64_t a = (int64_t)floorl(rem + 1e-14L);
             if (q1 > 0 && a > (max_den - q0) / q1) {
                 int64_t k = (max_den - q0) / q1;
@@ -78,6 +82,7 @@ static bool try_extract_exact_Y(int m, const vector<Triple>& eqs, const vector<i
     __int128 common = 1;
     for (int q = 0; q < r; ++q) {
         approx_frac(yn[q], 100000, nums[q], dens[q]);
+        if (dens[q] <= 0) return false;
         if (nums[q] != 0) {
             int64_t g = std::gcd((int64_t)common, dens[q]);
             common = (common / g) * dens[q];
@@ -186,11 +191,13 @@ static int simplex_gordan(int m, const vector<Triple>& eqs, const vector<int>& s
 extern "C" {
 GORDAN_EXPORT int find_minimal_core_exact(int m, int r, const int* triples_flat,
                                           int* out_core_indices, int64_t* out_Y) {
-    if (r <= 0 || m <= 0 || m > 64) return 0;
+    if (r <= 0 || m <= 0 || m > 64 || !triples_flat || !out_core_indices) return 0;
     vector<Triple> eqs(r);
     vector<int> active(r);
     for (int q = 0; q < r; ++q) {
-        eqs[q] = {triples_flat[3 * q], triples_flat[3 * q + 1], triples_flat[3 * q + 2]};
+        Triple tr{triples_flat[3 * q], triples_flat[3 * q + 1], triples_flat[3 * q + 2]};
+        if (tr.i < 0 || tr.j <= tr.i || tr.l <= tr.j || tr.l >= m) return 0;
+        eqs[q] = tr;
         active[q] = q;
     }
     vector<long double> y;

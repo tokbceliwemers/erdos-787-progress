@@ -18,7 +18,10 @@ static void gen_ball_rec(int idx, int d, int64_t rem, vector<int64_t>& cur, vect
         if (!D_d || (sum_par & 1) == 0) out.push_back({cur});
         return;
     }
+    if (rem < 0) return;
     int64_t maxd = (int64_t)floor(sqrt((double)rem));
+    while ((maxd + 1) * (maxd + 1) <= rem) ++maxd;
+    while (maxd * maxd > rem) --maxd;
     for (int64_t delta = -maxd; delta <= maxd; ++delta) {
         cur[idx] = delta;
         gen_ball_rec(idx + 1, d, rem - delta * delta, cur, out, D_d, sum_par ^ (int)(llabs(delta) & 1));
@@ -61,6 +64,7 @@ static void expand(const vector<vector<uint64_t>>& adj, vector<int> R, int cur, 
 
 static int exact_alpha(const vector<Vec>& pts) {
     int n = (int)pts.size();
+    if (n == 0) return 0;
     set<Vec> S(pts.begin(), pts.end());
     int words = (n + 63) / 64;
     vector<vector<uint64_t>> comp(n, vector<uint64_t>(words, 0));

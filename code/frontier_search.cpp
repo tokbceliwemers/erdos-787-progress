@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cstdint>
 #include <cstring>
@@ -92,6 +93,10 @@ struct Graph128 {
     uint64_t nodes_visited = 0;
 
     void build(const vector<int64_t>& A, TinySet& sA, int order_mode = 2) {
+        if ((int)A.size() > MAX_N) {
+            cerr << "FAIL: A.size()=" << A.size() << " exceeds MAX_N=" << MAX_N << endl;
+            exit(1);
+        }
         n = (int)A.size();
         sA.clear();
         for (int i = 0; i < n; ++i) {
@@ -852,7 +857,8 @@ void run_algebraic_sweep(int n_min, int n_max, const string& out_path) {
 
     cout << "Generated " << cands.size() << " candidate sets. Evaluating in parallel..." << endl;
 
-    vector<int> global_best_alpha(MAX_N + 1, 999999);
+    vector<atomic<int>> global_best_alpha(MAX_N + 1);
+    for (int i = 0; i <= MAX_N; ++i) global_best_alpha[i].store(999999, memory_order_relaxed);
     vector<vector<int64_t>> global_best_A(MAX_N + 1);
     vector<string> global_best_method(MAX_N + 1);
 
@@ -863,9 +869,7 @@ void run_algebraic_sweep(int n_min, int n_max, const string& out_path) {
         #pragma omp for schedule(dynamic, 32)
         for (int idx = 0; idx < (int)cands.size(); ++idx) {
             int n = (int)cands[idx].A.size();
-            int cur_best;
-            #pragma omp atomic read
-            cur_best = global_best_alpha[n];
+            int cur_best = global_best_alpha[n].load(memory_order_relaxed);
 
             g.build(cands[idx].A, sA, 2);
             if (cur_best < 999999) {
@@ -875,8 +879,8 @@ void run_algebraic_sweep(int n_min, int n_max, const string& out_path) {
             int a = g.exact_alpha();
             #pragma omp critical
             {
-                if (a < global_best_alpha[n]) {
-                    global_best_alpha[n] = a;
+                if (a < global_best_alpha[n].load(memory_order_relaxed)) {
+                    global_best_alpha[n].store(a, memory_order_relaxed);
                     global_best_A[n] = cands[idx].A;
                     global_best_method[n] = cands[idx].name;
                 }
@@ -887,9 +891,9 @@ void run_algebraic_sweep(int n_min, int n_max, const string& out_path) {
     // Downward 1-element deletion pass (propagates odd winners like n=55, 65, 79, 89, 95, 101 -> even n!)
     for (int pass = 0; pass < 3; ++pass) {
         for (int n = n_gen_max; n >= n_min + 1; --n) {
-            if (global_best_alpha[n] >= 999999) continue;
+            if (global_best_alpha[n].load(memory_order_relaxed) >= 999999) continue;
             const auto& cur = global_best_A[n];
-            int cur_b = global_best_alpha[n - 1];
+            atomic<int> cur_b{global_best_alpha[n - 1].load(memory_order_relaxed)};
             vector<int64_t> best_sub_A;
             #pragma omp parallel
             {
@@ -901,9 +905,7 @@ void run_algebraic_sweep(int n_min, int n_max, const string& out_path) {
                     cand.reserve(n - 1);
                     for (int j = 0; j < n; ++j) if (j != rem) cand.push_back(cur[j]);
                     lg.build(cand, lsA, 2);
-                    int b;
-                    #pragma omp atomic read
-                    b = cur_b;
+                    int b = cur_b.load(memory_order_relaxed);
                     if (b < 999999) {
                         if (lg.edges_G < turan_min_edges(n - 1, b - 1)) continue;
                         if (lg.has_indep_ge(b)) continue;
@@ -911,15 +913,15 @@ void run_algebraic_sweep(int n_min, int n_max, const string& out_path) {
                     int a = lg.exact_alpha();
                     #pragma omp critical
                     {
-                        if (a < cur_b) {
-                            cur_b = a;
+                        if (a < cur_b.load(memory_order_relaxed)) {
+                            cur_b.store(a, memory_order_relaxed);
                             best_sub_A = cand;
                         }
                     }
                 }
             }
             if (!best_sub_A.empty()) {
-                global_best_alpha[n - 1] = cur_b;
+                global_best_alpha[n - 1].store(cur_b.load(memory_order_relaxed), memory_order_relaxed);
                 global_best_A[n - 1] = best_sub_A;
                 global_best_method[n - 1] = "del_from_" + to_string(n);
             }
@@ -929,10 +931,10 @@ void run_algebraic_sweep(int n_min, int n_max, const string& out_path) {
     // Upward 1-element addition pass (tries adding elements in [-150, 150] or hot sums to best[n-1])
     for (int pass = 0; pass < 2; ++pass) {
         for (int n = n_min; n <= n_max - 1; ++n) {
-            if (global_best_alpha[n] >= 999999) continue;
+            if (global_best_alpha[n].load(memory_order_relaxed) >= 999999) continue;
             const auto& cur = global_best_A[n];
-            int cur_b = global_best_alpha[n + 1];
-            if (cur_b <= global_best_alpha[n]) continue;
+            atomic<int> cur_b{global_best_alpha[n + 1].load(memory_order_relaxed)};
+            if (cur_b.load(memory_order_relaxed) <= global_best_alpha[n].load(memory_order_relaxed)) continue;
             int64_t lim = 120;
             for (int64_t x : cur) lim = max(lim, min<int64_t>(200, llabs(x) + 20));
             vector<int64_t> best_sup_A;
@@ -947,9 +949,7 @@ void run_algebraic_sweep(int n_min, int n_max, const string& out_path) {
                     cand.push_back(add_v);
                     sort(cand.begin(), cand.end());
                     lg.build(cand, lsA, 2);
-                    int b;
-                    #pragma omp atomic read
-                    b = cur_b;
+                    int b = cur_b.load(memory_order_relaxed);
                     if (b < 999999) {
                         if (lg.edges_G < turan_min_edges(n + 1, b - 1)) continue;
                         if (lg.has_indep_ge(b)) continue;
@@ -957,15 +957,15 @@ void run_algebraic_sweep(int n_min, int n_max, const string& out_path) {
                     int a = lg.exact_alpha();
                     #pragma omp critical
                     {
-                        if (a < cur_b) {
-                            cur_b = a;
+                        if (a < cur_b.load(memory_order_relaxed)) {
+                            cur_b.store(a, memory_order_relaxed);
                             best_sup_A = cand;
                         }
                     }
                 }
             }
             if (!best_sup_A.empty()) {
-                global_best_alpha[n + 1] = cur_b;
+                global_best_alpha[n + 1].store(cur_b.load(memory_order_relaxed), memory_order_relaxed);
                 global_best_A[n + 1] = best_sup_A;
                 global_best_method[n + 1] = "add_from_" + to_string(n);
             }
@@ -976,10 +976,11 @@ void run_algebraic_sweep(int n_min, int n_max, const string& out_path) {
     cout << "\nAlgebraic Sweep Best Results (" << fixed << setprecision(2) << elapsed << " s):" << endl;
     ofstream fout(out_path);
     for (int n = n_min; n <= n_max; ++n) {
-        if (global_best_alpha[n] < 999999) {
-            cout << "  n=" << setw(3) << n << " | alpha=" << setw(2) << global_best_alpha[n]
+        int ba = global_best_alpha[n].load(memory_order_relaxed);
+        if (ba < 999999) {
+            cout << "  n=" << setw(3) << n << " | alpha=" << setw(2) << ba
                  << " | method=" << global_best_method[n] << endl;
-            fout << n << " " << global_best_alpha[n] << " " << global_best_method[n];
+            fout << n << " " << ba << " " << global_best_method[n];
             for (int64_t x : global_best_A[n]) fout << " " << x;
             fout << "\n";
         }
@@ -1008,14 +1009,16 @@ struct SearchResult {
 SearchResult run_sa_search(const SearchConfig& cfg, const vector<vector<int64_t>>& initial_seeds) {
     SearchResult res;
     int n = cfg.n;
+    if (n <= 0 || n > MAX_N || cfg.U <= 0) return res;
     bool is_sym = (cfg.mode == 1);
     bool sym_zero = (n % 2 == 1);
     int m = is_sym ? (n / 2) : n;
+    if (m <= 0) return res;
 
     auto t_start = chrono::steady_clock::now();
-    volatile bool global_found = false;
-    int global_best_alpha = 999999;
-    uint64_t global_best_count = UINT64_MAX;
+    atomic<bool> global_found{false};
+    atomic<int> global_best_alpha{999999};
+    atomic<uint64_t> global_best_count{UINT64_MAX};
     vector<int64_t> global_best_A;
 
     #pragma omp parallel
@@ -1160,7 +1163,7 @@ SearchResult run_sa_search(const SearchConfig& cfg, const vector<vector<int64_t>
         };
 
         int restart = 0;
-        while (!global_found) {
+        while (!global_found.load(memory_order_relaxed)) {
             auto now = chrono::steady_clock::now();
             if (chrono::duration<double>(now - t_start).count() >= cfg.seconds) break;
 
@@ -1171,14 +1174,17 @@ SearchResult run_sa_search(const SearchConfig& cfg, const vector<vector<int64_t>
             vector<int64_t> cur_A, cur_hot_sums;
             eval_state(cur_state, 999999, cur_alpha, cur_cnt, cur_samples, cur_A, cur_hot_sums);
 
-            if (cur_alpha <= cfg.target_alpha || cur_alpha < global_best_alpha ||
-                (cur_alpha == global_best_alpha && cur_cnt < global_best_count)) {
+            int gba0 = global_best_alpha.load(memory_order_relaxed);
+            uint64_t gbc0 = global_best_count.load(memory_order_relaxed);
+            if (cur_alpha <= cfg.target_alpha || cur_alpha < gba0 ||
+                (cur_alpha == gba0 && cur_cnt < gbc0)) {
                 #pragma omp critical
                 {
-                    if (cur_alpha < global_best_alpha ||
-                        (cur_alpha == global_best_alpha && cur_cnt < global_best_count)) {
-                        global_best_alpha = cur_alpha;
-                        global_best_count = cur_cnt;
+                    int cur_gba = global_best_alpha.load(memory_order_relaxed);
+                    uint64_t cur_gbc = global_best_count.load(memory_order_relaxed);
+                    if (cur_alpha < cur_gba || (cur_alpha == cur_gba && cur_cnt < cur_gbc)) {
+                        global_best_alpha.store(cur_alpha, memory_order_relaxed);
+                        global_best_count.store(cur_cnt, memory_order_relaxed);
                         global_best_A = cur_A;
                         if (!cfg.quiet) {
                             cout << "[T" << tid << "] Init best: alpha=" << cur_alpha
@@ -1186,17 +1192,17 @@ SearchResult run_sa_search(const SearchConfig& cfg, const vector<vector<int64_t>
                         }
                     }
                     if (cur_alpha <= cfg.target_alpha) {
-                        global_found = true;
+                        global_found.store(true, memory_order_relaxed);
                     }
                 }
-                if (global_found) break;
+                if (global_found.load(memory_order_relaxed)) break;
             }
 
             long long no_improve = 0;
             long long max_no_improve = (n <= 60) ? 20000 : 8000;
             long long iter = 0;
 
-            while (!global_found && no_improve < max_no_improve) {
+            while (!global_found.load(memory_order_relaxed) && no_improve < max_no_improve) {
                 iter++;
                 no_improve++;
                 if ((iter & 255) == 0) {
@@ -1308,14 +1314,17 @@ SearchResult run_sa_search(const SearchConfig& cfg, const vector<vector<int64_t>
 
                     if (improved_local) no_improve = 0;
 
-                    if (cur_alpha <= cfg.target_alpha || cur_alpha < global_best_alpha ||
-                        (cur_alpha == global_best_alpha && cur_cnt < global_best_count)) {
+                    int gba1 = global_best_alpha.load(memory_order_relaxed);
+                    uint64_t gbc1 = global_best_count.load(memory_order_relaxed);
+                    if (cur_alpha <= cfg.target_alpha || cur_alpha < gba1 ||
+                        (cur_alpha == gba1 && cur_cnt < gbc1)) {
                         #pragma omp critical
                         {
-                            if (cur_alpha < global_best_alpha ||
-                                (cur_alpha == global_best_alpha && cur_cnt < global_best_count)) {
-                                global_best_alpha = cur_alpha;
-                                global_best_count = cur_cnt;
+                            int cur_gba = global_best_alpha.load(memory_order_relaxed);
+                            uint64_t cur_gbc = global_best_count.load(memory_order_relaxed);
+                            if (cur_alpha < cur_gba || (cur_alpha == cur_gba && cur_cnt < cur_gbc)) {
+                                global_best_alpha.store(cur_alpha, memory_order_relaxed);
+                                global_best_count.store(cur_cnt, memory_order_relaxed);
                                 global_best_A = cur_A;
                                 if (!cfg.quiet) {
                                     cout << "[T" << tid << " iter=" << iter << "] Best: alpha=" << cur_alpha
@@ -1323,7 +1332,7 @@ SearchResult run_sa_search(const SearchConfig& cfg, const vector<vector<int64_t>
                                 }
                             }
                             if (cur_alpha <= cfg.target_alpha) {
-                                global_found = true;
+                                global_found.store(true, memory_order_relaxed);
                             }
                         }
                     }
@@ -1332,9 +1341,9 @@ SearchResult run_sa_search(const SearchConfig& cfg, const vector<vector<int64_t>
         }
     }
 
-    res.found_target = global_found;
-    res.best_alpha = global_best_alpha;
-    res.best_count = global_best_count;
+    res.found_target = global_found.load(memory_order_relaxed);
+    res.best_alpha = global_best_alpha.load(memory_order_relaxed);
+    res.best_count = global_best_count.load(memory_order_relaxed);
     res.best_A = global_best_A;
     return res;
 }
@@ -1490,13 +1499,17 @@ void run_batch_optimize(const string& seed_file, const string& out_file, int sec
     // Load sweep results
     {
         ifstream fin(seed_file);
+        if (!fin) {
+            cerr << "FAIL: cannot open seed file: " << seed_file << endl;
+            exit(1);
+        }
         string line;
         while (getline(fin, line)) {
             if (line.empty()) continue;
             istringstream iss(line);
-            int n, a;
+            int n = 0, a = 0;
             string m;
-            iss >> n >> a >> m;
+            if (!(iss >> n >> a >> m) || n <= 0 || n > MAX_N) continue;
             vector<int64_t> A;
             int64_t v;
             while (iss >> v) A.push_back(v);
@@ -1509,14 +1522,13 @@ void run_batch_optimize(const string& seed_file, const string& out_file, int sec
         }
     }
 
-    TinySet sA;
     // Propagate deletions/additions before SA
     for (int pass = 0; pass < 2; ++pass) {
         for (int n = 100; n >= 53; --n) {
             if (!best_A.count(n)) continue;
             // Try removing each element to form n-1
             const auto& cur = best_A[n];
-            int best_sub_a = best_alpha.count(n - 1) ? best_alpha[n - 1] : 999;
+            atomic<int> best_sub_a(best_alpha.count(n - 1) ? best_alpha[n - 1] : 999);
             vector<int64_t> best_sub_A;
             #pragma omp parallel
             {
@@ -1528,22 +1540,20 @@ void run_batch_optimize(const string& seed_file, const string& out_file, int sec
                     cand.reserve(n - 1);
                     for (int j = 0; j < n; ++j) if (j != rem) cand.push_back(cur[j]);
                     lg.build(cand, lsA, 2);
-                    int cur_b;
-                    #pragma omp atomic read
-                    cur_b = best_sub_a;
+                    int cur_b = best_sub_a.load(memory_order_relaxed);
                     if (cur_b < 999 && lg.has_indep_ge(cur_b)) continue;
                     int a = lg.exact_alpha();
                     #pragma omp critical
                     {
-                        if (a < best_sub_a) {
-                            best_sub_a = a;
+                        if (a < best_sub_a.load(memory_order_relaxed)) {
+                            best_sub_a.store(a, memory_order_relaxed);
                             best_sub_A = cand;
                         }
                     }
                 }
             }
             if (!best_sub_A.empty()) {
-                best_alpha[n - 1] = best_sub_a;
+                best_alpha[n - 1] = best_sub_a.load(memory_order_relaxed);
                 best_A[n - 1] = best_sub_A;
                 best_method[n - 1] = "del_from_" + to_string(n);
             }
@@ -1603,7 +1613,7 @@ void run_batch_optimize(const string& seed_file, const string& out_file, int sec
     for (int n = 100; n >= 53; --n) {
         if (!best_A.count(n)) continue;
         const auto& cur = best_A[n];
-        int best_sub_a = best_alpha.count(n - 1) ? best_alpha[n - 1] : 999;
+        atomic<int> best_sub_a(best_alpha.count(n - 1) ? best_alpha[n - 1] : 999);
         vector<int64_t> best_sub_A;
         #pragma omp parallel
         {
@@ -1615,29 +1625,32 @@ void run_batch_optimize(const string& seed_file, const string& out_file, int sec
                 cand.reserve(n - 1);
                 for (int j = 0; j < n; ++j) if (j != rem) cand.push_back(cur[j]);
                 lg.build(cand, lsA, 2);
-                int cur_b;
-                #pragma omp atomic read
-                cur_b = best_sub_a;
+                int cur_b = best_sub_a.load(memory_order_relaxed);
                 if (cur_b < 999 && lg.has_indep_ge(cur_b)) continue;
                 int a = lg.exact_alpha();
                 #pragma omp critical
                 {
-                    if (a < best_sub_a) {
-                        best_sub_a = a;
+                    if (a < best_sub_a.load(memory_order_relaxed)) {
+                        best_sub_a.store(a, memory_order_relaxed);
                         best_sub_A = cand;
                     }
                 }
             }
         }
         if (!best_sub_A.empty()) {
-            best_alpha[n - 1] = best_sub_a;
+            best_alpha[n - 1] = best_sub_a.load(memory_order_relaxed);
             best_A[n - 1] = best_sub_A;
             best_method[n - 1] = "del2_from_" + to_string(n);
-            cout << "  PROPAGATED n=" << setw(3) << n - 1 << " -> alpha=" << best_sub_a << endl;
+            cout << "  PROPAGATED n=" << setw(3) << n - 1 << " -> alpha=" << best_alpha[n - 1] << endl;
         }
     }
 
     ofstream fout(out_file);
+    if (!fout) {
+        cerr << "FAIL: cannot open output file: " << out_file << endl;
+        exit(1);
+    }
+    TinySet sA;
     for (int n = 52; n <= 100; ++n) {
         if (!best_A.count(n)) continue;
         // Final exact verification
@@ -1658,15 +1671,26 @@ void run_batch_optimize(const string& seed_file, const string& out_file, int sec
 void verify_file(const string& path) {
     cout << "=== Exact Independent Verification of " << path << " ===" << endl;
     ifstream fin(path);
+    if (!fin) {
+        cerr << "FAIL: cannot open witness file: " << path << endl;
+        exit(1);
+    }
     string line;
     TinySet sA;
     int verified = 0;
     while (getline(fin, line)) {
         if (line.empty()) continue;
         istringstream iss(line);
-        int n, claimed_a, claimed_edges;
+        int n = 0, claimed_a = 0, claimed_edges = 0;
         string method;
-        iss >> n >> claimed_a >> claimed_edges >> method;
+        if (!(iss >> n >> claimed_a >> claimed_edges >> method) || n <= 0) {
+            cerr << "FAIL: malformed witness line: " << line << endl;
+            exit(1);
+        }
+        if (n > MAX_N) {
+            cerr << "FAIL: n=" << n << " exceeds MAX_N=" << MAX_N << "; use verify_witnesses_143.cpp for n > 128" << endl;
+            exit(1);
+        }
         vector<int64_t> A;
         int64_t v;
         while (iss >> v) A.push_back(v);
@@ -1674,10 +1698,6 @@ void verify_file(const string& path) {
         normalize_set(A);
         if ((int)A.size() != n || A != orig) {
             cerr << "FAIL: invalid/duplicate/unsorted elements at n=" << n << endl;
-            exit(1);
-        }
-        if (n > MAX_N) {
-            cerr << "FAIL: n=" << n << " exceeds MAX_N=" << MAX_N << "; use verify_witnesses_143.cpp for n > 128" << endl;
             exit(1);
         }
         Graph128 g2, g0;
@@ -1694,88 +1714,141 @@ void verify_file(const string& path) {
         }
         verified++;
     }
+    if (verified == 0) {
+        cerr << "FAIL: no witness rows verified in " << path << endl;
+        exit(1);
+    }
     cout << "ALL " << verified << " WITNESS SETS 100% VERIFIED BY DUAL EXACT CHECK!" << endl;
+}
+
+static void print_usage(ostream& os) {
+    os << "Usage:\n"
+       << "  frontier_search selftest\n"
+       << "  frontier_search check <elements...>\n"
+       << "  frontier_search sweep <n_min> <n_max> <out_txt>\n"
+       << "  frontier_search k7_attack <sec_per_cfg> <out_txt>\n"
+       << "  frontier_search batch_opt <seed_txt> <out_txt> <sec_per_n>\n"
+       << "  frontier_search verify_file <witness_txt>\n"
+       << "  frontier_search search <n> <target_alpha> <mode> <U> <seconds> [seed_file]\n";
 }
 
 int main(int argc, char* argv[]) {
     if (argc < 2) {
-        cout << "Usage:\n"
-             << "  frontier_search selftest\n"
-             << "  frontier_search check <elements...>\n"
-             << "  frontier_search sweep <n_min> <n_max> <out_txt>\n"
-             << "  frontier_search k7_attack <sec_per_cfg> <out_txt>\n"
-             << "  frontier_search batch_opt <seed_txt> <out_txt> <sec_per_n>\n"
-             << "  frontier_search verify_file <witness_txt>\n"
-             << "  frontier_search search <n> <target_alpha> <mode> <U> <seconds> [seed_file]\n";
+        print_usage(cout);
         return 0;
     }
     string cmd = argv[1];
-    if (cmd == "selftest") {
-        run_selftest();
-    } else if (cmd == "check") {
-        vector<int64_t> A;
-        for (int i = 2; i < argc; ++i) A.push_back(stoll(argv[i]));
-        normalize_set(A);
-        TinySet sA;
-        Graph128 g;
-        g.build(A, sA, 2);
-        vector<int64_t> wit;
-        int alpha = g.exact_alpha(&wit);
-        cout << "n=" << A.size() << " edges_G=" << g.edges_G << " alpha=" << alpha << endl;
-        cout << "witness:";
-        for (int64_t x : wit) cout << " " << x;
-        cout << endl;
-        cout << "witness_valid=" << verify_witness_indep(A, wit) << endl;
-        if (alpha <= 12) {
-            cout << "cnt(alpha)=" << g.count_indep(alpha) << " cnt(alpha+1)=" << g.count_indep(alpha + 1) << endl;
-        }
-    } else if (cmd == "sweep") {
-        int n_min = stoi(argv[2]);
-        int n_max = stoi(argv[3]);
-        string out_path = argv[4];
-        run_algebraic_sweep(n_min, n_max, out_path);
-    } else if (cmd == "k7_attack") {
-        int sec_per_cfg = stoi(argv[2]);
-        string out_path = argv[3];
-        run_k7_attack(sec_per_cfg, out_path);
-    } else if (cmd == "batch_opt") {
-        string seed_file = argv[2];
-        string out_file = argv[3];
-        int sec_per_n = stoi(argv[4]);
-        run_batch_optimize(seed_file, out_file, sec_per_n);
-    } else if (cmd == "verify_file") {
-        verify_file(argv[2]);
-    } else if (cmd == "search") {
-        SearchConfig cfg;
-        cfg.n = stoi(argv[2]);
-        cfg.target_alpha = stoi(argv[3]);
-        cfg.mode = stoi(argv[4]);
-        cfg.U = stoll(argv[5]);
-        cfg.seconds = stoi(argv[6]);
-        vector<vector<int64_t>> seeds;
-        if (argc >= 8) {
-            ifstream fin(argv[7]);
-            string line;
-            while (getline(fin, line)) {
-                istringstream iss(line);
-                vector<int64_t> s;
-                int64_t v;
-                while (iss >> v) s.push_back(v);
-                if (!s.empty()) seeds.push_back(s);
+    try {
+        if (cmd == "selftest") {
+            run_selftest();
+        } else if (cmd == "check") {
+            if (argc < 3) {
+                cerr << "Usage: frontier_search check <elements...>\n";
+                return 1;
             }
+            vector<int64_t> A;
+            for (int i = 2; i < argc; ++i) A.push_back(stoll(argv[i]));
+            normalize_set(A);
+            if (A.empty() || (int)A.size() > MAX_N) {
+                cerr << "Error: normalized set size " << A.size() << " must be in 1.." << MAX_N << "\n";
+                return 1;
+            }
+            TinySet sA;
+            Graph128 g;
+            g.build(A, sA, 2);
+            vector<int64_t> wit;
+            int alpha = g.exact_alpha(&wit);
+            cout << "n=" << A.size() << " edges_G=" << g.edges_G << " alpha=" << alpha << endl;
+            cout << "witness:";
+            for (int64_t x : wit) cout << " " << x;
+            cout << endl;
+            cout << "witness_valid=" << verify_witness_indep(A, wit) << endl;
+            if (alpha <= 12) {
+                cout << "cnt(alpha)=" << g.count_indep(alpha) << " cnt(alpha+1)=" << g.count_indep(alpha + 1) << endl;
+            }
+        } else if (cmd == "sweep") {
+            if (argc < 5) {
+                cerr << "Usage: frontier_search sweep <n_min> <n_max> <out_txt>\n";
+                return 1;
+            }
+            int n_min = stoi(argv[2]);
+            int n_max = stoi(argv[3]);
+            string out_path = argv[4];
+            run_algebraic_sweep(n_min, n_max, out_path);
+        } else if (cmd == "k7_attack") {
+            if (argc < 4) {
+                cerr << "Usage: frontier_search k7_attack <sec_per_cfg> <out_txt>\n";
+                return 1;
+            }
+            int sec_per_cfg = stoi(argv[2]);
+            string out_path = argv[3];
+            run_k7_attack(sec_per_cfg, out_path);
+        } else if (cmd == "batch_opt") {
+            if (argc < 5) {
+                cerr << "Usage: frontier_search batch_opt <seed_txt> <out_txt> <sec_per_n>\n";
+                return 1;
+            }
+            string seed_file = argv[2];
+            string out_file = argv[3];
+            int sec_per_n = stoi(argv[4]);
+            run_batch_optimize(seed_file, out_file, sec_per_n);
+        } else if (cmd == "verify_file") {
+            if (argc < 3) {
+                cerr << "Usage: frontier_search verify_file <witness_txt>\n";
+                return 1;
+            }
+            verify_file(argv[2]);
+        } else if (cmd == "search") {
+            if (argc < 7) {
+                cerr << "Usage: frontier_search search <n> <target_alpha> <mode> <U> <seconds> [seed_file]\n";
+                return 1;
+            }
+            SearchConfig cfg;
+            cfg.n = stoi(argv[2]);
+            cfg.target_alpha = stoi(argv[3]);
+            cfg.mode = stoi(argv[4]);
+            cfg.U = stoll(argv[5]);
+            cfg.seconds = stoi(argv[6]);
+            if (cfg.n <= 0 || cfg.n > MAX_N || cfg.U <= 0 || cfg.seconds < 0) {
+                cerr << "Error: invalid search parameters (n in 1.." << MAX_N << ", U > 0, seconds >= 0)\n";
+                return 1;
+            }
+            vector<vector<int64_t>> seeds;
+            if (argc >= 8) {
+                ifstream fin(argv[7]);
+                if (!fin) {
+                    cerr << "Error: cannot open seed file: " << argv[7] << "\n";
+                    return 1;
+                }
+                string line;
+                while (getline(fin, line)) {
+                    istringstream iss(line);
+                    vector<int64_t> s;
+                    int64_t v;
+                    while (iss >> v) s.push_back(v);
+                    if (!s.empty()) seeds.push_back(s);
+                }
+            }
+            if (seeds.empty()) {
+                seeds.push_back(KNOWN_WITNESSES.at(51));
+                seeds.push_back(KNOWN_WITNESSES.at(43));
+                seeds.push_back(KNOWN_WITNESSES.at(31));
+            }
+            auto res = run_sa_search(cfg, seeds);
+            cout << "\nFINAL_RESULT n=" << cfg.n << " target=" << cfg.target_alpha
+                 << " found=" << res.found_target << " best_alpha=" << res.best_alpha
+                 << " best_cnt=" << res.best_count << endl;
+            cout << "SET:";
+            for (int64_t x : res.best_A) cout << " " << x;
+            cout << endl;
+        } else {
+            cerr << "Unknown command: " << cmd << "\n";
+            print_usage(cerr);
+            return 1;
         }
-        if (seeds.empty()) {
-            seeds.push_back(KNOWN_WITNESSES.at(51));
-            seeds.push_back(KNOWN_WITNESSES.at(43));
-            seeds.push_back(KNOWN_WITNESSES.at(31));
-        }
-        auto res = run_sa_search(cfg, seeds);
-        cout << "\nFINAL_RESULT n=" << cfg.n << " target=" << cfg.target_alpha
-             << " found=" << res.found_target << " best_alpha=" << res.best_alpha
-             << " best_cnt=" << res.best_count << endl;
-        cout << "SET:";
-        for (int64_t x : res.best_A) cout << " " << x;
-        cout << endl;
+    } catch (const exception& e) {
+        cerr << "Error: invalid numeric argument (" << e.what() << ")\n";
+        return 1;
     }
     return 0;
 }

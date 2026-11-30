@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cmath>
 #include <cstdint>
@@ -77,17 +78,8 @@ static void test_lattices() {
 
     cout << "\n=== 2. E_8 Crossover vs D_8 and Quadratic k^2+3k-11 ===" << endl;
     // E_8: union_{i=0}^{L-1} 2^i (B_{2(L-i)}(c) cap E_8) u {2^L c}, k <= L * 2^8 + 1 = 256*L + 1
-    uint64_t prefE8 = 0, ballE8 = 0;
-    for (int L = 1; L <= 40; ++L) {
-        ballE8 += (L == 0 ? 1ULL : 240ULL * sigma3(L));
-        // Wait: B_{2(L)} includes normSq < 2(L) or <= 2(L): let's use strictly < 2*m or <= 2*(m-1)?
-        // Consistent with ruzsa_lattice_test.cpp: |B_{2L}| includes normSq <= 2L (or < 2L -> step 2).
-        // Let's check: in ruzsa_lattice_test.cpp, cntD[2*L] = sum_{r <= 2L} shell_r, and we require B_{2(L-i)} with closed ball <= 2(L-i)?
-        // Wait: if u,v have ||u-c||^2 <= 2m and ||v-c||^2 <= 2m, u != v same coset mod 2D_d:
-        // ||(u+v)/2 - c||^2 <= 2m - 2 = 2(m-1)! And at i=L-1, m=1, ||(u+v)/2 - c||^2 <= 0 => = c in B_0(c) = {c}!
-        // Note for u != v in E_8 with ||u-c||^2 <= 2m, ||v-c||^2 <= 2m and u-v in 2E_8 \ {0}:
-        // ||(u-v)/2||^2 >= 2 (since E_8 has min norm^2 = 2), so ||(u+v)/2 - c||^2 <= 2(m-1) EXACTLY!
-    }
+    // Note for u != v in E_8 with ||u-c||^2 <= 2m, ||v-c||^2 <= 2m and u-v in 2E_8 \ {0}:
+    // ||(u-v)/2||^2 >= 2 (since E_8 has min norm^2 = 2), so ||(u+v)/2 - c||^2 <= 2(m-1) EXACTLY.
     // Recompute cleanly: ball_E8[m] = sum_{j=0}^m shell[j], where shell[0]=1, shell[j]=240*sigma3(j).
     uint64_t bE8 = 1, cumE8 = 0;
     for (int L = 1; L <= 30; ++L) {
@@ -193,6 +185,10 @@ struct Graph128 {
     __uint128_t adj_G[MAX_N], comp_adj[MAX_N];
     int best_alpha = 0, target_stop = 0; __uint128_t best_mask = 0;
     void build(const vector<int64_t>& A, TinySet& sA) {
+        if ((int)A.size() > MAX_N) {
+            cerr << "ERROR: n=" << A.size() << " exceeds MAX_N=" << MAX_N << endl;
+            exit(1);
+        }
         n = (int)A.size(); sA.clear(); for (int i = 0; i < n; ++i) sA.insert(A[i]);
         int raw_deg[MAX_N] = {};
         for (int i = 0; i < n; ++i) for (int j = i + 1; j < n; ++j)
@@ -296,8 +292,10 @@ static vector<int64_t> make_doubled(const vector<int64_t>& A, int k_new) {
 
 static void deep_sa(int n, int target_alpha, int mode, int64_t U, double seconds,
                     const vector<int64_t>& seed, const string& tag) {
+    int state_sz_check = (mode == 2) ? ((n - 1) / 2) : n;
+    if (state_sz_check <= 0 || n > MAX_N || U <= 0) return;
     int g_best_alpha = 999999; uint64_t g_best_cnt = UINT64_MAX;
-    vector<int64_t> g_best_A; bool g_found = false;
+    vector<int64_t> g_best_A; atomic<bool> g_found{false};
     auto t0 = chrono::steady_clock::now();
 
     #pragma omp parallel
@@ -346,9 +344,7 @@ static void deep_sa(int n, int target_alpha, int mode, int64_t U, double seconds
         int state_sz = (mode == 2) ? ((n - 1) / 2) : n;
         int restart = 0;
         while (chrono::duration<double>(chrono::steady_clock::now() - t0).count() < seconds) {
-            bool f;
-            #pragma omp atomic read
-            f = g_found; if (f) break;
+            if (g_found.load(memory_order_relaxed)) break;
 
             vector<int64_t> cur;
             for (int64_t x : seed) {
@@ -379,16 +375,14 @@ static void deep_sa(int n, int target_alpha, int mode, int64_t U, double seconds
             {
                 if (ca < g_best_alpha || (ca == g_best_alpha && cc < g_best_cnt)) {
                     g_best_alpha = ca; g_best_cnt = cc; g_best_A = cf;
-                    if (ca <= target_alpha) g_found = true;
+                    if (ca <= target_alpha) g_found.store(true, memory_order_relaxed);
                 }
             }
 
             int no_imp = 0;
             for (int it = 0; it < 60000 && no_imp < 4000; ++it) {
                 if ((it & 63) == 0 && chrono::duration<double>(chrono::steady_clock::now() - t0).count() >= seconds) break;
-                bool f2;
-                #pragma omp atomic read
-                f2 = g_found; if (f2) break;
+                if (g_found.load(memory_order_relaxed)) break;
 
                 vector<int64_t> nxt = cur;
                 bool moved = false;
@@ -437,7 +431,7 @@ static void deep_sa(int n, int target_alpha, int mode, int64_t U, double seconds
                         {
                             if (ca < g_best_alpha || (ca == g_best_alpha && cc < g_best_cnt)) {
                                 g_best_alpha = ca; g_best_cnt = cc; g_best_A = cf;
-                                if (ca <= target_alpha) g_found = true;
+                                if (ca <= target_alpha) g_found.store(true, memory_order_relaxed);
                             }
                         }
                     }

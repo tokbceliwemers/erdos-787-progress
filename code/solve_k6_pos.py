@@ -574,15 +574,16 @@ def run_verify_selftest():
         assert run_suite(11, 4, [None] + list(range(9)), wave_mode=False, cert_path=c4, drat_dir=d4)
         assert run_suite(16, 5, [None] + list(range(14)), wave_mode=False, cert_path=c5, drat_dir=d5)
         # Negative / tamper test: mutate one weight in first k=5 cert and ensure verifier rejects it
-        lines = gzip.open(c5, "rt", encoding="utf-8").read().splitlines()
-        bad = json.loads(lines[0])
+        with gzip.open(c5, "rt", encoding="utf-8") as gf:
+            first_line = gf.readline().strip()
+        bad = json.loads(first_line)
         bad["weights"][0] = int(bad["weights"][0]) + 1000000
         if verify_farkas_exact(bad["m"], [tuple(t) for t in bad["triples"]], bad["weights"]):
             bad["weights"] = [0] * len(bad["weights"])
             assert not verify_farkas_exact(bad["m"], [tuple(t) for t in bad["triples"]], bad["weights"])
         bad_path = os.path.join(tmp, "tampered.jsonl")
         with open(bad_path, "w", encoding="utf-8") as bf:
-            bf.write(json.dumps({"m": 16, "k": 5, "triples": bad["triples"], "weights": [0] * len(bad["weights"])}) + "\n")
+            bf.write(json.dumps(bad) + "\n")
         rejected = False
         try:
             verify_certs_file(bad_path)
@@ -599,15 +600,23 @@ if __name__ == "__main__":
     pos = []
     i = 0
     while i < len(args):
-        if args[i] == "--save-certs" and i + 1 < len(args):
+        if args[i] == "--save-certs":
+            if i + 1 >= len(args):
+                raise SystemExit("Missing path argument after --save-certs")
             cert_out = args[i + 1]
             i += 2
-        elif args[i] == "--drat-dir" and i + 1 < len(args):
+        elif args[i] == "--drat-dir":
+            if i + 1 >= len(args):
+                raise SystemExit("Missing directory argument after --drat-dir")
             drat_out = args[i + 1]
             i += 2
-        elif args[i] == "--verify-certs" and i + 1 < len(args):
+        elif args[i] == "--verify-certs":
+            if i + 1 >= len(args):
+                raise SystemExit("Missing file argument after --verify-certs")
             verify_certs_file(args[i + 1])
             sys.exit(0)
+        elif args[i].startswith("--"):
+            raise SystemExit(f"Unknown option: {args[i]}")
         else:
             pos.append(args[i])
             i += 1
@@ -615,8 +624,16 @@ if __name__ == "__main__":
     cmd = pos[0] if pos else "selftest"
     if cmd == "selftest":
         if cert_out or drat_out:
-            assert run_suite(11, 4, [None] + list(range(9)), wave_mode=False, cert_path=cert_out, drat_dir=drat_out)
-            assert run_suite(16, 5, [None] + list(range(14)), wave_mode=False, cert_path=cert_out, drat_dir=drat_out)
+            c4 = c5 = cert_out
+            if cert_out:
+                if cert_out.endswith(".jsonl.gz"):
+                    stem = cert_out[:-len(".jsonl.gz")]
+                    c4, c5 = f"{stem}_k4.jsonl.gz", f"{stem}_k5.jsonl.gz"
+                else:
+                    stem, ext = os.path.splitext(cert_out)
+                    c4, c5 = f"{stem}_k4{ext}", f"{stem}_k5{ext}"
+            assert run_suite(11, 4, [None] + list(range(9)), wave_mode=False, cert_path=c4, drat_dir=drat_out)
+            assert run_suite(16, 5, [None] + list(range(14)), wave_mode=False, cert_path=c5, drat_dir=drat_out)
         else:
             run_verify_selftest()
     elif cmd == "all_waves":
@@ -629,5 +646,8 @@ if __name__ == "__main__":
     elif cmd == "all":
         assert run_suite(22, 6, [None] + list(range(20)), wave_mode=True, cert_path=cert_out, drat_dir=drat_out)
     else:
-        j_list = [None if x == "None" else int(x) for x in cmd.split(",")]
+        try:
+            j_list = [None if x == "None" else int(x) for x in cmd.split(",")]
+        except ValueError as exc:
+            raise SystemExit(f"Invalid command or j-list '{cmd}': {exc}") from exc
         assert run_suite(22, 6, j_list, wave_mode=True, cert_path=cert_out, drat_dir=drat_out)

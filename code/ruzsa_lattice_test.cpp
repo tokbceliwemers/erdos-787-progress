@@ -11,13 +11,21 @@ struct Vec {
     bool operator==(const Vec& o) const { return x == o.x; }
 };
 
+static inline int64_t exact_isqrt(int64_t n) {
+    if (n <= 0) return 0;
+    int64_t x = (int64_t)std::floor(std::sqrt((double)n));
+    while ((x + 1) * (x + 1) <= n) ++x;
+    while (x * x > n) --x;
+    return x;
+}
+
 static void gen_ball_rec(int idx, int d, int64_t rem, const std::vector<int64_t>& c,
                          std::vector<int64_t>& cur, std::vector<Vec>& out) {
     if (idx == d) {
         out.push_back({cur});
         return;
     }
-    int64_t maxd = static_cast<int64_t>(std::floor(std::sqrt((double)rem)));
+    int64_t maxd = exact_isqrt(rem);
     for (int64_t delta = -maxd; delta <= maxd; ++delta) {
         cur[idx] = c[idx] + delta;
         gen_ball_rec(idx + 1, d, rem - delta * delta, c, cur, out);
@@ -38,7 +46,7 @@ static std::vector<uint64_t> ball_counts_dp(int d, int max_r, bool checkerboard_
     dp[0][0] = 1;
     for (int dim = 0; dim < d; ++dim) {
         std::vector<std::vector<uint64_t>> ndp(2, std::vector<uint64_t>(max_r + 1, 0));
-        int maxv = (int)std::floor(std::sqrt((double)max_r));
+        int maxv = (int)exact_isqrt(max_r);
         for (int v = -maxv; v <= maxv; ++v) {
             int sq = v * v;
             int par = (v & 1);
@@ -64,7 +72,6 @@ static std::vector<uint64_t> ball_counts_dp(int d, int max_r, bool checkerboard_
 static int best_indep = 0;
 static void color_sort(const std::vector<std::vector<uint64_t>>& adj, const std::vector<int>& R,
                        std::vector<int>& order, std::vector<int>& colors, int words) {
-    int m = (int)R.size();
     std::vector<std::vector<uint64_t>> csets;
     order.clear();
     colors.clear();
@@ -115,6 +122,7 @@ static void expand(const std::vector<std::vector<uint64_t>>& adj, std::vector<in
 
 int exact_alpha(const std::vector<Vec>& pts) {
     int n = (int)pts.size();
+    if (n == 0) return 0;
     std::set<Vec> S(pts.begin(), pts.end());
     int words = (n + 63) / 64;
     std::vector<std::vector<uint64_t>> comp(n, std::vector<uint64_t>(words, 0));
@@ -147,14 +155,14 @@ int main() {
         // Z^d construction with A = U_{i=0}^{L-1} 2^i B_{L-i}(c) plus 2^L B_0(c) = {2^L c}.
         // In B_1(c) = {c, c +- e_j}, antipodal pairs sum to 2c in B_0(c), allowing c plus one
         // from each pair (d + 1 elements in S_{L-1}) together with 2^L c in S_L: k <= (L-1)*2^d + d + 2.
-        uint64_t prefZ = 0, firstZ_k = 0, firstZ_n = 0;
+        uint64_t prefZ = 0, firstZ_k = 0;
         for (int L = 1; L <= max_r; ++L) {
             prefZ += cntZ[L];
             uint64_t n = prefZ + 1; // +1 for 2^L * c
             uint64_t k = (uint64_t)(L - 1) * (1ULL << d) + (uint64_t)(d + 2);
             uint64_t quad = k * k + 3 * k - 11;
             if (n > quad && firstZ_k == 0) {
-                firstZ_k = k; firstZ_n = n;
+                firstZ_k = k;
                 std::cout << "  [Z^d FIRST BEATS k^2+3k-11] L=" << L << " k<=" << k
                           << " n=" << n << " (quad=" << quad << ")\n";
                 break;
@@ -168,14 +176,14 @@ int main() {
         // D_d construction: A = U_{i=0}^{L-1} 2^i (B_{2(L-i)}(c) cap D_d) + {2^L c}
         // Step in normSq is 2!! And |D_d / 2D_d| = 2^d!
         // Layer i=L-1 has normSq <= 2 in D_d: 1 (zero) + 2*d*(d-1) roots (±1,±1,0..)!
-        uint64_t prefD = 0, firstD_k = 0, firstD_n = 0;
+        uint64_t prefD = 0, firstD_k = 0;
         for (int L = 1; 2 * L <= max_r; ++L) {
             prefD += cntD[2 * L];
             uint64_t n = prefD + 1;
             uint64_t k = (uint64_t)L * (1ULL << d) + 1;
             uint64_t quad = k * k + 3 * k - 11;
             if (n > quad && firstD_k == 0) {
-                firstD_k = k; firstD_n = n;
+                firstD_k = k;
                 std::cout << "  [D_d FIRST BEATS k^2+3k-11] L=" << L << " k<=" << k
                           << " n=" << n << " (quad=" << quad << ")\n";
                 break;

@@ -33,12 +33,15 @@ struct SolverTask {
 // and sum_t (M_C^T Y)[t] > 0 using 128-bit arithmetic.
 static bool verify_integer_core(int m, const vector<Triple>& eqs, const vector<int>& sub,
                                 const vector<int64_t>& Y) {
+    if (m <= 0 || m > 64 || sub.size() != Y.size() || sub.empty()) return false;
     __int128 col_sum[64];
     for (int t = 0; t < m; ++t) col_sum[t] = 0;
     for (size_t idx = 0; idx < sub.size(); ++idx) {
         int64_t y = Y[idx];
         if (y == 0) continue;
+        if (sub[idx] < 0 || (size_t)sub[idx] >= eqs.size()) return false;
         const Triple& tr = eqs[sub[idx]];
+        if (tr.i < 0 || tr.j <= tr.i || tr.l <= tr.j || tr.l >= m) return false;
         for (int t = 0; t <= tr.i; ++t) col_sum[t] += y;
         for (int t = tr.j + 1; t <= tr.l; ++t) col_sum[t] -= y;
     }
@@ -76,6 +79,7 @@ static bool try_extract_exact_Y(int m, const vector<Triple>& eqs, const vector<i
         int64_t p0 = 0, q0 = 1, p1 = 1, q1 = 0;
         long double rem = ax;
         for (int it = 0; it < 40; ++it) {
+            if (rem > 1e18L) break;
             int64_t a = (int64_t)floorl(rem + 1e-14L);
             if (q1 > 0 && a > (max_den - q0) / q1) {
                 int64_t k = (max_den - q0) / q1;
@@ -101,6 +105,7 @@ static bool try_extract_exact_Y(int m, const vector<Triple>& eqs, const vector<i
     __int128 common = 1;
     for (int q = 0; q < r; ++q) {
         approx_frac(yn[q], 100000, nums[q], dens[q]);
+        if (dens[q] <= 0) return false;
         if (nums[q] != 0) {
             int64_t g = std::gcd((int64_t)common, dens[q]);
             common = (common / g) * dens[q];
@@ -1084,14 +1089,25 @@ int main(int argc, char** argv) {
     string export_path = "";
     for (int i = 1; i < argc; ++i) {
         string a = argv[i];
-        if (a == "--export-certs" && i + 1 < argc) {
+        if (a == "--export-certs") {
+            if (i + 1 >= argc) {
+                cerr << "ERROR: Missing file path after --export-certs" << endl;
+                return 1;
+            }
             export_path = argv[++i];
+        } else if (a.rfind("--", 0) == 0) {
+            cerr << "ERROR: Unknown option: " << a << endl;
+            return 1;
         } else {
             cmd = a;
         }
     }
     if (!export_path.empty()) {
         ofstream clear_out(export_path, ios::trunc);
+        if (!clear_out) {
+            cerr << "ERROR: Cannot open export file for writing: " << export_path << endl;
+            return 1;
+        }
     }
     if (cmd == "selftest") {
         vector<int> j4 = {-1};
@@ -1114,11 +1130,16 @@ int main(int argc, char** argv) {
         vector<int> j6;
         stringstream ss(cmd);
         string tok;
-        while (getline(ss, tok, ',')) {
-            if (tok == "None" || tok == "-1") j6.push_back(-1);
-            else j6.push_back(stoi(tok));
+        try {
+            while (getline(ss, tok, ',')) {
+                if (tok == "None" || tok == "-1") j6.push_back(-1);
+                else j6.push_back(stoi(tok));
+            }
+        } catch (const exception& ex) {
+            cerr << "ERROR: Invalid command or j-list '" << cmd << "': " << ex.what() << endl;
+            return 1;
         }
-        if (!run_suite(22, 6, j6, export_path)) return 1;
+        if (j6.empty() || !run_suite(22, 6, j6, export_path)) return 1;
     }
     return 0;
 }
