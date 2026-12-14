@@ -363,13 +363,25 @@ telescoping—or must use a different route to (T). The construction branch
 still requires a genuinely super-quasipolynomial bad-host family. The
 asymptotic problem is not solved.
 
+Separately, the corrected Dec. 5 internal synthesis and its referee audit
+give a conventional intermediate lower bound
+\(g(n)\gg(\log n)^{14/13}/(\log\log n)^{22/13}\); see
+[the integrated proof](luna_1_13_integrated_audit_2026-12-05.md) and
+[the separate referee audit](luna_1_13_referee_2026-12-05.md). This is not
+a published or externally reviewed result, a full Lean proof, a proof of
+(T), a disproof via (D), or a resolution of square-root order.
+The verified top-band Hilbert-cube estimate
+([missing-midpoints note](luna_hilbert_cube_missing_midpoints_2026-12-05.md))
+applies to near-full common charts; it does not bound genuinely sparse
+transitions or arbitrary top bands.
+
 ## 8. Prioritized execution plan
 
 This is a work queue, not a claim that the proposed route is already a proof.
 
 ### Stage 0 — freeze the theorem ledger
 
-Label each input as `published`, `proved in this repository`, `conditional`, or `experimental`. Independently audit the local `1/13` configuration chain before using it as an unconditional premise. The public problem listing still records Problem #787 as open; the goal here is the square-root order, not Ruzsa's leading constant. Keep the `g`-to-`n_max` conversion one-sided at every step and state the needed implication explicitly.
+Label each input as `published`, `proved in this repository`, `conditional`, or `experimental`. Record the Dec. 5 internally audited `1/13` configuration chain as an intermediate conventional result, not as a proof of the square-root-order target; its exact synthesis and referee scope are linked above. The public problem listing still records Problem #787 as open; the goal here is the square-root order, not Ruzsa's leading constant. Keep the `g`-to-`n_max` conversion one-sided at every step and state the needed implication explicitly.
 
 **Exit test:** every lemma in the selected proof chain has a complete proof, source, precise hypotheses, and stated domain.
 
@@ -754,6 +766,38 @@ the key unresolved extraction is now explicitly to find a forest of
 near-perfect colors with accumulated error and residual edge count small
 enough for (4').
 
+### Segment-complete affine lattices and the grade-shadow reduction
+
+[The affine-lattice fiber bound](affine_lattice_fiber_bound.md) proves
+\(\log |A|\le C\log(2k)\log(2k+\eta)\) for a host with at most
+\(\eta\) lattice holes on any segment between two of its points. This
+removes central symmetry and fixed-radius hypotheses in a different
+model. For arbitrary positive additive grades \(H\) with such fibers,
+it instead gives \(\log|A|\le\log|H|+C\log(2k)\log(2k+\eta)\) with
+\(M(H)\le M(A)\). Cross-grade conflicts do not have to vanish.
+The proof caps the length of exact doubling chains by the valuation
+budget, treats general affine mesh phases on actual witness lines,
+then combines modulo-lattice packing with polynomial BSG and weak
+Freiman–Ruzsa. The finite audit covers 151,515 line cases and 256
+graded hosts.
+
+This removes bounded-hole fibers as the source of a super-quasipolynomial
+construction: any counterexample with polynomial hole budget already
+projects to a counterexample on its grade set. It does not close the
+unrestricted route. The same note shows that the forced dyadic center
+chain in a carry-free Ruzsa host produces superpolynomially many
+missing lattice points on one line in **every** relation-preserving
+affine model. Thus global bounded-hole modeling cannot prove the
+unrestricted result. The useful bridge to try next is to control gaps
+locally on true doubled witness lines of a large structured core after
+grading, without mistaking a small-doubling subset for a filled slice
+of the host. The local version needs only the full intersection with
+one affine flat holding at least a \(k^{-O(1)}\) fraction of the host,
+and its actual doubled successors. The energy/BSG/weak-Freiman–Ruzsa
+step already supplies a flat of that relative size and logarithmic
+dimension; the missing input is the gap control in those intersections,
+not another application of BSG.
+
 ### Ruzsa calibration barriers on relation-height, cone-shell, and separator routes
 
 Two calibration obstruction theorems now eliminate four active structural upper-envelope approaches as routes to $|A|\le\exp(O((\log k)^2))$:
@@ -762,3 +806,33 @@ Two calibration obstruction theorems now eliminate four active structural upper-
 2. **Relation-hypergraph separator trees ruled out on Ruzsa:** [ruzsa_separator_tree_calibration.md](ruzsa_separator_tree_calibration.md) proves the greedy palette lower bound $|S|\ge |P|\ge M(C)/k - 1$ (`separator_palette_greedy_bound` in [RelationCalibrationStandalone.lean](../proofs/RelationCalibrationStandalone.lean)), forcing root palette $q_{\text{root}}\ge\exp(\Omega((\log k)^2))$ for median-layer cuts on separated Ruzsa hosts, and proves via discretized parity-preserving segment routing ($5^d$ endpoint recovery) and layer-to-layer parity injection that **every** $2/3$-balanced vertex separator $S$ of $\mathcal{H}(A)$ satisfies $|S|\ge \exp(\Omega((\log k)^2))$. Thus the multiplicative criterion in [weighted_separator_tree_criterion.md](weighted_separator_tree_criterion.md) blows up to $\exp(\Omega((\log k)^2))$ at depth 1 and $\exp(\Omega((\log k)^4))$ across $\Omega(d^2)$ balanced levels.
 
 Both Lean 4 proofs and exact finite checks on $\mathbb{Z}^d$ and $D_d$ Ruzsa hosts (`SepRuzsa(d=2,r=8)` Freiman/cone depths, layer-cut palettes, and $\mathbb{Z}^2$ segment routing) are verified by [verify_ruzsa_calibration.py](../code/verify_ruzsa_calibration.py).
+
+**2026-12-05 — chart and witness-transport limits.** [Constant thinning](luna_thinning_sparse_chart_obstruction_2026-12-05.md) excludes large near-full proper GAPs in the fixed Ruzsa model; [dense-chart rigidity](luna_dense_chart_freiman_rigidity_2026-12-05.md) converts near-full Freiman charts, or two dense actual source/successor charts, into such GAPs above the stated volume cutoff. [Sparse-witness transport](luna_sparse_witness_transport_2026-12-05.md) forces a second-generation palette but no cross-shell independent set. The realized moderate-drop constraint in [luna_moderate_drop_realization_2026-12-05.md](luna_moderate_drop_realization_2026-12-05.md) yields polynomially structured successor pieces; its cross-shell translation estimate still needs independent-core mass exceeding $k$. It gives neither coherent reflection matchings nor a run-length bound. None handles arbitrary re-modelings or closes the unrestricted square-root-order goal.
+
+**2026-12-05 — dependent palettes and graded-product pinning.** [Common-center two-generation extraction](luna_dependent_palette_extraction_2026-12-05.md) gives a large first star and an actual structured second palette; when \(m_i\ge16k^3\), its cross-center reindexing produces two reflection matchings on disjoint successor triples from a center set of size \(\gg m_i/k^6\), and forces at least \(m_i/(640k^7)\) residual second-successor witnesses when \(m_i\ge640k^7\). It still does not establish independent layers, because residual witnesses may carry the remaining conflicts. [Graded-template product pinning](luna_graded_template_products_2026-12-05.md) bounds an inherited full product box under exact doubling and bounded product-cover/residual hypotheses, but does not cover arbitrary witness sets or incompatible coordinate charts. These are local restrictions; neither controls arbitrary cross-center reuse or closes the unrestricted square-root-order goal.
+
+**2026-12-05 — lattice mixtures and cross-copy reuse.** [Union-of-lattice successor transfer](luna_two_lattice_successor_2026-12-05.md) gives the square-root-order bound for an ungraded signed host covered by \(O(\log k)\) affine-lattice pieces with polynomially many holes per line. It also suffices to have this structure only on one large affine slice and its true doubled successors. [Cross-copy reuse obstruction](luna_multireflection_residual_2026-12-05.md) shows that disjoint reflected copies under moderate shell drops can have a single actual cross-copy witness; its example has source mass only \(\Theta(k)\), and leaves a high-mass charge open.
+
+**2026-12-05 — exact tame-flat modeling is not universal.** [Rank locking](luna_rank_locked_tower_2026-12-05.md) forces every exact full-host model of an augmented Ruzsa-scale host onto one line; there a tame flat would imply polynomial size, a contradiction. The same note compresses arbitrary positive hosts to \(O(k^2)\)-bit integers and forces rank one by adding \(O(k^3)\) vertices without altering the original induced conflict graph. This preserves the unrestricted target up to constants, not a bound for the reduced class.
+
+[The carry-enabled obstruction](luna_carry_rank_robustness_2026-12-05.md) strengthens this against removing any fixed power of \(k\) vertices: above its norm cutoff, every remaining vertex is still forced onto one line, and the remaining tail is smaller than \(n/k^C\) for every fixed \(C\). A polynomial-fraction flat would therefore inherit a superpolynomial locked line, in conflict with the joint line cap if it were tame. Neither construction disproves square-root order.
+
+A possible replacement for exact modeling is controlled loss of conflicts. For an injection \(f:A\to B\), let \(D\) be the graph of original conflicts absent between the images in \(G_B\). An independent set of \(G_B[f(A)]\) pulls back to a set whose only original conflicts are in \(D\), so \(\alpha(G_B[f(A)])\le \chi(D) M(A)\). In particular, for a bijective model, polynomial \(\chi(D)\) would suffice if the resulting actual host satisfies the local union-of-lattices criterion with all parameters polynomial or logarithmic in \(k\) as required. Finding such a comparison for arbitrary hosts is open; bounding only the number of lost witness values is not necessary for this comparison.
+
+The carry-enabled example has an explicit comparison of this kind: unwrap each \(2^i(G+\phi(u))\) into \((2^i,2^i u)\) and color by normalized coordinate parity and grade. Every conflict inside one color has its actual midpoint witness in both models (or in neither if that witness was deleted). Thus the lost-conflict graph uses at most \((R+1)2^d=k^{O(1)}\) colors, and the vector fibers are convex lattice sections with at most the number of deleted vertices as line holes. This only tests the comparison on that example, not arbitrary hosts.
+
+**2026-12-05 — equivalent scalar midpoint chains; modular limit.** [Guarded midpoint comparison](luna_modular_midpoint_comparison_2026-12-05.md) reduces the full target to scalar fibers in a common interval: retain a largest dyadic bin and iterate its actual distinct-pair witnesses in the next bin. The initial size loses only a factor \(k^3\), and the guarded tower has total local independence at most \(k^4\). No cross-bin compatibility is required for this order reduction. The hulls nest strictly, but arbitrary interior holes remain. Common prime hashing can encode every bin injectively in \(O(\log n/\log k)\) residue coordinates of polynomial width; actual midpoints survive on each parity class, while the global parity cost is not controlled by the two classes on a single line. [The tiny-prime test and the modular-energy barrier](luna_modular_energy_line_barrier_2026-12-05.md) separately show a superpolynomial lost-conflict clique on actual lifted hosts and maximal modular energy with short lines but small ordinary energy in a finite-field relaxation. The next test is an actual midpoint transfer across many witness-generated slices with arbitrary holes, or a comparison that charges fewer than one independent parity choice per residue coordinate.
+
+**2026-12-05 — actual long tapers and the limit of terminal-mesh pruning.** [The witness-generated ball taper](luna_realized_witness_chain_taper_2026-12-05.md) realizes \(\Theta(\log K\log\log K)\) consecutive factor-\([2,3]\) drops above \(K^2\) bulk mass with every successor generated, where \(K\) is the sum of the local independence numbers. The same order is an upper bound for full concentric balls, not for arbitrary holey chains. In particular an \(O(\log K)\) cap on all moderate runs is false. [The generated-chain mesh trace](luna_generated_chain_mesh_2026-12-05.md) filters all full-successor layers by one odd-modulus interval at a single factor-two independence cost, but one odd mesh jump can leave a superpolynomial initial branch outside the terminal coset. The remaining target is to control the cumulative size loss in genuine irregular chains, including branches that die before the terminal mesh; these results do not establish or disprove square-root order.
+
+**2026-12-05 — full midpoint closure reaches the target scale.** [Full integer-midpoint iteration](luna_sparse_full_midpoint_depth_2026-12-05.md) has \(\log |A|=O(\log^2(2K))\) even for arbitrary sparse or nonconvex starting fibers in arbitrary dimension. Extracting five points in a deep common \(2\)-adic coset lets three overlapping arithmetic rows double in length; the resulting progression forces a long surviving tail. This proof uses the presence of every available integral midpoint, unlike the endpoint-equivalent arbitrary witness chain. Separately, [binary-search mesh traces](luna_chain_mesh_binary_search_2026-12-05.md) keep at least \(|S_0|/(2L)\) starting vertices and total budget \(\le 2LK\), where \(L\) is the initial number of grades, while aligning to the original terminal-or-later odd mesh. The filter pays for transient branch extinction but does not bound arbitrary interior holes or new gcd factors. A remaining approach is to make the progression amplification survive selectively missing midpoint labels.
+
+**2026-12-06 — selective midpoint robustness and its obstruction.** [The absolute-omission extension](luna_sparse_full_midpoint_depth_2026-12-05.md#selective-midpoint-chains-with-quantified-omissions) proves \(\log|A|\ll\log(2K)\log(2K+E)\) with \(E\) the total number of omitted integral midpoint labels. [Bounded missing-pair degree](luna_midpoint_missing_degree_2026-12-06.md) instead uses a per-layer bound \(B\) on the missing integral pair degree (or orientable outdegree), giving \(\log|A|\ll\log(2K)\log(2K+B)\) even if \(E\) is superpolynomial. The proof couples BSG/sums of dilates for the seed tuples to dyadic strip counts for the progression tail. [The thinned-tower test](luna_midpoint_line_omissions_2026-12-06.md) shows that a polynomial linewise omission bound does not force a clean polynomial-length progression: some actual chains have only polylogarithmic clean APs, and large low-independence traces cannot have polynomial missing degeneracy in an exact guarded integer model. Do not assume either near-complete rows or bounded missing degree universally. The next proof gate is persistence or size control with substantial distributed omissions, possibly using a comparison that creates additional conflicts at controlled cost. The unrestricted target remains open.
+
+**2026-12-06 — sparse scalar rigidity and one-step span transport.** [Sparse affine rigidity](luna_sparse_affine_rigidity_2026-12-06.md) shows that the retained initial fibre of an exponentially thinned scalar tower is forced affine in every injective model preserving its actual sum equations. The rigidity witnesses survive full-successor pruning. Even after such a re-modeling, no progression of length at least \(K^\varepsilon\) has a constant fraction of retained initial-fibre points. This does not exclude polynomial-density charts or refute square-root order. [The energy dichotomy](luna_sparse_progression_persistence_2026-12-06.md) gives a density reset at low energy and an actual small-doubling successor span when mass falls by more than half. Its one-step savings do not improve the total size bound. The next gate is an exact span transport or loss bound across many arbitrary-omission transitions, rather than extraction of a constant-density scalar progression.
+
+**2026-12-06 — full completion versus coarse-block persistence.** [The completion-rank bound](luna_midpoint_completion_rank_barrier_2026-12-06.md) gives \(K_{\rm comp}\gg |F_0|^{1/r}\) in affine rank \(r\). Hence completing all integer midpoints in the sparse rank-one tower blows up its original budget even if a vanishing fraction of vertices are adversarially deleted before exact witness-preserving modeling. The same note gives a time-weighted absolute-omission bound; in rank one \(|F_0|\ll (K+E+2)^2(E+1)\). [Coarse-box transport](luna_joint_span_transport_2026-12-06.md) instead propagates a single inner box at constant volume loss through the exact chain when fixed coarse grid blocks inside each hull retain the required mass, allowing arbitrary holes within those blocks. With logarithmic rank and polynomial mesh/density/box parameters, this yields the target size bound under those hypotheses. Neither exact completion with near-all points nor a shortcut from initial average density controls unrestricted omissions. Next, test whether underfilled coarse blocks force a loss of geometric scale or a quantifiable independent-set budget, without assuming uniform occupancy.
+
+**2026-12-06 — quantify coarse defects; a comparably budgeted quotient.** [Additive corner erosion](luna_coarse_defect_erosion_2026-12-06.md) bounds total loss of inner-box radius by \(16[bK+bK^{1-1/r}J^{1/r}+\delta^{-1/r}K]\), with fixed block side \(b\), occupancy threshold \(\delta\), and total underfilled cell count \(J\). This yields square-root order if \(J\le K^{O(r)}\) and the earlier rank/scale assumptions hold, but the actual reachable sparse scalar tower forces superpolynomial \(J\) on every polynomial fixed mesh, even with good initial density and doubling. [Block rounding](luna_block_rounding_transfer_2026-12-06.md) permits extra coarse conflicts and retains actual witnesses between distinct same-parity blocks; its guarded total budget is at most \(2^rK\), without a loss compounded across layers. The heavy-block comparison also controls budget when target thresholds fall sufficiently. A useful next gate is a changing or higher-rank chart that keeps the global witness-loss cost polynomial while reducing diameter/defects, rather than trying to prove the disproved fixed-mesh bound.
+
+**2026-12-06 — adaptive charts: approximate transport and exact phase cost.** [Adaptive-grid erosion](luna_adaptive_grid_error_erosion_2026-12-06.md) lifts independent sets from a changing floor-grid *comparison graph* with budget at most \(K\), since every retained true witness misses its rounded midpoint by at most the larger adjacent cell width. The errors add to support erosion; arbitrary origins and polynomially varying widths still leave superpolynomial total defects in the reachable sparse scalar example. The same note proves approximate affine rigidity on that example: preserving the true equations within uniform error \(\varepsilon\) confines the full initial image to an \(O(\varepsilon)\)-tube about a line, forcing polynomial error for injective compression to polynomial diameter and logarithmic integer rank. [Exact phase concentration](luna_adaptive_grid_phase_barrier_2026-12-06.md) instead bounds the mass outside the \(s\) represented successor phases by \((s+1)\alpha\). A single-phase physical coarsening of nearly all fine anchors in that example cannot keep polynomial budget; no conclusion follows for all smaller subcharts. Common-mesh phase polytopes with few holes give additive mass transport, but that assumption is extra. A next gate is a comparison that selectively loses or alters witnesses while controlling independence on all large subsets, not an exact or subpolynomial-error full-population recoding.

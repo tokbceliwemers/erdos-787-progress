@@ -3827,6 +3827,41 @@ noncomputable def sourceDeltaTerms {Ω Y : Type*} [Fintype Y]
       (sourceDeltaTerms μ fs).map
         (fun g => fun ω y => weightedExpect μ (f ω) * g ω y)
 
+/-- The one-centered source term at a specified list position. Positions
+    before the selected one multiply by row degrees; the selected factor is
+    sink-centered and all later factors remain original. -/
+noncomputable def sourceDeltaAt {Ω Y : Type*} [Fintype Y]
+    (μ : Y → ℝ) : List (Ω → Y → ℝ) → ℕ → Option (Ω → Y → ℝ)
+  | [], _ => none
+  | f :: fs, 0 => some (fun ω y =>
+      (f ω y - weightedExpect μ (f ω)) *
+        sinkProduct (fs.map fun g => g ω) y)
+  | f :: fs, n + 1 =>
+      (sourceDeltaAt μ fs n).map
+        (fun g => fun ω y => weightedExpect μ (f ω) * g ω y)
+
+/-- Every one-centered list term is the indexed term at some position. -/
+private theorem sourceDeltaAt_mem {Ω Y : Type*} [Fintype Y]
+    (μ : Y → ℝ) (fs : List (Ω → Y → ℝ)) (g : Ω → Y → ℝ)
+    (hg : g ∈ sourceDeltaTerms μ fs) :
+    ∃ i, i < fs.length ∧ sourceDeltaAt μ fs i = some g := by
+  revert g hg
+  induction fs with
+  | nil => intro g hg; simp [sourceDeltaTerms] at hg
+  | cons f fs ih =>
+      intro g hg
+      simp only [sourceDeltaTerms, List.mem_cons] at hg
+      rcases hg with hhead | htail
+      · refine ⟨0, ?_, ?_⟩
+        · simp
+        · simp [sourceDeltaAt, hhead]
+      · rcases List.mem_map.mp htail with ⟨g', hg', hmap⟩
+        obtain ⟨i, hlen, hi⟩ := ih g' hg'
+        refine ⟨i + 1, ?_, ?_⟩
+        · simp
+          omega
+        · simp [sourceDeltaAt, hi, hmap]
+
 /-- Pair-error summands with the old-source argument left explicit. -/
 noncomputable def sourcePairTerms {Ω Y : Type*} [Fintype Y]
     (μ : Y → ℝ) : List (Ω → Y → ℝ) → List (Ω → Y → ℝ)
@@ -3837,6 +3872,48 @@ noncomputable def sourcePairTerms {Ω Y : Type*} [Fintype Y]
           (f ω y - weightedExpect μ (f ω)) * g ω y) ++
       (sourcePairTerms μ fs).map
         (fun g => fun ω y => weightedExpect μ (f ω) * g ω y)
+
+/-- The pair term with centered coordinates `i<j`. The recursion makes the
+    position pattern explicit: degrees precede `j` except for centered `i`,
+    the `j` factor is centered, and every factor after `j` stays original. -/
+noncomputable def sourcePairAt {Ω Y : Type*} [Fintype Y]
+    (μ : Y → ℝ) : List (Ω → Y → ℝ) → ℕ → ℕ → Option (Ω → Y → ℝ)
+  | [], _, _ => none
+  | f :: fs, 0, j + 1 =>
+      (sourceDeltaAt μ fs j).map
+        (fun g => fun ω y =>
+          (f ω y - weightedExpect μ (f ω)) * g ω y)
+  | f :: fs, i + 1, j + 1 =>
+      (sourcePairAt μ fs i j).map
+        (fun g => fun ω y => weightedExpect μ (f ω) * g ω y)
+  | _ :: _, _, _ => none
+
+/-- Every recursive source-pair error term has a pair of positions `i<j`
+    represented by `sourcePairAt`. A function may occur at multiple positions
+    when list entries coincide, so the conclusion is existential. -/
+theorem sourcePairAt_mem {Ω Y : Type*} [Fintype Y]
+    (μ : Y → ℝ) (fs : List (Ω → Y → ℝ)) (g : Ω → Y → ℝ)
+    (hg : g ∈ sourcePairTerms μ fs) :
+    ∃ i j, i < j ∧ j < fs.length ∧ sourcePairAt μ fs i j = some g := by
+  revert g hg
+  induction fs with
+  | nil => intro g hg; simp [sourcePairTerms] at hg
+  | cons f fs ih =>
+      intro g hg
+      simp only [sourcePairTerms] at hg
+      rcases List.mem_append.mp hg with hfirst | hrest
+      · rcases List.mem_map.mp hfirst with ⟨g', hg', hmap⟩
+        obtain ⟨j, hlen, hj⟩ := sourceDeltaAt_mem μ fs g' hg'
+        refine ⟨0, j + 1, by omega, ?_, ?_⟩
+        · simp
+          omega
+        · simp [sourcePairAt, hj, hmap]
+      · rcases List.mem_map.mp hrest with ⟨g', hg', hmap⟩
+        obtain ⟨i, j, hij, hlen, hj⟩ := ih g' hg'
+        refine ⟨i + 1, j + 1, by omega, ?_, ?_⟩
+        · simp
+          omega
+        · simp [sourcePairAt, hj, hmap]
 
 /-- Evaluating source-parameterized one-centered terms at `ω` recovers the
     corresponding sink-only list. -/

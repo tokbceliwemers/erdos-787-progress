@@ -1,0 +1,149 @@
+# Mesh traces and a transient-branch obstruction in guarded witness chains
+
+**Date:** 2026-12-05  
+**Scope:** Exact statements for unnormalized integer chains. The positive result is a simultaneous odd-modulus trace lemma under a full-successor hypothesis. A guarded Ruzsa/backbone construction shows why this does not force large mass into the terminal mesh class. This is not a counterexample to the unrestricted Erdős bound.
+
+Let $A\subset\mathbb Z_{>0}$ be finite. For a finite set $S$, write
+\[
+S\mathbin{\hat+}S=\{x+y:x,y\in S,\ x\ne y\}.
+\]
+A chain $S_0,\ldots,S_t$ is **full-successor** if
+\[
+S_{i+1}=A\cap(S_i\mathbin{\hat+}S_i)
+\quad(0\le i<t).
+\tag{1}
+\]
+This condition matters: it says that no ambient witness of a pair from $S_i$ is omitted from the next tracked layer. Let $G_i$ be the graph on $S_i$ with edges $xy$ when $x+y\in A$, and write $\alpha_i=\alpha(G_i)$ and $K=\sum_{i=0}^{t}\alpha_i$. Under (1), every such edge lands in $S_{i+1}$, and $\alpha_i\le M(A)$.
+
+## 1. GCD divisibility and the single-step residue split
+
+When both $|S_i|\ge2$ and $|S_{i+1}|\ge2$, put
+\[
+g_i=\gcd\{x-y:x,y\in S_i\}>0.
+\]
+If $|S_{i+1}|\ge2$, then $g_i\mid g_{i+1}$. Indeed, all points of $S_i$ are congruent to some $a_i$ modulo $g_i$, so every successor sum is congruent to $2a_i$ modulo $g_i$. Hence all differences of points in $S_{i+1}$ are divisible by $g_i$.
+
+Write $g_{i+1}=qg_i$. The successor set lies in one residue class $b$ modulo $g_{i+1}$. Express a source point as $x=a_i+g_i u(x)$. A pair can be an edge only if
+\[
+u(x)+u(y)\equiv \gamma \pmod q,
+\qquad \gamma=(b-2a_i)/g_i.
+\tag{2}
+\]
+The residue involution is $u\mapsto\gamma-u$. It has at most two fixed residues. For each nonfixed pair of residue classes, keep the larger occupied class. The union of these chosen classes is independent in the graph whose edges are the actual successor tests: no two selected classes are complementary, and a nonfixed class is not paired with itself. Its size is at least half the mass outside the fixed classes. Thus
+\[
+|S_i\setminus F_i|\le2\alpha_i,
+\tag{3}
+\]
+where $F_i$ is the union of at most two fixed residue classes modulo $g_{i+1}$. For odd $q$, there is exactly one fixed class; for even $q$, there are zero or two.
+
+The word “actual” in (3) is essential. If $\alpha_i$ means the independence number of the full induced graph $G_i$, the argument applies because of the full-successor condition (1). For a merely selected subset $S_{i+1}\subseteq S_i\hat+S_i$, (3) need not follow from the ambient $\alpha_i$: other host witnesses can lie outside the selected successor subset.
+
+A small exact warning example is
+\[
+S_0=\{3,6,15,24\},\qquad S_1=\{21,30\},\qquad
+A=S_0\cup(S_0\mathbin{\hat+}S_0).
+\]
+Here $g_0=3$, $g_1=9$, and $S_1\subset S_0\hat+S_0$. Take terminal residue $c_1=21\bmod9=3$ and $c_0=2^{-1}c_1=6\bmod9$. The normalized residues $r_0(a)=[a-c_0]_9$ of $6,15,24$ are all $0$, but $15+24=39\in A$ and $39\notin S_1$. Thus a same-residue source edge can have its actual target omitted by a non-full successor. In the full host graph all distinct pairs from $S_0$ are edges, so $\alpha_0=1$; it is invalid to infer edge preservation using only the selected $S_1$.
+
+## 2. Simultaneous odd-modulus trace lemma
+
+Assume (1), and suppose $m\ge3$ is odd and divides the terminal mesh $g_t$. Choose $c_t\pmod m$ containing $S_t$, and recursively define
+\[
+c_i=2^{i-t}c_t\pmod m,\qquad
+r_i(a)=[2^{-i}(a-c_i)]_m\in\{0,\ldots,m-1\}.
+\tag{4}
+\]
+Here powers of $2$ are invertible modulo $m$, and $c_{i+1}=2c_i$ modulo $m$.
+
+Let $I\subseteq\{0,\ldots,m-1\}$ be an integer interval, and retain
+\[
+S_i^I=\{a\in S_i:r_i(a)\in I\}.
+\]
+If $x,y\in S_i^I$ have the same parity as integers $r_i(x),r_i(y)$, then
+\[
+r_{i+1}(x+y)=\frac{r_i(x)+r_i(y)}2.
+\tag{5}
+\]
+The right side is an integer in $I$ by convexity, and (4) shows it is the target's least residue. Therefore every same-parity actual edge of the full-successor chain remains an actual edge inside the trace.
+
+Let $G_i^I$ retain just those edges between $S_i^I$ whose target is in $S_{i+1}^I$. Any independent set in $G_i^I$, split into its at most two $r_i$-parity classes, has each class independent in $G_i$. Consequently
+\[
+\alpha(G_i^I)\le2\alpha_i,\qquad
+\sum_{i<t}\alpha(G_i^I)\le2K.
+\tag{6}
+\]
+For $I=\{0\}$ there is only one parity, so the factor $2$ improves to $1$.
+
+The two convex intervals $I_0=\{0\}$ and $I_1=[1,m-1]$ partition each layer. Across the entire chain, one of their traces retains at least half the total vertex mass. The $I_0$ trace has budget at most $K$ and contains the terminal layer. The $I_1$ trace has budget at most $2K$ and its terminal layer is empty, since $m\mid g_t$ implies $r_t(a)=0$ for every $a\in S_t$.
+
+This is a genuine multi-layer statement: the parity loss is at most a single factor of two for the entire fixed-modulus trace, not $2^t$. It does **not** say the filtered vertices are all generated by filtered parents. Some retained target may have only parents of different $r_i$-parity or outside $I$; re-pruning to a recursively generated chain can lose mass. Re-pruning does not increase the trace independence budget, but the generic Turan estimate for the reachable palette still only guarantees a factor $2\alpha(G_i^I)\le4\alpha_i$ in cardinality per step once the source is large enough. Thus “re-prune without mass loss” is not part of the lemma.
+
+## 3. A large transient off-terminal branch with one odd mesh jump
+
+The terminal-coset conclusion one might hope to add to the trace lemma is false. We construct an actual positive-integer host where the initial layer has superpolynomially many points outside the terminal residue class, while $K=\sum_i\alpha_i$ remains polynomial in the Ruzsa parameter.
+
+Take a standard carry-free scalar Ruzsa tower with grade slices $\mathcal R_i$, depth $T_0$, and
+\[
+|\mathcal R_0|=\exp(\Theta(d^2)),\qquad
+k_0:=M\!\left(\bigcup_i\mathcal R_i\right)=\exp(O(d)),\qquad
+T_0\le k_0.
+\tag{7}
+\]
+For a subset $X$ of a grade slice, define its complete reachable palette by
+\[
+W(X)=\{x+y:x,y\in X,\ x\ne y,\ x+y\in\textstyle\bigcup_i\mathcal R_i\}.
+\]
+Start with $\mathcal B_0=\mathcal R_0$ and recursively set $\mathcal B_{i+1}=W(\mathcal B_i)$. Since same-grade sums in the original carry-free tower can only land in its next grade, each $\mathcal B_{i+1}$ is the full actual successor of $\mathcal B_i$ within $\mathcal R_{i+1}$. Stop at the last nonempty branch grade $T\le T_0$. Every induced branch graph is the corresponding same-grade subgraph of the Ruzsa host, so its independence number is at most $k_0$; the initial size remains $|\mathcal B_0|=|\mathcal R_0|$.
+
+Fix $q=3$ and choose an integer $G>3(T+3)$ divisible by $3$. In an internal scalar coordinate, define
+\[
+U_i=\{3x+2^iG+2^i:x\in\mathcal B_i\}\quad(0\le i\le T),
+\qquad
+C_i=\{2^iG+3m:|m|\le T+3-i\}\quad(0\le i\le T+3).
+\tag{8}
+\]
+All internal values are positive. The branch sum equations are exact:
+\[
+(3x+2^iG+2^i)+(3y+2^iG+2^i)
+=3(x+y)+2^{i+1}G+2^{i+1}.
+\tag{9}
+\]
+For the backbone, target index $m\ne0$ in $C_{i+1}$ is generated by source indices $0,m$, and target index $0$ by $1,-1$.
+
+Now add an exact grade coordinate. Let $u_{\max}$ be the largest internal value in (8), and choose an integer base $\mathsf B>2u_{\max}$ divisible by $3$. Encode internal value $u$ at grade $i$ as
+\[
+\lambda_i(u)=2^i\mathsf B+u.
+\tag{10}
+\]
+Every pair sum has lower coordinate below $\mathsf B$, so there is no carry. A same-grade sum has grade coordinate $2^{i+1}$; a different-grade sum has coordinate $2^i+2^j$, which is not a power of two. Thus cross-grade sums cannot be host elements, and same-grade sums can only be witnessed in the next grade. This exact grade encoding replaces any numerical-window separation assumption.
+
+Let $S_i$ be the encoded image of $U_i\cup C_i$ for $i\le T$, and of $C_i$ for $T<i\le T+3$; put $A=\bigcup_iS_i$. Since $\mathsf B\equiv0\pmod3$, the encoded branch and backbone residues modulo $3$ are respectively $2^i$ and $0$. A mixed internal sum has residue $2^i$, different from both next-grade residues $2^{i+1}$ and $0$. Hence there are no branch-backbone edges. By (9), the complete reachable branch definition, and the backbone construction,
+\[
+S_{i+1}=A\cap(S_i\mathbin{\hat+}S_i)\quad(0\le i\le T+2).
+\tag{11}
+\]
+This is a full-successor chain in an actual positive-integer host.
+
+For $i\le T$, the backbone has consecutive $3$-spaced points, while a branch-backbone difference is nonzero modulo $3$. Therefore the gcd of all differences in $S_i$ is $g_i=1$. After the branch ends, $S_{T+1}=C_{T+1}$ has at least three points and $g_{T+1}=3$; also $g_{T+2}=3$. The only nontrivial mesh coarsening is the odd jump $1\to3$. Use $t=T+2$ as the non-singleton terminal layer for the trace lemma.
+
+There are no conflict edges between grades or between $U_i$ and $C_i$. The branch graph in each grade is the original Ruzsa same-grade graph; the backbone contribution is at most $|C_i|$. Thus
+\[
+K=\sum_i\alpha(G_A[S_i])=M(A)
+\le (T+1)k_0+\sum_{i=0}^{T+3}|C_i|
+=(T+1)k_0+(T+4)^2
+=O(k_0^2).
+\tag{12}
+\]
+But $U_0\equiv1\pmod3$ is wholly outside the terminal backbone coset $0\bmod3$, and
+\[
+|U_0|=|\mathcal R_0|=\exp(\Theta(d^2))>K^C
+\]
+for every fixed $C$ and sufficiently large $d$, since $\log K=O(d)$.
+
+For the trace modulus $m=3$ and terminal residue $c_t=0$, the normalized residue $r_i(a)=2^{-i}a\bmod3$ is $0$ on every $C_i$ and $1$ on every $U_i$. The terminal-aligned trace is only the small backbone; the large nonzero trace is a genuine Ruzsa branch that terminates before the backbone. The trace lemma remains valid, but there is no bound on the mass of such a transient off-terminal branch by any fixed power of $K$.
+
+## 4. Conclusion
+
+The gcd divisibility and single-step fixed-class split are valid only when the successor layer contains **all** actual ambient witnesses for the source. Under that condition, a fixed odd terminal modulus yields a simultaneous trace retaining at least half the total chain mass with at most a factor-two local independence cost. Some cross-parity edges remain if their targets are in the trace and others can be lost; the parity split is what controls this potential loss.
+
+This does not amortize successive retries or control the mass of a large trace that terminates before the terminal mesh. The guarded Ruzsa/backbone example realizes exactly that failure with one odd coarsening jump and a full actual successor chain. Thus stable-mesh interior holes are not the only remaining issue: transient branch mass must also be charged. The construction stays at the Ruzsa square-root scale and is not a disproof of the unrestricted bound.
