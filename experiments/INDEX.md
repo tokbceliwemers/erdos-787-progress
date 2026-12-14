@@ -69,3 +69,14 @@ STATUS §§2, 6. Two mid-run implementation bugs (block-boundary shuffle,
 product column-sort) were found, fixed, affected runs redone, disclosed in
 STATUS §7. **Neither milestone (beating `O(log log N)` steps, or the
 terminal-cost milestone CON-10) was met by any tested family.**
+
+## Overnight 2026-12-15 (`experiments/overnight-2026-12-15/`, see its STATUS.md)
+
+| ID | Track | Question | Verdict | Evidence | Next step |
+|---|---|---|---|---|---|
+| OV-01 | Lemma M refutation | Hybrid blocks+backbone family vs Lemma M (audit §H.4) | **Refuted as formulated** (paper proof; A–F verified, D corrected to hit-prob q) | `overnight-2026-12-15/phase1-lemmaM/REFUTATION.md` | AUD-08 still open; do not reuse Lemma M form |
+| OV-02 | Capacity W1–W3 | Weighted energy lemmas (exact constants) | **Proved on paper** (W1 = 1/A exact; W2 as proposed; W3 incl. endpoints; Σψ=W ambient-group correction) | `overnight-2026-12-15/phase2-capacity/CAPACITY.md` | Feed low-D retention (OV-04) |
+| OV-03 | Capacity calibration | W on intervals/Sidon/products/towers/hybrid | Numerical + exact brackets; W tracks \|F+F\| ∈[0.618,0.990]; block-concentration refuted | `phase2-capacity/results/` | Intermediate-D* families |
+| OV-04 | Fourier/Bohr propagation | Backward recurrence + ψ constancy → retention (R) | Recurrence/tail **proved** (τ=1/(8D) exact); low-D* retention **conditional** on general-measure Chang (quoted, unverified) | `phase4-fourier/FOURIER.md` | Verify Chang bound w/ explicit constants |
+| OV-05 | Adversarial constructions | Defeat capacity retention with genuine chains | **Not defeated** by any family (backbone-floor tension T/t_R ≤ 1/4 for hybrid mechanism) | `phase5-constructions/CONSTRUCTIONS.md` | New mechanism breaking density tension |
+| OV-06 | Retention (R) itself | W(F_t) > N/(8A²) at t=⌈4log₂(2A)⌉ | **Open in general**; proved low-D* dense case (conditional); untested at t_R by hybrid (h/t_R→0.013) | `overnight-2026-12-15/STATUS.md`, `RETENTION-NOTES.md` | Intermediate-D* realizability (smallest unresolved input) |

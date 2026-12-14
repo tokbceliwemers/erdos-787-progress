@@ -599,3 +599,5 @@ install only after Phase 3 approval). On conflict, the draft file wins.
 STATUS Verdict + §§5–6 + §8 → `experiments/INDEX.md` (draft:
 `INDEX-DRAFT.md` in this folder) → frozen `THEOREM.md`/`Audit787.lean`
 before citing any 1/13 statement.
+
+**Overnight update (2026-12-15, experiments/overnight-2026-12-15/STATUS.md):** Lemma M (audit H.4) is **refuted as formulated** by the hybrid blocks+backbone family (Theta(log log N) steps only; AUD-08 remains open). Weighted capacity W1-W3 are proved on paper (W1 constant exactly 1/A; sum-psi = W over the ambient group). Capacity retention (R) is proved conditionally in the low-D* dense-hull case via Fourier/Bohr propagation (tau=1/(8D) tail exact; c0=5/8), contingent on an unverified general-measure Chang dimension bound - now the smallest unresolved input, together with intermediate-D* realizability. No tested construction defeats retention; no unrestricted bound improved. Details: overnight STATUS sections 1-10.

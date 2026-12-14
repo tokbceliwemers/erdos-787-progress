@@ -1,0 +1,37 @@
+{
+ "date": "2026-12-15",
+ "all_pass": true,
+ "note": "Sanity checks of paper-proof identities; not themselves proofs. See CAPACITY.md.",
+ "checks": [
+  {
+   "check": "exact_rational_identities",
+   "pass": true,
+   "detail": "60 trials x 6 identities (E=sum A^2; sum(p*q)^2=sum A_p A_q; sum q*triple = <p*p,p*q>; (sum p^2)^2<=E; Euler sum p*triple=E; sum_ambient triple=1); failures=0"
+  },
+  {
+   "check": "W1_bruteforce",
+   "pass": true,
+   "detail": "150 random small graphs (n<=8), alpha by enumeration, rational p; failures=0; min(A*LHS-1)=0.000000"
+  },
+  {
+   "check": "MotzkinStraus_bound_used_in_W1",
+   "pass": true,
+   "detail": "same 150 graphs; E_H <= (1-1/alpha)/2; failures=0"
+  },
+  {
+   "check": "gradient_formula_4triple_finitediff",
+   "pass": true,
+   "detail": "12 random p (float, numeric check): max |fd - 4*triple| = 5.902e-11"
+  },
+  {
+   "check": "dual_chain_inequality",
+   "pass": true,
+   "detail": "200 random float p,q: max (sum q*triple_p)^2/(E(p)^1.5 E(q)^0.5) = 0.999884 (must be <=1)"
+  },
+  {
+   "check": "W2_ingredients",
+   "pass": true,
+   "detail": "200 random float trials: max(U/sqrt(E), V/(sqrt|Y|sqrt(E))) = 0.999956 (must be <=1)"
+  }
+ ]
+}
