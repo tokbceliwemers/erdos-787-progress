@@ -86,10 +86,14 @@ Indeed the Bernstein exponent is at least
 Take
 \[
  u=\frac1{100r},\qquad \zeta=\frac{\varepsilon}{1000r},\qquad
- m\ge C\frac{p_0}{u\zeta},\qquad
- p_0=\lceil\log(2/\alpha'_1)\rceil.
+ p_0=\lceil\ln(2/\alpha'_1)\rceil\ge1,
 \tag{6}
 \]
+and choose $m$ to be the least integer with
+$2Cp_0/(mu)\le\zeta$ (with the Lean-checked constant $C=120$,
+$m\ge240p_0/(u\zeta)$). Minimality, giving also
+$m\lesssim p_0/(u\zeta)$, is what makes (11) valid; the bare condition
+$m\ge Cp_0/(u\zeta)$ in earlier drafts was insufficient.
 Markov's inequality then says at least half the tuples in \(D^m\) satisfy
 \(\|E_{\mathbf a}\|_{L^{p_0}(\mu_{B^\#})}\le\zeta\).
 
@@ -165,15 +169,17 @@ Consequently the sampler replaces A.5's rank by an upper budget
        \mathcal L(\alpha'_1)\mathcal L(\alpha'_2).
 \tag{12}
 \]
-For the radius estimate, take \(d'=\lceil C(1+\log(2|B_0|/|T|))\rceil\)
-with a sufficiently large absolute \(C\). This is a budget for
-\(|\Delta|\), not necessarily the number of characters actually added:
-Proposition 5.3 charges the relative density logarithm in its radius.
+For the radius estimate, take the budget
+\(D=\lceil C(1+L_T)\rceil\), \(L_T=\log(2|B_0|/|T|)\), with a sufficiently
+large absolute \(C\), so \(|\Delta|\le D\). This is a budget, not the
+number of characters actually added: Proposition 5.3 charges
+\(L_T=\log(2/\mu_{B_0}(T))\) in its radius, not literal \(|\Delta|\)
+(referee clarification 2026-12-05; swarm-confirmed 2026-12-10).
 The regular local Chang step starts from \(B_0\), whose width is
 \(\asymp\rho/(rd)\), rather than \(\asymp\rho/d\). Its output width is
 \[
- \rho'\gg\frac{\rho\,\nu}{r d^3(1+d')}.
-\tag{13}
+ \rho'\gg\frac{\rho\,\nu}{r d^3 D}.
+\tag{13'}
 \]
 The only new width loss is the factor \(r\), hence \(O(\log r)\) in
 logarithmic width. These are precisely the support, local spectrum, and
@@ -226,21 +232,21 @@ smaller \(i\)th dilate. No witness is assumed to lie in a source scale.
 After the sampler is inserted, Beker's published local formulas become
 \[
 \begin{aligned}
- d_{34}^{\rm rel}
+ D_{34}
  &\ll \varepsilon^{-1}p^2
  \mathcal L(\varepsilon\sqrt{\alpha_1\alpha_2})^2
  \mathcal L(\alpha_1)\mathcal L(\alpha_2),\\
  \rho_{34}^{\rm rel}
  &\gg \frac{\rho\,\varepsilon\sqrt{\alpha_1\alpha_2}}
- {r_{34}d^3(1+d_{34}^{\rm rel})},
+ {r_{34}d^3D_{34}},
  \qquad r_{34}=O(\mathcal L(\varepsilon\sqrt{\alpha_1\alpha_2})),\\
- d_{35}^{\rm rel}
+ D_{35}
  &\ll \varepsilon^{-3}
  \mathcal L(\min(\varepsilon,\gamma_C))^2
  \mathcal L(\varepsilon\alpha)^2\mathcal L(\alpha)^2,\\
  \rho_{35}^{\rm rel}
  &\gg \frac{\lambda'\rho\,\varepsilon\alpha}
- {r_{35}d^5(1+d_{35}^{\rm rel})},
+ {r_{35}d^5D_{35}},
  \qquad r_{35}=O(\mathcal L(\varepsilon\alpha)).
 \end{aligned}
 \tag{17}

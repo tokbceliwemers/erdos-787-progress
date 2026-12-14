@@ -1,0 +1,9 @@
+Independent construction track for Erdős #787. Use C:\Users\skaya\Desktop\temp\787-asymptotic-next\construction as your own new work folder. Do not change the release, original notes, or other experiments. Do not push, publish or send anything.
+
+Read MIDPOINT-RESEARCH-NOTE.md §1 and §5, and RANDOM-THINNING.md. Audit the model and terminal cost first. Try to DISPROVE the square-root-scale guess rather than tune the existing lower bound.
+
+Find correlated midpoint sets giving longer cheap geometric contraction chains than fresh independent thinning. With N = |F_0|, each next layer must be a subset of actual distinct-pair midpoints. Join distinct x,y in F_i exactly when their midpoint belongs to F_(i+1). Charge the true independence number a_i of this graph, including the cost |F_last| of terminating. No missing active edges; do not merely bound average degree. Never count a large unfinished terminal layer as free.
+
+First milestone: an unbounded family of partial chains with factors between 1/4 and 1/2, a_i ≤ C log^3(2N), and length growing faster than log log N. Try correlated thinning in several scales or several coordinates, testing exact collisions including parity. Reproduce the control in RANDOM-THINNING.md and test why a proposed family escapes that obstruction. A search over small examples can falsify an invariant but cannot establish an asymptotic claim.
+
+Main milestone: ANY completed family with K = sum a_i and log N / log^2(2K) tending to infinity. A polylogarithmic K would be stronger still. Give a proof of an upper bound for every independent set and show how to realize the chain by actual hosts. Distinguish a subsequence from all large sizes; do not assume monotonicity of g. If a construction fails, report the first large independent subset or quantitative reason. Save code, exact instances and the verdict in construction/STATUS.md. Stop at a meaningful milestone; no multi-day Lean work yet.
