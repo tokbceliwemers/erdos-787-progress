@@ -1,0 +1,26 @@
+{
+ "failure_instances_checked": 8,
+ "failure_instances_bad": [],
+ "randdens_p001_topfrac": {
+  "n": 2008,
+  "m": 669,
+  "pool_int_size": 181210,
+  "fft_matches_pairs": true,
+  "top_sum": 11679,
+  "total_pairs": 2015028,
+  "top_frac": 0.0057959492374299515,
+  "davg_max_anyY": 11.632470119521912,
+  "alpha_lower_bound_anyY_Turan": 158.95545218008357
+ },
+ "cantor_k11_topfrac": {
+  "n": 2048,
+  "m": 683,
+  "pool_int_size": 175099,
+  "fft_matches_pairs": true,
+  "top_sum": 124928,
+  "total_pairs": 2096128,
+  "top_frac": 0.05959941377625794,
+  "davg_max_anyY": 122.0,
+  "alpha_lower_bound_anyY_Turan": 16.650406504065042
+ }
+}

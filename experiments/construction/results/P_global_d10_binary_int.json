@@ -1,0 +1,1 @@
+{"cfg": {"Ks": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2], "mode": "global", "pool": "int", "max_steps": 2, "seed": 21}, "history": [{"step": 0, "n": 1024, "m_next": 0, "stop": "empty pool"}], "certs": [{"step": 0, "kind": "empty_pool", "pool_size": 0}], "wall_seconds": 0.07430791854858398}

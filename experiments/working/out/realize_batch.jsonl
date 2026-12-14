@@ -1,0 +1,4 @@
+{"task": [30, 7, null, 0, 20], "output": "{\"task\": [30, 7, null, 0, 20], \"status\": \"BUDGET\", \"attempts\": 6382}", "wall": 60.6}
+{"task": [30, 7, null, 1, 24], "output": "{\"task\": [30, 7, null, 1, 24], \"status\": \"BUDGET\", \"attempts\": 6832}", "wall": 60.6}
+{"task": [30, 7, null, 1, 24], "output": "{\"task\": [30, 7, null, 1, 24], \"status\": \"BUDGET\", \"attempts\": 37870}", "wall": 300.5}
+{"task": [30, 7, null, 0, 20], "output": "{\"task\": [30, 7, null, 0, 20], \"status\": \"BUDGET\", \"attempts\": 36257}", "wall": 300.5}

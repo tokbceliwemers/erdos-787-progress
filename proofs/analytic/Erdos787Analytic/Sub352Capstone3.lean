@@ -1,0 +1,3180 @@
+import Erdos787Analytic.Sub322KmRecord2
+import Erdos787Analytic.Sub326DblEta
+import Erdos787Analytic.Sub318Ss51Forall
+import Erdos787Analytic.Sub317Sampling
+import Erdos787Analytic.Sub331Prop810V3
+import Erdos787Analytic.Sub329Rank1Fix
+import Erdos787Analytic.Sub330M1aResid
+import Erdos787Analytic.Sub312Bridges
+import Erdos787Analytic.Sub321M45
+import Erdos787Analytic.Sub316B3
+import Erdos787Analytic.Sub324PrimeSmall
+import Erdos787Analytic.Sub315SmoothAlign
+import Erdos787Analytic.Sub310FibreLemma2
+import Erdos787Analytic.Sub332Iiiw
+import Erdos787Analytic.Sub319SuccMinC
+import Erdos787Analytic.Sub323H77Weak
+import Erdos787Analytic.Sub304Ex73Exact
+import Erdos787Analytic.Sub301Ex73
+import Erdos787Analytic.Sub313B2
+import Erdos787Analytic.Sub320M1a
+import Erdos787Analytic.Sub299Ss51
+import Erdos787Analytic.Sub334IiivFix
+import Erdos787Analytic.Sub333Rank1Succ
+import Erdos787Analytic.Sub337PrimeEff
+import Erdos787Analytic.Sub335Exponent
+import Erdos787Analytic.Sub338PrimeStrong
+import Erdos787Analytic.Sub341D12
+import Erdos787Analytic.Sub343D12Uncond
+
+/-!
+# Sub275: capstone3 -- Sub342 rerun with the `d0`-dependent strong
+# constants `Cprog274`/`Csize274` (Sub343) in place of the fixed
+# `hCpDom270`/`hCsDom270` domination fields.
+
+Scratch only: `C:\Temp\opencode\sub275_capstone3.lean` (+ report
+`C:\Temp\opencode\sub275_capstone3.md`). No edits to `proofs/`,
+`verify_all.py`, `README.md`, `PROOF_STATUS.md`. No `sorry`.
+Verify with `lake env lean C:\Temp\opencode\sub275_capstone3.lean` from
+`C:\Users\skaya\Desktop\temp\proofs\analytic`.
+Namespace `Erdos787Analytic.Sub352Capstone3`. This file is a copy of
+`Sub342Capstone2.lean` (namespace renamed) with the patch list applied:
+
+* Record `KmInputs275` (= Sub343 `KmInputs274` text, renamed): the
+  unsatisfiable fixed-constant fields `hCpDom270`/`hCsDom270`
+  (Sub335 `cp271_unbounded272`) are deleted and replaced by the single
+  field `hTboundS270 : ∀ r ≥ 2, log (T271Strong273 r) ≤ 40·log (r+2)`
+  (Sub338 `log_T271Strong273_le273`, all `r`, `C_T = 40`; discharged by
+  `hTboundS270_discharged275` below), and `hRank1Form272` is restated
+  at the strong threshold (`Rank1FormStrong274`, Sub343).
+* `hProp810_275_of_record`: Prop 8.10 outcome at the `d0`-dependent
+  `Cprog274 K63 d0`/`Csize274 K63 d0` (Sub343), domination at instance
+  rank from the record's own `hTboundS270` field via Sub341 generic
+  domination (`Cp271S274_le_Cprog274_of_KmInputs275` below).
+* `step275` (= `step270` rerun): outcome restated with
+  `Cprog274 K63 d0`/`Csize274 K63 d0` in place of record
+  `Cprog`/`Csize` (`ManyProps270`/`StepProps270` instantiations).
+  Rank-1 branches: at rank 1 the `Csize` term of `loss270` vanishes
+  (`logb 2 1 = 0`), so the record-`Csize` rank-1 step converts to the
+  `Csize274` step (`stepProps270_rank1_Csize_irrel`); the rank-`r'=0`
+  nice subcase uses `Csize274 ≤ Cprog274`
+  (`Csize274_le_Cprog274_275`). The greedy chain
+  (`nextCfg275`/`seqCfg275`/`TerminalAt275`) is likewise instantiated
+  at `Cprog274`/`Csize274`.
+* `loss_bound275`/`csizeterm_le_loss275`: per-step loss at
+  `Csize274 K63 d0`, bounded by `Closs275 h · (d0+2)^11` with
+  `Closs275 h = CsCoefS272 K63 40 · Acoef272 K63 · Lb272 K63
+  + (stage-3 record terms)`.
+* `final_arith275` (= `final_arith270` rerun): many term bounded via
+  Sub335 `prop810Term_le272` at `Cprog274 ≤ CpCoefS272 · D` (Sub343
+  `Cprog274_le_coef274`, the per-rank conjunct of Sub343
+  `kmExponent12_uncond274`); total coefficient
+  `C0total275 h = CpCoefS272·Acoef·Lb + 2 + 2·Cstep265·Closs275 h`
+  `= CtotalS272 K63 40 + 2·Cstep265·(stage-3 terms)` (lemma
+  `C0total275_eq_275`), and
+  `Cexpl275 h = C0total275 h · 531441 / (log 2)^11`.
+  NOTE (deviation from a pure `CtotalS272` coefficient): `totalLossS272`
+  contains only the Prop-8.10 `cpUB`/`csUB` terms; the stage-3 record
+  losses (`C10`/`Cd2`/`Cr` terms of `loss270`, bounded in
+  `loss_bound275`) are not in `totalLossS272`, hence the additive
+  `2·Cstep265·(stage-3)` term. `CtotalS272 K63 40 ≤ C0total275 h`
+  (`CtotalS272_le_C0total275_275`) and
+  `totalLossS272 K63 40 d0 ≤ C0total275 h · (d0+2)^12`
+  (`exponent12_275`, from Sub343 `final_arith274_inst`).
+* `kmInput230le_unconditional275`: assembly modulo exactly the
+  remaining `KmInputs275` fields (see report).
+
+Remaining record fields = Sub343 `KmInputs274` fields minus the
+discharged `hTboundS270`: the nonnegativity/lower-bound fields
+(`hCprog`..`hCss`, `hK63ge`, `hCss271ge`, `hCsize_le_Cprog`, `hC10ge`,
+`hCd2ge`, `hCprog_ge`, `hCsize_ge`, all at record choice) and the
+interfaces `hRed272`, `hRank1Form275`, `hRank1Needed270`,
+`hRank1High270`, `hEx73_270`, `hWidth270`, `hRepair`, `hDblEta270`.
+-/
+
+open Erdos787Analytic
+open Erdos787Analytic.Sub230KMHp1
+open Erdos787Analytic.Sub281Km6
+open Erdos787Analytic.Sub288Km8
+open Erdos787Analytic.Sub291Km89Stage
+open Erdos787Analytic.Sub294Km810
+open Erdos787Analytic.Sub295Km89Avg
+open Erdos787Analytic.Sub296SandersRel
+open Erdos787Analytic.Sub297OneStep
+open Erdos787Analytic.Sub298CrootSisask
+open Erdos787Analytic.Sub285Km7
+open Erdos787Analytic.Sub292Km85Dyadic
+open Erdos787Analytic.Sub302KmAssembly
+open Erdos787Analytic.Sub312Bridges
+open Erdos787Analytic.Sub313B2
+open Erdos787Analytic.Sub310FibreLemma2
+open Erdos787Analytic.Sub308Mink2
+open Erdos787Analytic.Sub307Prop810
+open Erdos787Analytic.Sub286BogSharp
+open Erdos787Analytic.Sub300RelTransfer
+open Erdos787Analytic.Sub127L2kEnergy
+open Erdos787Analytic.Sub322KmRecord2
+open Erdos787Analytic.Sub317Sampling
+open Erdos787Analytic.Sub318Ss51Forall
+open Erdos787Analytic.Sub326DblEta
+open Erdos787Analytic.Sub331Prop810V3
+open Erdos787Analytic.Sub329Rank1Fix
+open Erdos787Analytic.Sub330M1aResid
+open Erdos787Analytic.Sub321M45
+open Erdos787Analytic.Sub316B3
+open Erdos787Analytic.Sub324PrimeSmall
+open Erdos787Analytic.Sub315SmoothAlign
+open Erdos787Analytic.Sub332Iiiw
+open Erdos787Analytic.Sub319SuccMinC
+open Erdos787Analytic.Sub323H77Weak
+open Erdos787Analytic.Sub304Ex73Exact
+open Erdos787Analytic.Sub301Ex73
+open Erdos787Analytic.Sub320M1a
+open Erdos787Analytic.Sub299Ss51
+open Erdos787Analytic.Sub334IiivFix
+open Erdos787Analytic.Sub333Rank1Succ
+open Erdos787Analytic.Sub337PrimeEff
+open Erdos787Analytic.Sub270Km44
+open Erdos787Analytic.Sub276Km5
+open Erdos787Analytic.Sub335Exponent
+open Erdos787Analytic.Sub338PrimeStrong
+open Erdos787Analytic.Sub343D12Uncond
+
+namespace Erdos787Analytic.Sub352Capstone3
+
+/-- Terminal rank bound (Sub322 `Rbound269` formula, `K63`-explicit):
+`r ≤ Rbound270 K63 D` for `D = d0 + 2`. -/
+noncomputable def Rbound270 (K63 : ℕ) (D : ℝ) : ℝ :=
+  (1 + Cstep265 * (K63 : ℝ)) * D ^ 9
+
+/-- Sub304 width hypothesis (pairwise slice-interval width), general `m`:
+`((100r+1)/(100r-1)) · sliceLo i < sliceHi j` for all `i, j`. -/
+def Width270 {r' : ℕ} (Ns' : Fin r' → ℕ) (m : Fin r' → ℕ) : Prop :=
+  ∀ i j, ((100 * (r' : ℝ) + 1) / (100 * (r' : ℝ) - 1))
+      * sliceLo266 Ns' m i < sliceHi266 Ns' m j
+
+
+/-- Per-step `log₂`-size loss (Lemma 6.6 three-term form), constants-explicit
+version of Sub302 `loss265` (which took the whole record). -/
+noncomputable def loss270 (Csize C10 Cd2 Cr d0 : ℝ) (r : ℕ) : ℝ :=
+  Csize * (r : ℝ) * Real.logb 2 (r : ℝ)
+    + (C10 * (d0 + 2) ^ 10 + Cd2 * (d0 + 2) ^ 2 * ((r : ℝ) + 1)
+      + Cr * ((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1)) + 1
+
+
+
+/-- Terminal many-progressions bound with the uniform `κ = 1/2` weakening
+(Sub302 `ManyProps265` at coefficient `1`; the `1/2` is what the rank-1
+branch of Sub313 `Rank1Needed` supplies, and it is absorbed in
+`C0total275` by the `+2` density coefficient). -/
+def ManyProps270 {Cprog : ℝ} (c : Cfg265) : Prop :=
+  (1 / 4 : ℝ) * (c.1 : ℝ) ^ (-(Cprog * (c.1 : ℝ))) * density265 c
+    * (c.2.2.card : ℝ) ^ 2
+    ≤ ((midCount261 c.2.2 : ℕ) : ℝ)
+
+
+
+/-- One Lemma 6.6 step, constants-explicit version of Sub302 `StepProps265`:
+subset, density increment `(1+1/1024)`, rank step `≤ K63·(d0+2)^8`,
+multiplicative size loss `2^{-loss270}`, midpoint monotonicity. -/
+def StepProps270 {K63 : ℕ} {Csize C10 Cd2 Cr : ℝ} (d0 : ℝ) (c c' : Cfg265) :
+    Prop :=
+  c'.2.2 ⊆ box261 c'.2.1 ∧
+  (1 + 1 / 1024) * density265 c ≤ density265 c' ∧
+  (c'.1 : ℝ) ≤ (c.1 : ℝ) + (K63 : ℝ) * (d0 + 2) ^ 8 ∧
+  (2 : ℝ) ^ (-(loss270 Csize C10 Cd2 Cr d0 c.1)) * (c.2.2.card : ℝ)
+    ≤ (c'.2.2.card : ℝ) ∧
+  ((midCount261 c'.2.2 : ℕ) : ℝ) ≤ ((midCount261 c.2.2 : ℕ) : ℝ)
+
+
+
+/-- At rank 1, `ManyProps270` is exactly Sub313 `ManyPropsWeak (1/2)`
+(the factor `(1:ℝ)^(-(Cprog·1)) = 1`). -/
+theorem manyProps270_rank1_iff {Cprog : ℝ} {Ns : Fin 1 → ℕ}
+    {A : Finset (Fin 1 → ℤ)} :
+    ManyProps270 (Cprog := Cprog) ⟨1, Ns, A⟩ ↔ ManyPropsWeak (1 / 4) ⟨1, Ns, A⟩ := by
+  constructor
+  · intro hh
+    simpa [ManyProps270, ManyPropsWeak, density265] using hh
+  · intro hh
+    simpa [ManyProps270, ManyPropsWeak, density265] using hh
+
+
+
+/-- **Per-step RelTransfer (269)**: the setup of Sub310
+`rel_dichotomy267_of_transfer267` (lines 695-727) verbatim — base data
+`(γ, ρ, S, X)`, active `χ` with `τ₀`, the fibre link, `(iii-Q)` at
+`c₁ = 1/32` and `(iii-V)` at `c₀ = 1/64` — with conclusion
+`domination ∨ RelTransfer267-conclusion` (the domination disjunct is the
+terminal branch of the Sanders iteration). No `c₀ c₁` existentials: the
+constants are Sub310's `relTransfer267_one_div_64` constants. -/
+def RelPerStep270 {G : Type*} [AddCommGroup G] [Fintype G] [DecidableEq G] :
+    Prop :=
+  ∀ {k : ℕ} (γ : Fin k → AddChar G ℂ) {ρ : ℝ} (hρ0 : 0 < ρ) (hρ2 : ρ ≤ 2)
+    (hreg : IsRegularBohr (Finset.univ.image γ) ρ)
+    (hdpos : 0 < ((Finset.univ.image γ).card : ℝ))
+    {S X : Finset G} (hS : S.Nonempty) (hX : X.Nonempty)
+    (hXB : X ⊆ bohrSet (Finset.univ.image γ) ρ)
+    (χ : AddChar G ℂ) (hχact : ∃ y ∈ coordKer γ, χ y ≠ 1)
+    {τ₀ : ℝ} (hτ0pos : 0 < τ₀) (hτ014 : τ₀ ≤ 1 / 4)
+    (hτ0coeff : τ₀ ≤ ‖relCoeff264 X χ‖)
+    (hlink : ∃ x0 : G, X = (S ∩ (bohrSet (Finset.univ.image γ) ρ).image
+      (fun b => x0 + b)).image (fun s => s - x0))
+    (hc1le : (1 / 32 : ℝ) ≤ ((X.card : ℝ) / (S.card : ℝ)) * τ₀ ^ 2 / 2)
+    (hVrel : ∀ ρ' : ℝ, floor265 (Finset.univ.image γ) ρ τ₀ X ≤ ρ' →
+      ρ' ≤ 2 * floor265 (Finset.univ.image γ) ρ τ₀ X →
+      IsRegularBohr (insert χ (Finset.univ.image γ)) ρ' →
+      ((Fintype.card G : ℝ) /
+          ((bohrSet (Finset.univ.image γ) ρ).card : ℝ)) * (1 + (1 / 64 : ℝ)) ≤
+        ∑ ψ : AddChar G ℂ, ‖relCoeff264 X ψ‖ ^ 2 *
+          ‖fourierCoeff (densityOfSubset
+            (bohrSet (insert χ (Finset.univ.image γ)) ρ')) ψ‖ ^ 2),
+    compFourth X (1 / 4 : ℝ) < (1 / 2 : ℝ) * specFourth X (1 / 4 : ℝ) ∨
+    ∃ (χ : AddChar G ℂ) (ρ' : ℝ) (x' : G) (τ : ℝ),
+      (∃ y ∈ coordKer γ, χ y ≠ 1) ∧ 0 < τ ∧ τ ≤ 1 / 4 ∧
+      τ ≤ ‖relCoeff264 X χ‖ ∧ 0 < ρ' ∧ ρ' ≤ ρ ∧
+      ((ρ * (1 / 2) * τ ^ 2) /
+        (1000000 * ((Finset.univ.image γ).card : ℝ) ^ 2 *
+          (1 + (2 * Real.log ((2 * ((bohrSet (Finset.univ.image γ) ρ).card : ℝ)) /
+              (X.card : ℝ)) + 2 * Real.log 2)))) ≤ ρ' ∧
+      IsRegularBohr (insert χ (Finset.univ.image γ)) ρ' ∧
+      ((X.card : ℝ) / ((bohrSet (Finset.univ.image γ) ρ).card : ℝ)) *
+          (1 + (1 / 64 : ℝ)) ≤
+        dens127 S (bohrSet (insert χ (Finset.univ.image γ)) ρ') x' ∧
+      (1 / 32 : ℝ) ≤ condMeanSq264 γ
+        (fun i => if i ∈ S then ((S.card : ℝ))⁻¹ else 0) χ / 2
+
+
+
+/-- `RelPerStep270` is **proved** (not an extra assumption): Sub310
+`rel_dichotomy267_of_transfer267` at `relTransfer267_one_div_64`. -/
+theorem relPerStep270_proved {G : Type*} [AddCommGroup G] [Fintype G]
+    [DecidableEq G] : RelPerStep270 (G := G) := by
+  intro k γ ρ hρ0 hρ2 hreg hdpos S X hS hX hXB χ hχact τ0
+    hτ0pos hτ014 hτ0coeff hlink hc1le hVrel
+  exact rel_dichotomy267_of_transfer267 relTransfer267_one_div_64 γ hρ0 hρ2
+    hreg hdpos hS hX hXB χ hχact hτ0pos hτ014 hτ0coeff hlink hc1le hVrel
+
+
+
+/-- B4 corrected packaging is exactly Sub312 `nextPack267` (with the
+missing `A' ⊆ A`): the amended `hNextPack269` field shape. -/
+theorem nextPack269_of_267 {r r' : ℕ} {Ns : Fin r → ℕ} {Ns' : Fin r' → ℕ}
+    {A A' : Finset (Fin r → ℤ)} {φ810 : (Fin r → ℤ) → (Fin r' → ℤ)}
+    {P A2 : Finset (∀ i, ZMod (Ns' i))} {R : ℕ}
+    (hA'sub : A' ⊆ A)
+    (hA2eq : A2 = ((A'.image φ810).image (modMap262 Ns')))
+    (hprog : IsProperProg262 P R)
+    (hfreeG : Freiman2HomG262 ((A'.image φ810).filter
+      (fun x => modMap262 Ns' x ∈ P)) (modMap262 Ns'))
+    (hfreeφ : Freiman2Hom261 A' φ810)
+    (hinjMod : Set.InjOn (modMap262 Ns') ↑(A'.image φ810)) :
+    ∃ (Nsnext : Fin R → ℕ) (Anext : Finset (Fin R → ℤ)),
+      Anext ⊆ box261 Nsnext ∧
+      (Anext.card : ℝ) / ((box261 Nsnext).card : ℝ)
+        = ((A2 ∩ P).card : ℝ) / (P.card : ℝ) ∧
+      ((midCount261 Anext : ℕ) : ℝ) ≤ ((midCount261 A : ℕ) : ℝ) ∧
+      (Anext.card : ℝ) = ((A2 ∩ P).card : ℝ) :=
+  nextPack267 (Ns := Ns) hA'sub hA2eq hprog hfreeG hfreeφ hinjMod
+
+
+
+/-- N1 in C-form is **proved** by Sub308 `exists_succMinData264C266`
+(`SuccMinData264C266`: Sub297 `SuccMinData264` with `hprod` weakened by
+`2^(d-1)`). -/
+theorem hSuccMinC269_of_308 {N : ℕ} [NeZero N]
+    {Γ : Finset (AddChar (ZMod N) ℂ)} (hΓne : Γ.Nonempty)
+    (hprim : ∃ γ ∈ Γ, addOrderOf γ = N) :
+    Nonempty (SuccMinData264C266 Γ.card Γ) :=
+  exists_succMinData264C266 hΓne hprim
+
+
+
+
+
+/-! ## §1. The amended record `KmInputs275` -/
+
+/-- **Amended reduced Prop 8.10 (bounded-`p`)**: Sub331
+`Reduced810Form270` with the smoothing/alignment premises
+restricted to prime-range `p` (`δ·Ns'ᵢ/2 ≤ pᵢ ≤ δ·Ns'ᵢ`)
+satisfying `(pᵢ+1) ≤ δ·Ns'ᵢ` and `3 ≤ pᵢ` -- exactly the
+hypotheses of the proved Sub315 wrappers
+(`hSmooth270_bounded_proved`, `hAlign270_bounded_proved`
+below). The ∀-`p` alignment premise of `Reduced810Form270`
+is false (Sub315 `not_forall_alignment810_268`), which makes
+that form vacuous (`reduced810Form270_proved272`); this
+bounded form is the usable replacement. REMAINING input
+(attempted discharge by copy-adapting Sub328
+`prop810810_explicit271` fails at the four constant-comparison
+sites where `δ = ε/(2r)` with `r ≥ r'` is used; see report). -/
+def Reduced810Form272 : Prop :=
+  ∀ {r' r : ℕ} {Ns' : Fin r' → ℕ} {A' : Finset (Fin r' → ℤ)},
+    2 ≤ r' → r' ≤ r → A' ⊆ box261 Ns' →
+    PrimeSupply810 (delta269 r) Ns' →
+    (∀ p : Fin r' → ℕ,
+      (∀ i, delta269 r * (Ns' i : ℝ) / 2 ≤ (p i : ℝ)
+        ∧ (p i : ℝ) ≤ delta269 r * (Ns' i : ℝ)) →
+      (∀ i, (p i : ℝ) + 1 ≤ delta269 r * (Ns' i : ℝ)) →
+      (∀ i, 3 ≤ p i) →
+      SmoothingInput810 (delta269 r) (1 / 512) Ns' A' p) →
+    (∀ p : Fin r' → ℕ,
+      (∀ i, delta269 r * (Ns' i : ℝ) / 2 ≤ (p i : ℝ)
+        ∧ (p i : ℝ) ≤ delta269 r * (Ns' i : ℝ)) →
+      (∀ i, 3 ≤ p i) →
+      AlignmentInput810 (delta269 r) p) →
+    Outcome270 Ns' A' (1 / 512) (delta269 r)
+      (Cp810 (1 / 512)) (Cs810 (1 / 512))
+
+
+structure KmInputs275 (K63 : ℕ) (Cprog Csize C10 Cd2 Cr Css : ℝ) where
+  hCprog : 0 ≤ Cprog
+  hCsize : 0 ≤ Csize
+  hC10 : 0 ≤ C10
+  hCd2 : 0 ≤ Cd2
+  hCr : 0 ≤ Cr
+  hCss : 0 ≤ Css
+  hK63ge : 512 * Css + 16 ≤ (K63 : ℝ)
+  /-- Record `Css` dominates Sub330's enlarged `Css271`
+  (`= 78643200·C0268 + 1`, `C0268 = 4096001`); hence also Sub318's
+  `Css269 = 12·C0268 + 1` (`Css269_le_Css271` below). -/
+  hCss271ge : Css271 ≤ Css
+  /-- `Csize ≤ Cprog` (kept from 272; `step275` instead uses
+  `Csize274_le_Cprog274_275` in the rank-`r' = 0` nice-branch case).
+  Discharged by enlarging `Cprog` at record choice. -/
+  hCsize_le_Cprog : Csize ≤ Cprog
+  /-- Enlarged stage-3 size constants (Sub323
+  `exponent_domination4π270`/`exists_kmInputs268_strong270` shape). -/
+  hC10ge : 2 * (K63 : ℝ) ≤ C10
+  hCd2ge : 2 ≤ Cd2
+  /-- Record `Cprog` dominates Sub307's explicit `Cp810 (1/512) = 28`
+  (kept from 269; at instance ranks the strong constants are
+  dominated by `Cprog274` instead, see `hTboundS270`). -/
+  hCprog_ge : Cp810 (1 / 512) ≤ Cprog
+  /-- Record `Csize` dominates Sub307's explicit `Cs810 (1/512)`. -/
+  hCsize_ge : Cs810 (1 / 512) ≤ Csize
+  /-- **Strong threshold bound (patched field, replacing
+  `hCpDom270`/`hCsDom270`)**: `log (T271Strong273 r) ≤ 40·log (r+2)`
+  for `r ≥ 2`, for Sub338's explicit strong threshold
+  `T271Strong273 r = ∑_{k≤r} (X0S273 k + 1)`. DISCHARGED in-tree by
+  Sub338 `log_T271Strong273_le273` (there for all `r`, `C_T = 40`);
+  see `hTboundS270_discharged275` in this file. The fixed record
+  constants `Cprog`/`Csize` no longer dominate `Cp271`/`Cs271` at
+  the strong threshold (they are unbounded in `r`); domination at
+  instance rank is by the `d0`-dependent `Cprog274`/`Csize274`
+  (`cpUBS272`/`csUBS272` at `Rbound270 K63 (d0+2)`), absorbed into
+  `(d0+2)^12` by `exponent12_275` below. -/
+  hTboundS270 : ∀ r : ℕ, 2 ≤ r →
+    Real.log (T271Strong273 r) ≤ 40 * Real.log ((r : ℝ) + 2)
+  /-- B2′ interface 1 (amended, bounded-`p`): `Reduced810Form272`
+  above (δ-decoupled Prop 8.10 at reduced rank, smoothing/
+  alignment only for prime-range `p` with `(pᵢ+1) ≤ δ·Ns'ᵢ`,
+  `3 ≤ pᵢ`; premises proved inline in `hProp810_272` from the
+  Sub315 bounded wrappers). REMAINING. -/
+  hRed272 : Reduced810Form272
+  /-- B2′ interface 4 (strong threshold): Sub343 `Rank1FormStrong274`
+  (only invoked when `#{large} = 1`). REMAINING. -/
+  hRank1Form275 : Rank1FormStrong274
+  /-- Rank-1 field: Sub329 `RothInput271` statement itself
+  (non-diagonal regime `μ|A| > 2`, `μ ≤ 1/2`, `κ = 1/4`).
+  `hRank1Needed271` (diagonal + this) is
+  `Sub329Rank1Fix.hRank1Needed271_of_roth271`. REMAINING in the
+  non-diagonal regime (upstream: Sub332 (iii-W270) + Sub329 §6). -/
+  hRank1Needed270 : RothInput271 (K63 := K63) (Csize := Csize) (C10 := C10)
+    (Cd2 := Cd2) (Cr := Cr)
+  /-- Rank-1 high-density companion (`μ > 1/2`): the regime RothInput271
+  excludes (Sub329 §5 flag; centre-hole family lives here).
+  REMAINING hypothesis (no in-tree discharger; Sub254 gives
+  `κ = 1/18` only for `μ ≥ 3/4`). -/
+  hRank1High270 : ∀ {d0 : ℝ}, 0 ≤ d0 →
+      ∀ {Ns : Fin 1 → ℕ} {A : Finset (Fin 1 → ℤ)},
+      A ⊆ box261 Ns → (2 : ℝ) ^ (-d0) ≤ density261 A (box261 Ns) →
+      1 / 2 < density261 A (box261 Ns) →
+      ManyPropsWeak (1 / 4) ⟨1, Ns, A⟩ ∨
+      ∃ c', StepProps270 (K63 := K63) (Csize := Csize) (C10 := C10)
+        (Cd2 := Cd2) (Cr := Cr) d0 ⟨1, Ns, A⟩ c'
+  /-- Ex73 exact form under width: `doubledCube263 Ns' m = bohrSet Γ ρ`
+  with `Γ, ρ` regular, `1 ≤ #Γ ≤ r'`, `0 < ρ ≤ 1`, under
+  `Width270 Ns' m` (Sub304 hypothesis) and `0 < r'`. Shrunk-cube case
+  proved below (`hEx73_shrunk_of_width270`, Sub304); general-`m`
+  case REMAINING (width may fail; Sub301 sandwich unconditional,
+  inclusions only — see report). -/
+  hEx73_270 : ∀ {r' : ℕ} {Ns' : Fin r' → ℕ} [∀ i, NeZero (Ns' i)]
+      {m : Fin r' → ℕ}, 0 < r' → (∀ i, 0 < Ns' i) → Width270 Ns' m →
+      ∃ (Γ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)) (ρ : ℝ),
+        doubledCube263 Ns' m = bohrSet Γ ρ ∧ IsRegularBohr Γ ρ ∧
+        1 ≤ Γ.card ∧ (Γ.card : ℝ) ≤ (r' : ℝ) ∧ 0 < ρ ∧ ρ ≤ 1
+  /-- Width at the `hRepair` call site: every `m` with
+  `(4mᵢ+1) ≤ δ·Ns'ᵢ` (`δ ≤ 1/2`) over prime sides satisfies
+  `Width270`. REMAINING / likely false in general (Diophantine
+  slice gaps, Sub304 header §4); the unconditional replacement is
+  the Sub301 sandwich refactor (report §5). -/
+  hWidth270 : ∀ {r' : ℕ} {Ns' : Fin r' → ℕ} [∀ i, NeZero (Ns' i)]
+      {m : Fin r' → ℕ} {δ : ℝ},
+      (∀ i, Nat.Prime (Ns' i) ∧ Ns' i ≠ 2) → Function.Injective Ns' →
+      0 < δ → δ ≤ 1 / 2 → (∀ i, ((4 * m i + 1 : ℕ) : ℝ) ≤ δ * (Ns' i : ℝ)) →
+      Width270 Ns' m
+
+  hRepair : ∀ {r' : ℕ} {Ns' : Fin r' → ℕ} {A₀ : Finset (Fin r' → ℤ)}
+      {δ : ℝ}, IsNice810 δ Ns' A₀ →
+      ∃ (v : Fin r' → ℤ) (m : Fin r' → ℕ) (M : Finset (Fin r' → ℤ))
+        (δ' : ℝ),
+        0 < δ' ∧ δ' ≤ 1 / 2 ∧
+        (∀ i, ((4 * m i + 1 : ℕ) : ℝ) ≤ δ' * (Ns' i : ℝ)) ∧
+        A₀ ⊆ upperBox262 δ' Ns' ∧
+        Set.InjOn (doubledPt264 Ns') ↑(cubeBox263 m) ∧
+        Set.InjOn (modMap262 Ns') ↑A₀ ∧
+        (∀ b ∈ cubeBox263 m, ∀ b' ∈ cubeBox263 m, v + b - b' ∈ M) ∧
+        (∀ z ∈ A₀, z ∈ M →
+          rPlus262 (A₀.image (modMap262 Ns'))
+              (modMap262 Ns' z + modMap262 Ns' z)
+            = rPlus262 A₀ (z + z)) ∧
+        (A₀.image (modMap262 Ns')).card = A₀.card ∧
+        density261 A₀ (box261 Ns') / 2
+          ≤ (∑ b ∈ cubeBox263 m, ∑ b' ∈ cubeBox263 m,
+              if v + b - b' ∈ A₀ then (1 : ℝ) else 0)
+            / ((cubeBox263 m).card : ℝ) ^ 2
+
+  /-- Call-site (Dbl)/(Eta)/η-fit/`hPof` conjunction for stage 3, per
+  stage-2 pair `(X, Y)`: `Dpar ≤ d0`, doubling `|X+Bohr(Γ,ρ)| ≤ K|X|`
+  with `K ≤ 2^Dpar`, (Eta) `|Y| ≤ |{-F}|` for
+  `F = negSublevel269 A2 (1/16)`, η-fit `2^{-Dpar} ≤ |Y|/|{-F}|`, and
+  a Prop-7.7 progression `P` inside every produced Bohr set with
+  properness, rank bound `≤ #Γ + K63·(d0+2)^8`, and record size bound.
+  REMAINING (Sub326 `Dbl269` density route is for `A2`, not `X`;
+  `P` size/rank via Sub323 `exists_properProg_product4π270` +
+  `exponent_domination4π270` under an `hlog` ρ′-floor bound). -/
+  hDblEta270 : ∀ {r' : ℕ} {Ns' : Fin r' → ℕ} [∀ i, NeZero (Ns' i)]
+      {Γ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)} {ρ : ℝ}
+      {A2 : Finset (∀ i, ZMod (Ns' i))} {d0 : ℝ},
+      (∀ i, Nat.Prime (Ns' i) ∧ Ns' i ≠ 2) → Function.Injective Ns' →
+      IsRegularBohr Γ ρ → 0 < ρ → ρ ≤ 1 → 1 ≤ Γ.card →
+      (Γ.card : ℝ) ≤ (r' : ℝ) → A2.Nonempty →
+      (2 : ℝ) ^ (-(d0 + 1)) ≤
+        (A2.card : ℝ) / ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) →
+      0 ≤ d0 →
+      ∀ {X Y : Finset (∀ i, ZMod (Ns' i))}, Stage2Shape269 A2 (1 / 4) X Y →
+        ∃ (Dpar : ℕ) (K : ℝ), (Dpar : ℝ) ≤ d0 ∧ 1 ≤ K ∧ K ≤ (2 : ℝ) ^ Dpar ∧
+          ((sumset265 X (bohrSet Γ ρ)).card : ℝ) ≤ K * (X.card : ℝ) ∧
+          (Y.card : ℝ) ≤ ((negSublevel269 A2 (1 / 16)).card : ℝ) ∧
+          (1 : ℝ) / (2 : ℝ) ^ Dpar ≤
+            (Y.card : ℝ) / ((negSublevel269 A2 (1 / 16)).card : ℝ) ∧
+          (∀ (Δ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)) (ρ' : ℝ),
+            0 < ρ' → ρ' ≤ ρ → IsRegularBohr (Γ ∪ Δ) ρ' →
+            ∃ (P : Finset (∀ i, ZMod (Ns' i))) (r'' : ℕ)
+              (θ' : ∀ i, ZMod (Ns' i)),
+              IsProperProg262 P r'' ∧ P.Nonempty ∧ P ⊆ bohrSet (Γ ∪ Δ) ρ' ∧
+              P ⊆ (bohrSet Γ ρ).image (fun β => β + θ') ∧
+              (r'' : ℝ) ≤ (Γ.card : ℝ) + (K63 : ℝ) * (d0 + 2) ^ 8 ∧
+              ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) *
+                  (2 : ℝ) ^ (-(C10 * (d0 + 2) ^ 10
+                    + Cd2 * (d0 + 2) ^ 2 * ((r' : ℝ) + 1)
+                    + Cr * ((r' : ℝ) + 1) * Real.logb 2 ((r' : ℝ) + 1)))
+                ≤ (P.card : ℝ))
+
+
+
+
+
+
+noncomputable def Closs275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) : ℝ :=
+  CsCoefS272 K63 40 * Acoef272 K63 * Lb272 K63
+    + C10 + Cd2 * (2 + Cstep265 * (K63 : ℝ))
+    + Cr * (2 + Cstep265 * (K63 : ℝ)) *
+        (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) + 1
+
+
+
+/-- Total exponent coefficient in `2^{-(C0total275·D^12)}`:
+terminal many-progressions loss + density term `D` + twice the
+total size loss `2·n·Closs·D^11`. -/
+noncomputable def C0total275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) : ℝ :=
+  CpCoefS272 K63 40 * Acoef272 K63 * Lb272 K63 + 2
+    + 2 * Cstep265 * Closs275 h
+
+/-- **The assembled KM constant**:
+`Cexpl275 h = C0total275 h · 3^12 / (log 2)^11`
+(`531441 = 3^12`; the `4096·C₀·(ln 2)⁻¹¹` shape of the task, with
+`4096 = 2^12` replaced by the cruder `3^12` from
+`d0+2 ≤ 3·log(2M/|T|)/log 2`). -/
+noncomputable def Cexpl275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) : ℝ :=
+  C0total275 h * 531441 / (Real.log 2) ^ 11
+
+
+
+
+/-! ## §1.5. Strong-threshold bridges (Sub343/Sub338/Sub341 consumption) -/
+
+/-- Local `Rbound270` is Sub335's `Rmax272` (same formula). -/
+theorem Rbound275_eq_Rmax272 (K63 : ℕ) (D : ℝ) :
+    Rbound270 K63 D = Rmax272 K63 D := by
+  unfold Rbound270 Rmax272 Acoef272
+  ring
+
+/-- Local `Rbound270` is Sub342's `Rbound270` (used in Sub343's
+`Cprog274`/`Csize274` definitions). -/
+theorem Rbound275_eq_Rbound342 (K63 : ℕ) (D : ℝ) :
+    Rbound270 K63 D
+      = Erdos787Analytic.Sub342Capstone2.Rbound270 K63 D := by
+  unfold Rbound270
+  unfold Erdos787Analytic.Sub342Capstone2.Rbound270
+  ring
+
+theorem Rbound275_ge_one {K63 : ℕ} {D : ℝ} (hD1 : (1 : ℝ) ≤ D) :
+    (1 : ℝ) ≤ Rbound270 K63 D := by
+  unfold Rbound270
+  have h1 : (1 : ℝ) ≤ 1 + Cstep265 * (K63 : ℝ) := by
+    have hh := mul_nonneg Cstep265_nonneg (Nat.cast_nonneg K63)
+    linarith
+  have h2 : (1 : ℝ) ≤ D ^ 9 := one_le_pow₀ hD1
+  calc (1 : ℝ) = 1 * 1 := by ring
+    _ ≤ (1 + Cstep265 * (K63 : ℝ)) * D ^ 9 :=
+        mul_le_mul h1 h2 (by norm_num) (by linarith)
+
+/-- **Patched field discharged**: `hTboundS270` holds unconditionally
+by Sub338 `log_T271Strong273_le273` (all `r`, hence `r ≥ 2`). -/
+theorem hTboundS270_discharged275 :
+    ∀ r : ℕ, 2 ≤ r →
+      Real.log (T271Strong273 r) ≤ 40 * Real.log ((r : ℝ) + 2) :=
+  fun r _ => log_T271Strong273_le273 r
+
+theorem Cprog274_nonneg275 {K63 : ℕ} {d0 : ℝ} (hd0 : 0 ≤ d0) :
+    (0 : ℝ) ≤ Cprog274 K63 d0 := by
+  have hR1 : (1 : ℝ)
+      ≤ Erdos787Analytic.Sub342Capstone2.Rbound270 K63 (d0 + 2) := by
+    rw [Rbound270_eq_Rmax272_274]
+    exact Rmax272_ge_one K63 (by linarith)
+  exact cpUBS272_nonneg (by norm_num) hR1
+
+theorem Csize274_nonneg275 {K63 : ℕ} {d0 : ℝ} (hd0 : 0 ≤ d0) :
+    (0 : ℝ) ≤ Csize274 K63 d0 := by
+  have hR1 : (1 : ℝ)
+      ≤ Erdos787Analytic.Sub342Capstone2.Rbound270 K63 (d0 + 2) := by
+    rw [Rbound270_eq_Rmax272_274]
+    exact Rmax272_ge_one K63 (by linarith)
+  exact csUBS272_nonneg (by norm_num) hR1
+
+/-- `Csize274 ≤ Cprog274` (used in the rank-`r' = 0` nice-branch case
+of `step275`): `csUBS272 40 R - cpUBS272 40 R
+= -5 + logb2 24 - logb2 R - (40/log2)·log(R+2) ≤ 0` for `R ≥ 1`,
+using `logb2 24 ≤ logb2 32 = 5`. -/
+theorem Csize274_le_Cprog274_275 {K63 : ℕ} {d0 : ℝ} (hd0 : 0 ≤ d0) :
+    Csize274 K63 d0 ≤ Cprog274 K63 d0 := by
+  unfold Csize274 Cprog274 cpUBS272 csUBS272
+  have hR1 : (1 : ℝ)
+      ≤ Erdos787Analytic.Sub342Capstone2.Rbound270 K63 (d0 + 2) := by
+    rw [Rbound270_eq_Rmax272_274]
+    exact Rmax272_ge_one K63 (by linarith)
+  have hlogbR : (0 : ℝ) ≤ Real.logb 2
+      (Erdos787Analytic.Sub342Capstone2.Rbound270 K63 (d0 + 2)) :=
+    Real.logb_nonneg (by norm_num) hR1
+  have hlogb24 : Real.logb 2 (24 : ℝ) ≤ 5 := by
+    have hmono : Real.logb 2 (24 : ℝ) ≤ Real.logb 2 (32 : ℝ) :=
+      Real.logb_le_logb_of_le (by norm_num) (by norm_num) (by norm_num)
+    have h32 : Real.logb 2 (32 : ℝ) = 5 := by
+      rw [show (32 : ℝ) = (2 : ℝ) ^ (5 : ℕ) by norm_num, Real.logb_pow,
+        Real.logb_self_eq_one (by norm_num)]
+      norm_num
+    linarith
+  have hlognn : (0 : ℝ) ≤ Real.log
+      (Erdos787Analytic.Sub342Capstone2.Rbound270 K63 (d0 + 2) + 2) :=
+    Real.log_nonneg (by linarith)
+  have hcoef : (0 : ℝ) ≤ (40 : ℝ) / Real.log 2 :=
+    div_nonneg (by norm_num)
+      (Real.log_pos (show (1 : ℝ) < 2 by norm_num)).le
+  have hterm : (0 : ℝ) ≤ ((40 : ℝ) / Real.log 2)
+      * Real.log (Erdos787Analytic.Sub342Capstone2.Rbound270 K63 (d0 + 2) + 2) :=
+    mul_nonneg hcoef hlognn
+  have heq : (2 * (40 : ℝ) / Real.log 2)
+        * Real.log (Erdos787Analytic.Sub342Capstone2.Rbound270 K63 (d0 + 2) + 2)
+      = 2 * (((40 : ℝ) / Real.log 2)
+        * Real.log (Erdos787Analytic.Sub342Capstone2.Rbound270 K63 (d0 + 2) + 2)) := by
+    ring
+  rw [heq]
+  linarith [hlogbR, hlogb24, hterm]
+
+/-- The patched field alone supplies the `d0`-dependent progression
+domination (Sub341 generic domination at the instance rank). -/
+theorem Cp271S274_le_Cprog274_of_KmInputs275
+    {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css)
+    {d0 : ℝ} {r : ℕ} (hr2 : 2 ≤ r)
+    (hrbound : (r : ℝ) ≤ Rbound270 K63 (d0 + 2)) :
+    Cp271S274 r ≤ Cprog274 K63 d0 := by
+  have hrbound342 : (r : ℝ)
+      ≤ Erdos787Analytic.Sub342Capstone2.Rbound270 K63 (d0 + 2) := by
+    rw [← Rbound275_eq_Rbound342]
+    exact hrbound
+  exact Erdos787Analytic.Sub341D12.cp271T_le_cpUBS272_gen273_at
+    (fun r => T271Strong273_pos273 r) (by norm_num)
+    (h.hTboundS270 r hr2) (by omega) hrbound342
+
+/-- Size version from the patched field. -/
+theorem Cs271S274_le_Csize274_of_KmInputs275
+    {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css)
+    {d0 : ℝ} {r : ℕ} (hr2 : 2 ≤ r)
+    (hrbound : (r : ℝ) ≤ Rbound270 K63 (d0 + 2)) :
+    Cs271S274 r ≤ Csize274 K63 d0 := by
+  have hrbound342 : (r : ℝ)
+      ≤ Erdos787Analytic.Sub342Capstone2.Rbound270 K63 (d0 + 2) := by
+    rw [← Rbound275_eq_Rbound342]
+    exact hrbound
+  exact Erdos787Analytic.Sub341D12.cs271T_le_csUBS272_gen273_at
+    (fun r => T271Strong273_pos273 r) (by norm_num)
+    (h.hTboundS270 r hr2) (by omega) hrbound342
+
+/-- Local `Reduced810Form272` is definitionally Sub342's (identical
+body over the same upstream interfaces); coerced for Sub343
+consumption (`hProp810_v3_of_le271_strong274`). -/
+theorem reduced810Form272_275_to_342 :
+    Reduced810Form272
+      → Erdos787Analytic.Sub342Capstone2.Reduced810Form272 :=
+  fun hh => hh
+
+/-- At rank 1 the `Csize` coefficient of `loss270` is irrelevant
+(`logb 2 1 = 0`), so a record-`Csize` rank-1 step is a
+`Csize274`-step and vice versa. -/
+theorem stepProps270_rank1_Csize_irrel {K63 : ℕ} {C10 Cd2 Cr C1 C2 d0 : ℝ}
+    {Ns : Fin 1 → ℕ} {A : Finset (Fin 1 → ℤ)} {c' : Cfg265}
+    (hh : StepProps270 (K63 := K63) (Csize := C1) (C10 := C10) (Cd2 := Cd2)
+      (Cr := Cr) d0 ⟨1, Ns, A⟩ c') :
+    StepProps270 (K63 := K63) (Csize := C2) (C10 := C10) (Cd2 := Cd2)
+      (Cr := Cr) d0 ⟨1, Ns, A⟩ c' := by
+  obtain ⟨h1, h2, h3, h4, h5⟩ := hh
+  refine ⟨h1, h2, h3, ?_, h5⟩
+  have heq : loss270 C2 C10 Cd2 Cr d0 1 = loss270 C1 C10 Cd2 Cr d0 1 := by
+    simp [loss270]
+  show (2 : ℝ) ^ (-(loss270 C2 C10 Cd2 Cr d0 1)) * (A.card : ℝ)
+      ≤ (c'.2.2.card : ℝ)
+  rw [heq]
+  exact h4
+
+theorem CtotalS272_ge_two275 (K63 : ℕ) : (2 : ℝ) ≤ CtotalS272 K63 40 := by
+  unfold CtotalS272
+  have t1 : (0 : ℝ) ≤ CpCoefS272 K63 40 * Acoef272 K63 * Lb272 K63 :=
+    mul_nonneg (mul_nonneg (CpCoefS272_nonneg (by norm_num))
+      (Acoef272_nonneg K63)) (Lb272_nonneg K63)
+  have t2 : (0 : ℝ) ≤ 2 * Cstep265 * CsCoefS272 K63 40 * Acoef272 K63
+      * Lb272 K63 :=
+    mul_nonneg (mul_nonneg (mul_nonneg (mul_nonneg (by norm_num)
+      Cstep265_nonneg) (CsCoefS272_nonneg (by norm_num)))
+      (Acoef272_nonneg K63)) (Lb272_nonneg K63)
+  linarith
+
+/-- `C0total275` expanded against `CtotalS272`: the difference is
+exactly twice the step bound times the stage-3 record terms (the
+terms of `loss270` absent from `totalLossS272`). -/
+theorem C0total275_eq_275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) :
+    C0total275 h = CtotalS272 K63 40 + 2 * Cstep265
+      * (C10 + Cd2 * (2 + Cstep265 * (K63 : ℝ))
+        + Cr * (2 + Cstep265 * (K63 : ℝ)) *
+          (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) + 1) := by
+  unfold C0total275 CtotalS272 Closs275
+  ring
+
+theorem CtotalS272_le_C0total275_275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) :
+    CtotalS272 K63 40 ≤ C0total275 h := by
+  rw [C0total275_eq_275 h]
+  have hlog2nn : (0 : ℝ) ≤ Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) :=
+    Real.logb_nonneg (by norm_num) (by
+      have hh := mul_nonneg Cstep265_nonneg (Nat.cast_nonneg K63)
+      linarith)
+  have h9 : (0 : ℝ) ≤ 9 / Real.log 2 :=
+    div_nonneg (by norm_num)
+      (Real.log_pos (show (1 : ℝ) < 2 by norm_num)).le
+  have hprodnn : (0 : ℝ) ≤ Cstep265 * (K63 : ℝ) :=
+    mul_nonneg Cstep265_nonneg (Nat.cast_nonneg _)
+  have ht1 : (0 : ℝ) ≤ Cd2 * (2 + Cstep265 * (K63 : ℝ)) :=
+    mul_nonneg h.hCd2 (by linarith)
+  have ht2 : (0 : ℝ) ≤ Cr * (2 + Cstep265 * (K63 : ℝ)) *
+      (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) :=
+    mul_nonneg (mul_nonneg h.hCr (by linarith)) (add_nonneg hlog2nn h9)
+  have ht3 : (0 : ℝ) ≤ 2 * Cstep265
+      * (C10 + Cd2 * (2 + Cstep265 * (K63 : ℝ))
+        + Cr * (2 + Cstep265 * (K63 : ℝ)) *
+          (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) + 1) :=
+    mul_nonneg (mul_nonneg (by norm_num) Cstep265_nonneg)
+      (by linarith [ht1, ht2, h.hC10])
+  linarith [ht3]
+
+/-- **Exponent-12 existential (Sub343 form)**: `∃ C, ∀ d0 ≥ 0,
+totalLossS272 K63 40 d0 ≤ C·(d0+2)^12`, from Sub343
+`kmExponent12_uncond274`. -/
+theorem exponent12_275 {K63 : ℕ} :
+    ∃ C : ℝ, ∀ d0 : ℝ, 0 ≤ d0 →
+      totalLossS272 K63 40 d0 ≤ C * (d0 + 2) ^ 12 := by
+  obtain ⟨C, hC⟩ := kmExponent12_uncond274 (K63 := K63)
+  exact ⟨C, fun d0 hd0 => (hC d0 hd0).1⟩
+
+/-- Total-loss bound at the record coefficient `C0total275 h`
+(Sub343 `final_arith274_inst` at `CtotalS272`, weakened by
+`CtotalS272_le_C0total275_275`). -/
+theorem totalLossS272_le_C0total275_275 {K63 : ℕ}
+    {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css)
+    {d0 : ℝ} (hd0 : 0 ≤ d0) :
+    totalLossS272 K63 40 d0 ≤ C0total275 h * (d0 + 2) ^ 12 :=
+  le_trans (final_arith274_inst hd0)
+    (mul_le_mul_of_nonneg_right (CtotalS272_le_C0total275_275 h)
+      (pow_nonneg (by linarith) 12))
+
+
+/-! ## §2. Dischargers for the proved fields -/
+
+/-- `Css269 = 12·C0268 + 1 ≤ Css271 = 78643200·C0268 + 1`
+(`C0268 = 4096001 ≥ 0`, Sub317). -/
+theorem Css269_le_Css271 : Css269 ≤ Css271 := by
+  rw [Css269_eq269]
+  unfold Css271
+  have hC0 : (0 : ℝ) ≤ C0268 := C0268_pos268.le
+  have h1 : (12 : ℝ) * C0268 ≤ 78643200 * C0268 :=
+    mul_le_mul_of_nonneg_right (by norm_num) hC0
+  linarith
+
+/-- **N3′ discharged**: `RelTransfer267 (1/64) (1/32)` verbatim,
+Sub310 `relTransfer267_one_div_64`. -/
+theorem relTransfer270_proved {G : Type*} [AddCommGroup G] [Fintype G]
+    [DecidableEq G] :
+    RelTransfer267 (G := G) (1 / 64 : ℝ) (1 / 32 : ℝ) :=
+  relTransfer267_one_div_64
+
+/-- Dichotomy form from the `hRel270` field (Sub310
+`rel_dichotomy267_of_transfer267` at the field). -/
+theorem relPerStep270_of_relTransfer270
+    (hRel : ∀ {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G],
+      RelTransfer267 (G := G) (1 / 64 : ℝ) (1 / 32 : ℝ))
+    {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G] :
+    RelPerStep270 (G := G) := by
+  intro k γ ρ hρ0 hρ2 hreg hdpos S X hS hX hXB χ hχact τ0
+    hτ0pos hτ014 hτ0coeff hlink hc1le hVrel
+  exact rel_dichotomy267_of_transfer267 (hRel (G := G)) γ hρ0 hρ2
+    hreg hdpos hS hX hXB χ hχact hτ0pos hτ014 hτ0coeff hlink hc1le hVrel
+
+/-- **B1 discharged at record `Css`**: Sub326
+`hB1ss51_discharge269` (at `Css269`, via Sub317 `ss51_unconditional268`
+at `C0268 = 4096001`) weakened to any `Css ≥ Css269`. -/
+theorem hB1ss51_270_of_326 {Css : ℝ} (hCss : Css269 ≤ Css) :
+    ∀ {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G]
+      {Γ₀ : Finset (AddChar G ℂ)} {ρ0 : ℝ} {A M L : Finset G} {k : ℕ}
+      {ε : ℝ} {Dpar : ℕ},
+      0 < ρ0 → ρ0 ≤ 2 → IsRegularBohr Γ₀ ρ0 → 0 < (Γ₀.card : ℝ) →
+      A.Nonempty → M.Nonempty → L.Nonempty → 0 ≤ ε →
+      (k : ℝ) ≤ (Dpar : ℝ) + 2 → (1 : ℝ) / ((Dpar : ℝ) + 2) ≤ ε →
+      (∃ K : ℝ, 0 < K ∧ 1 ≤ K ∧ K ≤ (2 : ℝ) ^ Dpar ∧
+        ((sumset265 A (bohrSet Γ₀ ρ0)).card : ℝ) ≤ K * (A.card : ℝ)) →
+      (1 : ℝ) / (2 : ℝ) ^ Dpar ≤ (M.card : ℝ) / (L.card : ℝ) →
+      (M.card : ℝ) ≤ (L.card : ℝ) →
+      ∃ Dexp : ℝ, Dexp ≤ Css * ((Dpar : ℝ) + 2) ^ 6 ∧
+        Ss51Output264 (Γ₀ := Γ₀) (ρ := ρ0) (A := A) (M := M) (L := L)
+          k ε Dexp := by
+  intro G _ _ _ Γ₀ ρ0 A M L k ε Dpar hρ0 hρ2 hreg hdpos hA hM hL hε0
+    hkle hεge hKex hηfit hEta
+  obtain ⟨Dexp, hle, hSS⟩ := hB1ss51_discharge269 hρ0 hρ2 hreg hdpos hA hM
+    hL hε0 hkle hεge hKex hηfit hEta
+  exact ⟨Dexp, le_trans hle
+    (mul_le_mul_of_nonneg_right hCss (pow_nonneg (by positivity) 6)), hSS⟩
+
+/-- Alternative budget route (Sub318 `budget_threshold269`, `C0268 = 4096001`):
+at `d0 ≥ 142` the `ε = 1/2`-scale allowance fits `(d0+2)^8` even at unit
+coefficient. Not needed for the `Css271`/`K63` form of `step275`
+(`rank_allowance271` absorbs it), recorded for the patch. -/
+theorem budget_threshold270 {d0 : ℝ} (hd0 : 142 ≤ d0) :
+    2 * (48 * C0268 * (d0 + 2) ^ 4 + 1) + 4 * Real.log 2 ≤ (d0 + 2) ^ 8 :=
+  budget_threshold269 hd0
+
+/-- **Prime supply discharged**: Sub324 `hPrimeSupply270_of_309`
+verbatim (the `hPrime270` field form). -/
+theorem hPrime270_proved (r : ℕ) :
+    ∃ X₀ : ℝ, 128 ≤ X₀ ∧ ∀ (δ : ℝ) (Ns : Fin r → ℕ) (A : Finset (Fin r → ℤ)),
+      A ⊆ box261 Ns → (∀ i, 0 < Ns i) →
+      (∀ i, X₀ ≤ δ * (Ns i : ℝ) → OddPrimeInInterval δ (Ns i)) ∧
+      (∀ i, δ * (Ns i : ℝ) < X₀ → SliceFixedAt Ns A i) ∧
+      ((∀ i, X₀ ≤ δ * (Ns i : ℝ)) → PrimeSupply810 δ Ns) :=
+  hPrimeSupply270_of_309 r
+
+/-- **Smoothing, bounded-`p` form discharged** (Sub315
+`smoothing810_268`): at `2r'δ ≤ 1/512` the `ε' = 2r'δ` form with
+factor `(1 - ε'/2)` implies the `(1 - (1/512)/2)` bound by density
+monotonicity. Extra hypotheses vs Sub331's ∀-form: `3 ≤ pᵢ`,
+`(pᵢ+1) ≤ δ·Ns'ᵢ`, `δ ≤ 1/40`, `r'δ ≤ 1/1024` (exactly the
+`prop810810268_discharged` bounded range). -/
+theorem hSmooth270_bounded_proved {r' : ℕ} {Ns' : Fin r' → ℕ}
+    {A' : Finset (Fin r' → ℤ)} {δ : ℝ} {p : Fin r' → ℕ}
+    (hA' : A' ⊆ box261 Ns') (hN : ∀ i, 0 < Ns' i) (hδ0 : 0 ≤ δ)
+    (hδle : δ ≤ 1 / 40) (hp3 : ∀ i, 3 ≤ p i)
+    (hpsucc : ∀ i, (p i : ℝ) + 1 ≤ δ * (Ns' i : ℝ))
+    (hεrel : (r' : ℝ) * δ ≤ 1 / 1024) :
+    SmoothingInput810 δ (1 / 512) Ns' A' p := by
+  have hsm := (smoothing810_268 (δ := δ) (ε := 2 * (r' : ℝ) * δ)
+    (Ns := Ns') (p := p) (A := A') hA' hN hδ0 hδle hp3 hpsucc
+    (by ring)).1
+  intro A'' hA''
+  obtain ⟨h1, h2⟩ := hsm A'' hA''
+  have hε'le : (1 - (1 / 512 : ℝ) / 2) ≤ 1 - (2 * (r' : ℝ) * δ) / 2 := by
+    linarith
+  have hdnn : (0 : ℝ) ≤ density261 A'' (box261 Ns') := density261_nonneg _ _
+  exact ⟨le_trans (mul_le_mul_of_nonneg_right hε'le hdnn) h1,
+    le_trans (mul_le_mul_of_nonneg_right hε'le hdnn) h2⟩
+
+/-- **Alignment, bounded-`p` form discharged** (Sub315
+`alignment810_268`): `0 ≤ δ ≤ 1/40`, `3 ≤ pᵢ`. -/
+theorem hAlign270_bounded_proved {r' : ℕ} {δ : ℝ} {p : Fin r' → ℕ}
+    (hδ0 : 0 ≤ δ) (hδle : δ ≤ 1 / 40) (hp3 : ∀ i, 3 ≤ p i) :
+    AlignmentInput810 δ p :=
+  alignment810_268 hδ0 hδle hp3
+
+/-- **Ex73 shrunk-cube width case discharged** (Sub304
+`exists_regular_bohr_eq_doubledCube_shrunk266` verbatim): exact
+Bohr equality for `shrunkM265 δ Ns'` under the pairwise width
+hypothesis and `12 ≤ δ·Ns'ᵢ`. -/
+theorem hEx73_shrunk_of_width270 {r' : ℕ} {Ns' : Fin r' → ℕ}
+    [∀ i, NeZero (Ns' i)] (hr' : 0 < r')
+    (hprime : ∀ i, Nat.Prime (Ns' i) ∧ Ns' i ≠ 2)
+    {δ : ℝ} (hδ0 : 0 < δ) (hδle : δ ≤ 1 / 2)
+    (hlarge : ∀ i, 12 ≤ δ * (Ns' i : ℝ))
+    (hwidth : ∀ i j,
+      ((100 * (r' : ℝ) + 1) / (100 * (r' : ℝ) - 1)) *
+          sliceLo266 Ns' (shrunkM265 δ Ns') i <
+        sliceHi266 Ns' (shrunkM265 δ Ns') j) :
+    ∃ ρ' : ℝ, doubledCube263 Ns' (shrunkM265 δ Ns')
+        = bohrSet (gamma265 Ns') ρ' ∧
+      IsRegularBohr (gamma265 Ns') ρ' ∧
+      inSliceInterval266 Ns' (shrunkM265 δ Ns') ρ' ∧
+      (gamma265 Ns').card = r' :=
+  exists_regular_bohr_eq_doubledCube_shrunk266 hr' hprime hδ0 hδle hlarge hwidth
+
+/-- **Ex73 sandwich discharged unconditionally** (Sub301
+`exists_regular_bohr_sandwich265` verbatim): regular radius with
+inclusions `doubledCube(shrunkM) ⊆ Bohr(γ,ρ') ⊆ doubledCube(upperM)`.
+The unconditional replacement for the exact form (report §5). -/
+theorem hEx73_sandwich270_proved {r' : ℕ} {Ns' : Fin r' → ℕ}
+    [∀ i, NeZero (Ns' i)]
+    (hprime : ∀ i, Nat.Prime (Ns' i) ∧ Ns' i ≠ 2)
+    {δ : ℝ} (hδ0 : 0 < δ) (hδle : δ ≤ 1 / 2) :
+    ∃ ρ' : ℝ, Real.pi * δ / 6 ≤ ρ' ∧ ρ' ≤ Real.pi * δ / 3 ∧
+      IsRegularBohr (gamma265 Ns') ρ' ∧
+      doubledCube263 Ns' (shrunkM265 δ Ns') ⊆ bohrSet (gamma265 Ns') ρ' ∧
+      bohrSet (gamma265 Ns') ρ' ⊆
+        doubledCube263 Ns' (bohrUpperM265 ρ' Ns') ∧
+      (∀ i, ((bohrUpperM265 ρ' Ns' i : ℕ) : ℝ) ≤
+        Real.pi * δ * (Ns' i : ℝ) / 12 + 1) ∧
+      (gamma265 Ns').card = r' :=
+  exists_regular_bohr_sandwich265 hprime hδ0 hδle
+
+/-- The ∀-`p` alignment form of the old `hAlign270`/`hRed270` fields is
+false (Sub315 `not_forall_alignment810_268`, `p ≡ 0`): the old
+`KmInputs275` record is therefore empty. Recorded here as evidence
+for the bounded-`p` amendment `KmInputs275`. -/
+theorem not_hAlign270_forall272 :
+    ¬ ∀ {r' : ℕ} {δ : ℝ}, ∀ p : Fin r' → ℕ, AlignmentInput810 δ p := by
+  intro hh
+  exact not_forall_alignment810_268 (r := 1) (by norm_num) 0
+    (fun p => hh (r' := 1) (δ := 0) p)
+
+/-- **Sub331 `Reduced810Form270` discharged (vacuously)**: its ∀-`p`
+alignment premise is false (`not_forall_alignment810_268` at
+`r' ≥ 2`), so the implication holds by `absurd`. This discharges
+the old `hRed270` field literally, but is useless downstream
+(feeding it still consumes the false ∀-`p` alignment); the usable
+amended form is `Reduced810Form272` above. -/
+theorem reduced810Form270_proved272 : Reduced810Form270 := by
+  intro r' r Ns' A' _hr'2 _hrle _hsub _hprime _hsmooth halign
+  exact absurd halign (not_forall_alignment810_268 (by omega) _)
+
+/-- **Small-branch discharger, amended bounded-`p` form**: for
+every configuration at rank `r ≥ 2`, `Prop810Outcome810` at
+ε = 1/512 with the enlarged explicit constants
+`Cp271 r (T271 r)`, `Cs271 r (T271 r)`, modulo exactly
+`Reduced810Form272` (bounded-`p` smoothing/alignment
+premises, proved inline below from the Sub315 wrappers
+`hSmooth270_bounded_proved`/`hAlign270_bounded_proved` at
+the application site: `δ = delta269 r ≤ 1/40`, `r'·δ ≤ 1/1024`
+from `r' ≤ r`) and `Rank1Form270` (only when `#{large} = 1`).
+Proof is Sub331 `hProp810_272` verbatim with the ∀-`p`
+smoothing/alignment hypotheses replaced by those wrappers.
+No prime-supply hypothesis at the original configuration:
+the partition at the monotone threshold `T271 r` supplies it
+at the reduced rank. -/
+theorem hProp810_272 (hRed : Reduced810Form272)
+    (hRank1 : Rank1Form270 (fun r => Cp271 r (T271 r))
+      (fun r => Cs271 r (T271 r))) :
+    ∀ {r : ℕ} {Ns : Fin r → ℕ} {A : Finset (Fin r → ℤ)},
+      2 ≤ r → A ⊆ box261 Ns →
+      Prop810Outcome810 Ns A (1 / 512) (Cp271 r (T271 r)) (Cs271 r (T271 r)) := by
+  intro r Ns A hr2 hAsub
+  classical
+  by_cases hAempty : A = ∅
+  · subst hAempty
+    unfold Prop810Outcome810
+    left
+    simp [density261]
+  · have hAne : A.Nonempty := Finset.nonempty_iff_ne_empty.mpr hAempty
+    have hNpos : ∀ i, 0 < Ns i := Ns_pos_of_nonempty_subset_box hAne hAsub
+    have hrpos : 0 < r := by omega
+    have hrR : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hrpos
+    have hT1 : (1 : ℝ) ≤ 1024 * (r : ℝ) * T271 r := one_le_1024_mul_T271 hrpos
+    -- partition + simultaneous slice fixing of the small coordinates
+    obtain ⟨v, slice, -, hslice_sub, hslice_fixed, hcard_slice, -, -, -, -, -⟩ :=
+      exists_simultaneous_sliceFix270 hAsub hNpos
+        (smallCoords271 (delta269 r) (T271 r) Ns)
+    -- reduced data
+    set r' := Fintype.card
+      {i // i ∉ smallCoords271 (delta269 r) (T271 r) Ns} with hr'def
+    set Ared := slice.image (dropCoord271 (delta269 r) (T271 r) Ns) with hAreddef
+    have hr'le : r' ≤ r := by
+      rw [hr'def]
+      simpa [Fintype.card_fin] using
+        Fintype.card_subtype_le (fun i => i ∉ smallCoords271 (delta269 r) (T271 r) Ns)
+    have hfreeDrop : Freiman2Hom261 slice (dropCoord271 (delta269 r) (T271 r) Ns) :=
+      freiman_drop271 hslice_fixed
+    have hinjDrop : Set.InjOn (dropCoord271 (delta269 r) (T271 r) Ns) slice :=
+      injOn_drop271 hslice_fixed
+    have hcardAredR : ((Ared).card : ℝ) = (slice.card : ℝ) := by
+      exact_mod_cast Finset.card_image_of_injOn hinjDrop
+    have hAredsub : Ared ⊆ box261 (Nsred271 (delta269 r) (T271 r) Ns) := by
+      intro y hy
+      obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hy
+      exact drop_mem_box271 hAsub (hslice_sub ha)
+    -- the small product and its positivity / log bound
+    have hfacpos : ∀ i, (0 : ℝ) <
+        (if i ∈ smallCoords271 (delta269 r) (T271 r) Ns then (Ns i : ℝ) else 1) := by
+      intro i
+      by_cases hi : i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+      · rw [if_pos hi]; exact_mod_cast hNpos i
+      · rw [if_neg hi]; norm_num
+    have hPpos : (0 : ℝ) < ∏ i, (if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+        then (Ns i : ℝ) else 1) :=
+      Finset.prod_pos (fun i _ => hfacpos i)
+    have ha0 : 0 ≤ Real.logb 2 (1024 * (r : ℝ) * T271 r) :=
+      Real.logb_nonneg (by norm_num) hT1
+    have hlogP : Real.logb 2 (∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+          then (Ns i : ℝ) else 1) ≤
+        (r : ℝ) * Real.logb 2 (1024 * (r : ℝ) * T271 r) := by
+      rw [logb2_prod_eq271 (fun i _ => (hfacpos i).ne')]
+      calc (∑ i, Real.logb 2 (if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+              then (Ns i : ℝ) else 1))
+          ≤ ∑ _i : Fin r, Real.logb 2 (1024 * (r : ℝ) * T271 r) := by
+            apply Finset.sum_le_sum
+            intro i _
+            by_cases hi : i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+            · rw [if_pos hi]
+              exact logb2_mono271 (by exact_mod_cast hNpos i)
+                (ns_le_of_small271 hrpos (mem_smallCoords271.mp hi))
+            · rw [if_neg hi, Real.logb_one]; exact ha0
+        _ = (r : ℝ) * Real.logb 2 (1024 * (r : ℝ) * T271 r) := by
+            rw [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+    -- density does not decrease under fixing+dropping (factor 1)
+    have hlargepos : (0 : ℝ) < ∏ j, (Nsred271 (delta269 r) (T271 r) Ns j : ℝ) := by
+      refine Finset.prod_pos fun j _ => ?_
+      show (0 : ℝ) < ((Ns ((largeEquiv271 (delta269 r) (T271 r) Ns j).1) : ℕ) : ℝ)
+      exact_mod_cast hNpos _
+    have hμred : density261 A (box261 Ns) ≤
+        density261 Ared (box261 (Nsred271 (delta269 r) (T271 r) Ns)) := by
+      unfold density261
+      rw [hcardAredR, box_card_cast271 Ns, box_card_cast271 (Nsred271 (delta269 r) (T271 r) Ns),
+        prod_split271 (delta269 r) (T271 r) Ns, ← div_div]
+      exact (div_le_div_iff_of_pos_right hlargepos).mpr hcard_slice
+    have hAleP : (A.card : ℝ) ≤
+        (∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns then (Ns i : ℝ) else 1) *
+          (Ared.card : ℝ) := by
+      rw [hcardAredR]
+      have h := (div_le_iff₀ hPpos).mp hcard_slice
+      linarith [h]
+    rcases (show r' = 0 ∨ r' = 1 ∨ 2 ≤ r' by omega) with h0 | h1 | h2r'
+    · -- r' = 0: every coordinate is small; direct many-progressions.
+      have hallS : ∀ i, i ∈ smallCoords271 (delta269 r) (T271 r) Ns := by
+        intro i
+        by_contra hi
+        have hpos : 0 < r' := Fintype.card_pos_iff.mpr ⟨⟨i, hi⟩⟩
+        omega
+      have hNsle : ∀ i, (Ns i : ℝ) ≤ 1024 * (r : ℝ) * T271 r := fun i =>
+        ns_le_of_small271 hrpos (mem_smallCoords271.mp (hallS i))
+      have hprodle : (∏ i, (Ns i : ℝ)) ≤ (1024 * (r : ℝ) * T271 r) ^ r := by
+        calc (∏ i, (Ns i : ℝ)) ≤ ∏ _i : Fin r, (1024 * (r : ℝ) * T271 r) :=
+              Finset.prod_le_prod₀ (fun i _ => by positivity) (fun i _ => hNsle i)
+          _ = (1024 * (r : ℝ) * T271 r) ^ r := by
+              rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
+      have hAcardle : (A.card : ℝ) ≤ (1024 * (r : ℝ) * T271 r) ^ r := by
+        have h1 : (A.card : ℝ) ≤ ((box261 Ns).card : ℝ) := by
+          exact_mod_cast Finset.card_le_card hAsub
+        rw [box_card_cast271 Ns] at h1
+        exact le_trans h1 hprodle
+      have hBTpos : (0 : ℝ) < 1024 * (r : ℝ) * T271 r := lt_of_lt_of_le one_pos hT1
+      have hkey : (r : ℝ) ^ (-(Cp271 r (T271 r) * (r : ℝ))) *
+          ((1024 * (r : ℝ) * T271 r) ^ r) ≤ 1 := by
+        have eB : ((1024 * (r : ℝ) * T271 r) ^ r) =
+            (2 : ℝ) ^ ((r : ℝ) * Real.logb 2 (1024 * (r : ℝ) * T271 r)) := by
+          rw [mul_comm ((r : ℝ)) (Real.logb 2 (1024 * (r : ℝ) * T271 r)),
+            Real.rpow_mul (by norm_num),
+            Real.rpow_logb (by norm_num) (by norm_num) hBTpos, Real.rpow_natCast]
+        have hL1 : (1 : ℝ) ≤ Real.logb 2 (r : ℝ) := logb2_ge_one271 hr2
+        have hCpnn : (0 : ℝ) ≤ Cp271 r (T271 r) := Cp271_nonneg271 hT1
+        have hAge : Real.logb 2 (1024 * (r : ℝ) * T271 r) ≤ Cp271 r (T271 r) := by
+          unfold Cp271
+          linarith [Cp810_512_nonneg, ha0]
+        have hexp : -((Cp271 r (T271 r) * (r : ℝ)) * Real.logb 2 (r : ℝ)) +
+            (r : ℝ) * Real.logb 2 (1024 * (r : ℝ) * T271 r) ≤ 0 := by
+          have hmul1 : Real.logb 2 (1024 * (r : ℝ) * T271 r) * (r : ℝ) ≤
+              Cp271 r (T271 r) * (r : ℝ) :=
+            mul_le_mul_of_nonneg_right hAge hrR.le
+          have hmul2 : Cp271 r (T271 r) * (r : ℝ) ≤
+              (Cp271 r (T271 r) * (r : ℝ)) * Real.logb 2 (r : ℝ) :=
+            le_mul_of_one_le_right (mul_nonneg hCpnn hrR.le) hL1
+          have hcomm : (r : ℝ) * Real.logb 2 (1024 * (r : ℝ) * T271 r) =
+              Real.logb 2 (1024 * (r : ℝ) * T271 r) * (r : ℝ) := mul_comm _ _
+          linarith [hmul1, hmul2, hcomm.le]
+        rw [rpow_eq265 hrR, eB, ← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
+        calc (2 : ℝ) ^ (-((Cp271 r (T271 r) * (r : ℝ)) * Real.logb 2 (r : ℝ)) +
+              (r : ℝ) * Real.logb 2 (1024 * (r : ℝ) * T271 r))
+            ≤ (2 : ℝ) ^ (0 : ℝ) :=
+              Real.rpow_le_rpow_of_exponent_le (by norm_num) hexp
+          _ = 1 := Real.rpow_zero 2
+      have hμA : density261 A (box261 Ns) * (A.card : ℝ) ≤
+          (1024 * (r : ℝ) * T271 r) ^ r := by
+        have h := mul_le_mul (density261_le_one hAsub) hAcardle
+          (Nat.cast_nonneg _) (by norm_num : (0 : ℝ) ≤ 1)
+        simpa using h
+      unfold Prop810Outcome810
+      left
+      calc (r : ℝ) ^ (-(Cp271 r (T271 r) * (r : ℝ))) *
+            density261 A (box261 Ns) * (A.card : ℝ) ^ 2
+          = ((r : ℝ) ^ (-(Cp271 r (T271 r) * (r : ℝ)))) *
+              (density261 A (box261 Ns) * (A.card : ℝ)) * (A.card : ℝ) := by ring
+        _ ≤ ((r : ℝ) ^ (-(Cp271 r (T271 r) * (r : ℝ)))) *
+              ((1024 * (r : ℝ) * T271 r) ^ r) * (A.card : ℝ) :=
+            mul_le_mul_of_nonneg_right
+              (mul_le_mul_of_nonneg_left hμA (Real.rpow_nonneg hrR.le _))
+              (Nat.cast_nonneg _)
+        _ ≤ 1 * (A.card : ℝ) :=
+            mul_le_mul_of_nonneg_right hkey (Nat.cast_nonneg _)
+        _ ≤ ((midCount261 A : ℕ) : ℝ) := by
+            have hdiag : (A.card : ℝ) ≤ ((midCount261 A : ℕ) : ℝ) := by
+              exact_mod_cast card_le_midCount271 A
+            simpa using hdiag
+    · -- r' = 1: the isolated rank-1 interface.
+      have h1' : Fintype.card
+          {i // i ∉ smallCoords271 (delta269 r) (T271 r) Ns} = 1 := by
+        rw [← hr'def]; exact h1
+      exact hRank1 hr2 hAsub hNpos h1'
+    · -- r' ≥ 2: reduced outcome + transfer back.
+      have hPrimeRed : PrimeSupply810 (delta269 r)
+          (Nsred271 (delta269 r) (T271 r) Ns) := by
+        refine (X0fam271_spec r').2 (delta269 r) _ fun j => ?_
+        have hiS := (largeEquiv271 (delta269 r) (T271 r) Ns j).2
+        have hTle := not_mem_smallCoords271 hiS
+        exact le_trans (X0fam271_le_T271 hr'le) hTle
+      have hδnn : (0 : ℝ) ≤ delta269 r := by
+        unfold delta269
+        positivity
+      have hδle40 : delta269 r ≤ 1 / 40 := by
+        have hr2R : (2 : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr2
+        unfold delta269
+        rw [div_le_div_iff₀ (mul_pos (by norm_num) hrR) (by norm_num)]
+        linarith
+      have hNsredpos : ∀ j, 0 < Nsred271 (delta269 r) (T271 r) Ns j :=
+        fun j => hNpos _
+      have hεrel272 : (r' : ℝ) * delta269 r ≤ 1 / 1024 := by
+        have hr'leR : (r' : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr'le
+        have hrne' : (r : ℝ) ≠ 0 := hrR.ne'
+        have heq : (r' : ℝ) * delta269 r = (r' : ℝ) / (1024 * (r : ℝ)) := by
+          unfold delta269
+          rw [mul_div_assoc', mul_one_div, div_div]
+          congr 1
+          ring
+        rw [heq, div_le_iff₀ (mul_pos (by norm_num) hrR)]
+        linarith
+      have hRedOut := hRed (r' := r') (r := r) h2r' hr'le hAredsub hPrimeRed
+        (fun p _hbounds hpsucc hp3 =>
+          hSmooth270_bounded_proved hAredsub hNsredpos hδnn hδle40 hp3 hpsucc
+            hεrel272)
+        (fun p _hbounds hp3 =>
+          hAlign270_bounded_proved hδnn hδle40 hp3)
+      unfold Outcome270 at hRedOut
+      rcases hRedOut with hmany | hsecond
+      · -- many progressions transfer (subset monotonicity of midCount)
+        have hmidEq : (midCount261 Ared : ℝ) = (midCount261 slice : ℝ) := by
+          exact_mod_cast midCount_image_eq271 hfreeDrop
+            (fun x y => dropCoord_add271 _ _ _ x y) hinjDrop
+        have hfac := factor_many271 hr2 h2r' hr'le hPpos hlogP hT1
+        unfold Prop810Outcome810
+        left
+        calc (r : ℝ) ^ (-(Cp271 r (T271 r) * (r : ℝ))) *
+              density261 A (box261 Ns) * (A.card : ℝ) ^ 2
+            = (r : ℝ) ^ (-(Cp271 r (T271 r) * (r : ℝ))) *
+                (density261 A (box261 Ns) * (A.card : ℝ) ^ 2) := by ring
+          _ ≤ (r : ℝ) ^ (-(Cp271 r (T271 r) * (r : ℝ))) *
+                ((∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                  then (Ns i : ℝ) else 1) ^ 2 *
+                  (density261 Ared (box261 (Nsred271 (delta269 r) (T271 r) Ns)) *
+                    (Ared.card : ℝ) ^ 2)) := by
+              apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg hrR.le _)
+              have hsq : (A.card : ℝ) ^ 2 ≤
+                  ((∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                    then (Ns i : ℝ) else 1) * (Ared.card : ℝ)) ^ 2 :=
+                pow_le_pow_left₀ (Nat.cast_nonneg _) hAleP 2
+              calc density261 A (box261 Ns) * (A.card : ℝ) ^ 2
+                  ≤ density261 Ared (box261 (Nsred271 (delta269 r) (T271 r) Ns)) *
+                      ((∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                        then (Ns i : ℝ) else 1) * (Ared.card : ℝ)) ^ 2 :=
+                    mul_le_mul hμred hsq (pow_nonneg (Nat.cast_nonneg _) _)
+                      (density261_nonneg _ _)
+                _ = (∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                      then (Ns i : ℝ) else 1) ^ 2 *
+                      (density261 Ared (box261 (Nsred271 (delta269 r) (T271 r) Ns)) *
+                        (Ared.card : ℝ) ^ 2) := by ring
+          _ ≤ (((r' : ℝ) ^ (-(Cp810 (1 / 512) * (r' : ℝ)))) /
+                (∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                  then (Ns i : ℝ) else 1) ^ 2) *
+                ((∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                  then (Ns i : ℝ) else 1) ^ 2 *
+                  (density261 Ared (box261 (Nsred271 (delta269 r) (T271 r) Ns)) *
+                    (Ared.card : ℝ) ^ 2)) :=
+              mul_le_mul_of_nonneg_right hfac
+                (mul_nonneg (pow_nonneg hPpos.le _)
+                  (mul_nonneg (density261_nonneg _ _)
+                    (pow_nonneg (Nat.cast_nonneg _) _)))
+          _ = (r' : ℝ) ^ (-(Cp810 (1 / 512) * (r' : ℝ))) *
+                density261 Ared (box261 (Nsred271 (delta269 r) (T271 r) Ns)) *
+                (Ared.card : ℝ) ^ 2 := by
+              have hPne : ((∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                  then (Ns i : ℝ) else 1) : ℝ) ≠ 0 := ne_of_gt hPpos
+              field_simp
+          _ ≤ ((midCount261 Ared : ℕ) : ℝ) := hmany
+          _ = ((midCount261 slice : ℕ) : ℝ) := hmidEq
+          _ ≤ ((midCount261 A : ℕ) : ℝ) := by
+              exact_mod_cast midCount261_mono hslice_sub
+      · obtain ⟨r'', Ns'', Ared'', φred, hAred''sub, hφredbox, hφredfree,
+            hr''le, hsizeRed, hbranchRed⟩ := hsecond
+        -- pull the reduced subset back to the slice
+        set A'orig := slice.filter
+          (fun a => dropCoord271 (delta269 r) (T271 r) Ns a ∈ Ared'') with hA'origdef
+        have hA'orig_sub_slice : A'orig ⊆ slice := Finset.filter_subset _ _
+        have himageDrop : A'orig.image (dropCoord271 (delta269 r) (T271 r) Ns) =
+            Ared'' := by
+          apply Finset.Subset.antisymm
+          · intro b hb
+            obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hb
+            exact (Finset.mem_filter.mp ha).2
+          · intro b hb
+            have hbAred := hAred''sub hb
+            obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hbAred
+            exact Finset.mem_image.mpr ⟨a, Finset.mem_filter.mpr ⟨ha, hb⟩, rfl⟩
+        have hcardOrigR : ((A'orig).card : ℝ) = ((Ared'').card : ℝ) := by
+          have himg := Finset.card_image_of_injOn
+            (s := A'orig) (f := dropCoord271 (delta269 r) (T271 r) Ns)
+            (hinjDrop.mono (Finset.coe_subset.mpr hA'orig_sub_slice))
+          rw [himageDrop] at himg
+          exact_mod_cast himg.symm
+        have hφorigfree : Freiman2Hom261 A'orig
+            (φred ∘ dropCoord271 (delta269 r) (T271 r) Ns) :=
+          Freiman2Hom261.comp261 (hfreeDrop.restrict261 hA'orig_sub_slice)
+            (by rw [himageDrop]; exact hφredfree)
+        have hsizeOrig : (r : ℝ) ^ (-(Cs271 r (T271 r) * (r : ℝ))) * (A.card : ℝ) ≤
+            ((A'orig).card : ℝ) := by
+          have hfac := factor_size271 hr2 h2r' hr'le hPpos hlogP hT1
+          calc (r : ℝ) ^ (-(Cs271 r (T271 r) * (r : ℝ))) * (A.card : ℝ)
+              ≤ (r : ℝ) ^ (-(Cs271 r (T271 r) * (r : ℝ))) *
+                  ((∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                    then (Ns i : ℝ) else 1) * (Ared.card : ℝ)) :=
+                mul_le_mul_of_nonneg_left hAleP (Real.rpow_nonneg hrR.le _)
+            _ ≤ (((r' : ℝ) ^ (-(Cs810 (1 / 512) * (r' : ℝ)))) /
+                  (∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                    then (Ns i : ℝ) else 1)) *
+                  ((∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                    then (Ns i : ℝ) else 1) * (Ared.card : ℝ)) :=
+                mul_le_mul_of_nonneg_right hfac (mul_nonneg hPpos.le (Nat.cast_nonneg _))
+            _ = (r' : ℝ) ^ (-(Cs810 (1 / 512) * (r' : ℝ))) * (Ared.card : ℝ) := by
+                have hPne : ((∏ i, if i ∈ smallCoords271 (delta269 r) (T271 r) Ns
+                    then (Ns i : ℝ) else 1) : ℝ) ≠ 0 := ne_of_gt hPpos
+                field_simp
+            _ ≤ ((Ared'').card : ℝ) := hsizeRed
+            _ = ((A'orig).card : ℝ) := hcardOrigR.symm
+        have himageφ : A'orig.image (φred ∘ dropCoord271 (delta269 r) (T271 r) Ns) =
+            Ared''.image φred := by
+          rw [← Finset.image_image, himageDrop]
+        have hbranchOrig :
+            (((1 - 5 * (1 / 512)) * density261 A (box261 Ns)
+                ≤ ((A'orig).card : ℝ) / ((box261 Ns'').card : ℝ)
+              ∧ IsNice810 ((1 / 512) / (2 * (r : ℝ))) Ns''
+                (A'orig.image (φred ∘ dropCoord271 (delta269 r) (T271 r) Ns)))
+            ∨ ((1 + (1 / 512) / 2) * density261 A (box261 Ns)
+                ≤ ((A'orig).card : ℝ) / ((box261 Ns'').card : ℝ))) := by
+          rcases hbranchRed with ⟨hdensret, hNice⟩ | hdensinc
+          · refine Or.inl ⟨?_, ?_⟩
+            · calc (1 - 5 * (1 / 512 : ℝ)) * density261 A (box261 Ns)
+                  ≤ (1 - 5 * (1 / 512 : ℝ)) *
+                      density261 Ared (box261 (Nsred271 (delta269 r) (T271 r) Ns)) :=
+                    mul_le_mul_of_nonneg_left hμred (by norm_num)
+                _ ≤ ((Ared'').card : ℝ) / ((box261 Ns'').card : ℝ) := hdensret
+                _ = ((A'orig).card : ℝ) / ((box261 Ns'').card : ℝ) := by
+                    rw [hcardOrigR]
+            · rw [himageφ]
+              exact hNice
+          · refine Or.inr ?_
+            calc (1 + (1 / 512 : ℝ) / 2) * density261 A (box261 Ns)
+                ≤ (1 + (1 / 512 : ℝ) / 2) *
+                    density261 Ared (box261 (Nsred271 (delta269 r) (T271 r) Ns)) :=
+                  mul_le_mul_of_nonneg_left hμred (by norm_num)
+              _ ≤ ((Ared'').card : ℝ) / ((box261 Ns'').card : ℝ) := hdensinc
+              _ = ((A'orig).card : ℝ) / ((box261 Ns'').card : ℝ) := by
+                  rw [hcardOrigR]
+        unfold Prop810Outcome810
+        refine Or.inr ⟨r'', Ns'', A'orig, φred ∘ dropCoord271 (delta269 r) (T271 r) Ns,
+          hA'orig_sub_slice.trans hslice_sub, ?_, hφorigfree, le_trans hr''le hr'le,
+          hsizeOrig, hbranchOrig⟩
+        intro a ha
+        show φred (dropCoord271 (delta269 r) (T271 r) Ns a) ∈ box261 Ns''
+        exact hφredbox _ (Finset.mem_filter.mp ha).2
+
+/-- **B2 consumption at the `d0`-dependent constants (275)**:
+Sub343 `hProp810_strong274` (via `hProp810_v3_of_le271_strong274`)
+modulo `Reduced810Form272`/`Rank1FormStrong274`, at the enlarged
+strong constants `Cp271S274`/`Cs271S274`, dominated at the instance
+rank by `Cprog274`/`Csize274` from the record's `hTboundS270` field
+(Sub341 generic domination). -/
+theorem hProp810_275_of_record {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css)
+    {d0 : ℝ} (hd0 : 0 ≤ d0) {r : ℕ} {Ns : Fin r → ℕ} {A : Finset (Fin r → ℤ)}
+    (hrbound : (r : ℝ) ≤ Rbound270 K63 (d0 + 2))
+    (hr2 : 2 ≤ r) (hsub : A ⊆ box261 Ns) :
+    Prop810Outcome810 Ns A (1 / 512) (Cprog274 K63 d0) (Csize274 K63 d0) :=
+  hProp810_v3_of_le271_strong274 (reduced810Form272_275_to_342 h.hRed272)
+    h.hRank1Form275 hr2
+    (Cp271S274_le_Cprog274_of_KmInputs275 h hr2 hrbound)
+    (Cs271S274_le_Csize274_of_KmInputs275 h hr2 hrbound) hsub
+
+/-- **B3 stage-3 assembly discharged** (old `hB3stage3_270` field):
+statement verbatim from the Sub336 field, plus the record
+inequalities `Css271 ≤ Css`, `512·Css+16 ≤ K63` (giving
+`512·Css271+16 ≤ K63`). Proof: per stage-2 pair, the strong-Pof
+component of the (remaining) `hDblEta` argument supplies
+`Dpar,K` (doubling for `X`, (Eta), η-fit) and a proper
+progression `P` inside every produced Bohr set with rank/size
+bounds; Sub330 `h85_package271` at `(X,Y,-F)`, `ε85 = 1/512`,
+`Css271` (via Sub317 Ss51 directly, no `Dpar ≥ 510`) produces
+`Δ,ρ'` and the `4·(1/512)`-scale invariance; Sub320
+`stage3_translate_of_h85_16` with trigger `≤ 1/128` gives the
+translate `P'` with inner `≤ 1/64`. The `h85`/`hSS51`/`Prop77`/
+M1a ∀-arguments are therefore unused (kept for signature
+compatibility with the Sub336 call site). Remaining inputs are
+exactly the `hDblEta` conjunction (η-fit, doubling for `X`,
+strong Pof with `hlog` size bound). -/
+theorem hB3stage3_272 {K63 : ℕ} {Css C10 Cd2 Cr : ℝ}
+    (hCss271ge : Css271 ≤ Css) (hK63ge : 512 * Css + 16 ≤ (K63 : ℝ)) :
+∀ {r' : ℕ} {Ns' : Fin r' → ℕ} [∀ i, NeZero (Ns' i)]
+      {Γ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)} {ρ : ℝ}
+      {A2 : Finset (∀ i, ZMod (Ns' i))} {k' : ℕ} {d0 : ℝ},
+      (∀ i, Nat.Prime (Ns' i) ∧ Ns' i ≠ 2) → Function.Injective Ns' →
+      IsRegularBohr Γ ρ → 0 < ρ → ρ ≤ 1 → 1 ≤ Γ.card →
+      (Γ.card : ℝ) ≤ (r' : ℝ) → A2.Nonempty →
+      (2 : ℝ) ^ (-(d0 + 1)) ≤
+        (A2.card : ℝ) / ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) →
+      1 ≤ k' →
+            (∀ {Γ0 : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)} {ρ0 : ℝ}
+        {A M L : Finset (∀ i, ZMod (Ns' i))} {k : ℕ}
+        {ε ν η Dexp D263 : ℝ},
+        0 < ρ0 → ρ0 ≤ 2 → IsRegularBohr Γ0 ρ0 → 0 < (Γ0.card : ℝ) →
+        M.Nonempty → L.Nonempty → 0 ≤ ε → 0 < ν → ν ≤ 1 →
+        η = (M.card : ℝ) / (L.card : ℝ) → ν ≤ ε * Real.sqrt η →
+        2 * (1 / 2 : ℝ) ^ k ≤ ε * Real.sqrt η →
+        Ss51Output264 (Γ₀ := Γ0) (ρ := ρ0) (A := A) (M := M) (L := L)
+          k ε Dexp →
+        2 * Dexp + 4 * Real.log 2 ≤ D263 →
+        ∃ (Δ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)) (ρ' : ℝ)
+          (T X : Finset (∀ i, ZMod (Ns' i))) (z : ∀ i, ZMod (Ns' i)),
+          T ⊆ bohrSet Γ0 ρ0 ∧ X = T.image (· - z) ∧ z ∈ T ∧
+          0 < ρ' ∧ ρ' ≤ ρ0 ∧ IsRegularBohr (Γ0 ∪ Δ) ρ' ∧
+          ((Γ0 ∪ Δ).card : ℝ) ≤ (Γ0.card : ℝ) + 4 * D263 ∧
+          (((ρ0 * ν * (1 / 2 : ℝ) ^ 2) /
+              (1000000 * (Γ0.card : ℝ) ^ 2 * (1 + D263))) ≤ 2 * ρ') ∧
+          (((ρ' / 10) ^ (Γ0 ∪ Δ).card) *
+              ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) ≤
+            ((bohrSet (Γ0 ∪ Δ) ρ').card : ℝ)) ∧
+          (∀ γ ∈ Finset.univ.filter
+              (fun ψ : AddChar (∀ i, ZMod (Ns' i)) ℂ => (1 / 2 : ℝ) ≤
+                ‖fourierCoeff (densityOfSubset X) ψ‖),
+            ∀ t ∈ bohrSet (Γ0 ∪ Δ) ρ', ‖γ t - 1‖ ≤ ν) ∧
+          (∀ t ∈ bohrSet (Γ0 ∪ Δ) ρ', ∀ x,
+            ‖convExp (convExp (indFun263 A) (indFun263 M)) (indFun263 L) (x + t) -
+              convExp (convExp (indFun263 A) (indFun263 M)) (indFun263 L) x‖ ≤
+              4 * ε * (((A.card : ℝ) /
+                  ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) *
+                ((M.card : ℝ) /
+                  ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)))) ∧
+          (∀ x,
+            ‖convExp (iterConv (densityOfSubset X) k)
+                (convExp (convExp (indFun263 A) (indFun263 M)) (indFun263 L)) x -
+              convExp (convExp (indFun263 A) (indFun263 M)) (indFun263 L) x‖ ≤
+              ε * (((A.card : ℝ) /
+                  ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) *
+                ((M.card : ℝ) /
+                  ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)))) ∧
+          (2 * Real.log ((2 * ((bohrSet Γ0 ρ0).card : ℝ)) / (T.card : ℝ)) +
+            2 * Real.log 2 ≤ D263)) →
+      (∀ {Γ0 : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)} {ρ0 : ℝ}
+        {A M L : Finset (∀ i, ZMod (Ns' i))} {k : ℕ} {ε : ℝ} {Dpar : ℕ},
+        0 < ρ0 → ρ0 ≤ 2 → IsRegularBohr Γ0 ρ0 → 0 < (Γ0.card : ℝ) →
+        A.Nonempty → M.Nonempty → L.Nonempty → 0 ≤ ε →
+        (k : ℝ) ≤ (Dpar : ℝ) + 2 → (1 : ℝ) / ((Dpar : ℝ) + 2) ≤ ε →
+        (∃ K : ℝ, 0 < K ∧ 1 ≤ K ∧ K ≤ (2 : ℝ) ^ Dpar ∧
+          ((sumset265 A (bohrSet Γ0 ρ0)).card : ℝ) ≤ K * (A.card : ℝ)) →
+        (1 : ℝ) / (2 : ℝ) ^ Dpar ≤ (M.card : ℝ) / (L.card : ℝ) →
+        (M.card : ℝ) ≤ (L.card : ℝ) →
+        ∃ Dexp : ℝ, Dexp ≤ Css * ((Dpar : ℝ) + 2) ^ 6 ∧
+          Ss51Output264 (Γ₀ := Γ0) (ρ := ρ0) (A := A) (M := M) (L := L)
+            k ε Dexp) →
+      Prop77Field4π810 →
+      (∀ {X Y : Finset (∀ i, ZMod (Ns' i))} {Dpar : ℕ} {K : ℝ},
+        X.Nonempty → Y.Nonempty →
+        (Y.card : ℝ) ≤ ((negSublevel269 A2 (1 / 16)).card : ℝ) →
+        (1 : ℝ) / (2 : ℝ) ^ Dpar ≤
+          (Y.card : ℝ) / ((negSublevel269 A2 (1 / 16)).card : ℝ) →
+        1 ≤ K → K ≤ (2 : ℝ) ^ Dpar →
+        ((sumset265 X (bohrSet Γ ρ)).card : ℝ) ≤ K * (X.card : ℝ) →
+        (Dpar : ℝ) ≤ d0 →
+        innerExp259 (convR260 (densR259 X) (densR259 Y))
+          (subInd262 A2 (1 / 16)) ≤ 1 / 128 →
+        (∀ (Δ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)) (ρ' : ℝ),
+          0 < ρ' → ρ' ≤ ρ → IsRegularBohr (Γ ∪ Δ) ρ' →
+          ∃ P : Finset (∀ i, ZMod (Ns' i)),
+            P.Nonempty ∧ P ⊆ bohrSet (Γ ∪ Δ) ρ') →
+        ∃ (Δ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)) (ρ' ν : ℝ)
+          (T X' P P' : Finset (∀ i, ZMod (Ns' i)))
+          (z t : ∀ i, ZMod (Ns' i)),
+          T ⊆ bohrSet Γ ρ ∧ X' = T.image (· - z) ∧ z ∈ T ∧
+          0 < ρ' ∧ ρ' ≤ ρ ∧ IsRegularBohr (Γ ∪ Δ) ρ' ∧
+          ((Γ ∪ Δ).card : ℝ) ≤ (Γ.card : ℝ)
+            + 4 * (2 * Css271 * ((Dpar : ℝ) + 2) ^ 6 + 4 * Real.log 2) ∧
+          (((ρ * ν * (1 / 2 : ℝ) ^ 2)
+              / (1000000 * (Γ.card : ℝ) ^ 2
+                * (1 + (2 * Css271 * ((Dpar : ℝ) + 2) ^ 6 + 4 * Real.log 2)))) ≤ 2 * ρ') ∧
+          (ρ * (Real.sqrt ((1 : ℝ) / (2 : ℝ) ^ Dpar) / 512)
+              / (8000000 * (Γ.card : ℝ) ^ 2
+                * (1 + (2 * Css271 * ((Dpar : ℝ) + 2) ^ 6 + 4 * Real.log 2))) ≤ ρ') ∧
+          (∀ t ∈ bohrSet (Γ ∪ Δ) ρ', ∀ x,
+            ‖convExp (convExp (indFun263 X) (indFun263 Y))
+                (indFun263 (negSublevel269 A2 (1 / 16))) (x + t)
+              - convExp (convExp (indFun263 X) (indFun263 Y))
+                  (indFun263 (negSublevel269 A2 (1 / 16))) x‖ ≤
+              4 * (1 / 512 : ℝ) * (((X.card : ℝ) /
+                  ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) *
+                ((Y.card : ℝ) /
+                  ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)))) ∧
+          ((Γ ∪ Δ).card : ℝ) ≤ (Γ.card : ℝ) + (K63 : ℝ) * (d0 + 2) ^ 8 ∧
+          0 < ν ∧ ν ≤ 1
+            ∧ Real.sqrt ((1 : ℝ) / (2 : ℝ) ^ Dpar) / 512 ≤ ν ∧
+          P' = P.image (fun p => p + t) ∧ P'.Nonempty ∧
+            innerExp259 (densR259 P') (subInd262 A2 (1 / 16)) ≤ 1 / 64) →
+      (∀ {X Y : Finset (∀ i, ZMod (Ns' i))}, Stage2Shape269 A2 (1 / 4) X Y →
+        ∃ (Dpar : ℕ) (K : ℝ), (Dpar : ℝ) ≤ d0 ∧ 1 ≤ K ∧ K ≤ (2 : ℝ) ^ Dpar ∧
+          ((sumset265 X (bohrSet Γ ρ)).card : ℝ) ≤ K * (X.card : ℝ) ∧
+          (Y.card : ℝ) ≤ ((negSublevel269 A2 (1 / 16)).card : ℝ) ∧
+          (1 : ℝ) / (2 : ℝ) ^ Dpar ≤
+            (Y.card : ℝ) / ((negSublevel269 A2 (1 / 16)).card : ℝ) ∧
+          (∀ (Δ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)) (ρ' : ℝ),
+            0 < ρ' → ρ' ≤ ρ → IsRegularBohr (Γ ∪ Δ) ρ' →
+            ∃ (P : Finset (∀ i, ZMod (Ns' i))) (r'' : ℕ)
+              (θ' : ∀ i, ZMod (Ns' i)),
+              IsProperProg262 P r'' ∧ P.Nonempty ∧ P ⊆ bohrSet (Γ ∪ Δ) ρ' ∧
+              P ⊆ (bohrSet Γ ρ).image (fun β => β + θ') ∧
+              (r'' : ℝ) ≤ (Γ.card : ℝ) + (K63 : ℝ) * (d0 + 2) ^ 8 ∧
+              ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) *
+                  (2 : ℝ) ^ (-(C10 * (d0 + 2) ^ 10
+                    + Cd2 * (d0 + 2) ^ 2 * ((r' : ℝ) + 1)
+                    + Cr * ((r' : ℝ) + 1) * Real.logb 2 ((r' : ℝ) + 1)))
+                ≤ (P.card : ℝ))) →
+      ∃ rbound sbound : ℝ,
+        Stage3InputSpecific269 A2 (bohrSet Γ ρ) k' (1 / 4) rbound sbound ∧
+        rbound ≤ (Γ.card : ℝ) + (K63 : ℝ) * (d0 + 2) ^ 8 ∧
+        ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) *
+            (2 : ℝ) ^ (-(C10 * (d0 + 2) ^ 10
+              + Cd2 * (d0 + 2) ^ 2 * ((r' : ℝ) + 1)
+              + Cr * ((r' : ℝ) + 1) * Real.logb 2 ((r' : ℝ) + 1)))
+          ≤ sbound := by
+  classical
+  intro r' Ns' instNs Γ ρ A2 k' d0 hprime hinj hreg hρpos hρle1 hΓ1 hΓle
+    hA2ne hdensA2 hk'1 _h85 _hSS51 _h77 _hM1a hDblEtaArg
+  haveI : ∀ i, NeZero (Ns' i) := instNs
+  have hK63ge271 : 512 * Css271 + 16 ≤ (K63 : ℝ) := by
+    have hh1 : (512 : ℝ) * Css271 ≤ 512 * Css :=
+      mul_le_mul_of_nonneg_left hCss271ge (by norm_num)
+    linarith [hK63ge, hh1]
+  refine ⟨(Γ.card : ℝ) + (K63 : ℝ) * (d0 + 2) ^ 8,
+    ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) *
+        (2 : ℝ) ^ (-(C10 * (d0 + 2) ^ 10
+          + Cd2 * (d0 + 2) ^ 2 * ((r' : ℝ) + 1)
+          + Cr * ((r' : ℝ) + 1) * Real.logb 2 ((r' : ℝ) + 1))),
+    ?_, le_rfl, le_rfl⟩
+  intro X Y hshape htrig
+  have hshape' := hshape
+  obtain ⟨d, k'', Bδ, C, hpair, hBC⟩ := hshape'
+  obtain ⟨_hXC, _hYBδ, hX, hY, _htrigPair, _hrY, _hrX⟩ := hpair
+  have htrig128 : innerExp259 (convR260 (densR259 X) (densR259 Y))
+      (subInd262 A2 (1 / 16)) ≤ 1 / 128 := by linarith [htrig]
+  obtain ⟨Dpar, K, hDparle, hK1, hKle, hdbl, hEta, hηfit, hPofStrong⟩ :=
+    hDblEtaArg (X := X) (Y := Y) hshape
+  have hd0 : 0 ≤ d0 := le_trans (Nat.cast_nonneg Dpar) hDparle
+  have hdpos : (0 : ℝ) < (Γ.card : ℝ) := by
+    exact_mod_cast (lt_of_lt_of_le (show (0 : ℕ) < 1 by norm_num) hΓ1)
+  obtain ⟨Δ, ρ', ν, T, X', z, _hTsub, _hXeq, _hzT, hρ'pos, hρ'le, hreg',
+    _hrank, _hfloor, _hfloorU, _hsizeB', _hclose, hinv, _hν0, _hν1, _hνle,
+    _hνlow, _hrankK63⟩ :=
+    h85_package271 hρpos (le_trans hρle1 (by norm_num)) hreg hdpos hX hY
+      hA2ne hEta hηfit hK1 hKle hdbl hd0 hDparle hK63ge271
+  obtain ⟨P, r'', θ', hproper, hPne, hPsubB', hPsubIm, hrankP, hsizeP⟩ :=
+    hPofStrong Δ ρ' hρ'pos hρ'le hreg'
+  obtain ⟨P', t, hP'eq, hP'ne, ht⟩ :=
+    stage3_translate_of_h85_16 (P := P) (X := X) (Y := Y)
+      (B' := bohrSet (Γ ∪ Δ) ρ') (A := A2) (ε85 := 1 / 512)
+      hPne hX hY hPsubB' htrig128 hinv le_rfl
+  refine ⟨P, r'', θ', hproper, hPsubIm, hrankP, hsizeP, P', t, hP'eq, hP'ne,
+    by linarith [ht]⟩
+
+/-- **RothInput271 discharged modulo normalised (iii-W270) +
+realisation/packaging**: Sub333 `hRank1Needed272` (diagonal by
+Sub329 `many14_of_small271`; non-diagonal by Sub329
+`dens_gain_of_W270271` at `c₀ = 1/64` + Sub333 packaging)
+restricted to the non-diagonal regime is `RothInput271` verbatim.
+Optional route: `KmInputs275` keeps `hRank1Needed270 : RothInput271`
+as a field. -/
+theorem rothInput271_of_W270_realize272 {K63 : ℕ} {Csize C10 Cd2 Cr : ℝ}
+    (hW270 : ∀ {G : Type} [AddCommGroup G] [Fintype G] [DecidableEq G],
+      W270Span271 (G := G))
+    (hRealize : Rank1RealizePack272 (Csize := Csize) (C10 := C10)
+      (Cd2 := Cd2) (Cr := Cr)) :
+    RothInput271 (K63 := K63) (Csize := Csize) (C10 := C10) (Cd2 := Cd2)
+      (Cr := Cr) := by
+  intro d0 hd0 Ns A hsub hdens hμle _hdiag
+  exact hRank1Needed272 hW270 hRealize hd0 hsub hdens hμle
+
+/-- **(iii-V) density gain at `1 + 1/1024`, `c₀ = τ₀²/2` form**:
+Sub334 `dens_gain_of_iiiV272` weakened to the StepProps factor
+`1 + 1/1024` under `τ₀² ≥ 1/512` (i.e. `c₀ = τ₀²/2 ≥ 1/1024`,
+matching the increment `1 + 1/1024`). -/
+theorem dens_gain1024_of_iiiV272 {G : Type*} [AddCommGroup G] [Fintype G]
+    [DecidableEq G] {k : ℕ} {γ : Fin k → AddChar G ℂ} {ρ : ℝ}
+    (hρ0 : 0 < ρ) (hρ2 : ρ ≤ 2)
+    (hdpos : 0 < ((Finset.univ.image γ).card : ℝ))
+    (hregB : IsRegularBohr (Finset.univ.image γ) ρ)
+    {S X : Finset G} (hX : X.Nonempty)
+    (hXB : X ⊆ bohrSet (Finset.univ.image γ) ρ)
+    (hlink : ∃ x0 : G, X = (S ∩ (bohrSet (Finset.univ.image γ) ρ).image
+      (fun b => x0 + b)).image (fun s => s - x0))
+    {χ : AddChar G ℂ} (hχact : ∃ y ∈ coordKer γ, χ y ≠ 1)
+    {τ0 : ℝ} (hτ0pos : 0 < τ0) (hτ014 : τ0 ≤ 1 / 4)
+    (hτ0coeff : τ0 ≤ ‖relCoeff264 X χ‖)
+    (hτsq : (1 / 512 : ℝ) ≤ τ0 ^ 2) :
+    ∀ ρ' : ℝ, floor265 (Finset.univ.image γ) ρ τ0 X ≤ ρ' →
+      ρ' ≤ 2 * floor265 (Finset.univ.image γ) ρ τ0 X →
+      IsRegularBohr (insert χ (Finset.univ.image γ)) ρ' →
+      ∃ x' : G,
+        ((X.card : ℝ) / ((bohrSet (Finset.univ.image γ) ρ).card : ℝ)) *
+          (1 + (1 / 1024 : ℝ)) ≤
+          dens127 S (bohrSet (insert χ (Finset.univ.image γ)) ρ') x' := by
+  intro ρ' hρ'ge hρ'le hreg'
+  obtain ⟨x', hx'⟩ := dens_gain_of_iiiV272 hρ0 hρ2 hdpos hregB hX hXB hlink
+    hχact hτ0pos hτ014 hτ0coeff ρ' hρ'ge hρ'le hreg'
+  refine ⟨x', le_trans ?_ hx'⟩
+  have hβnn : (0 : ℝ) ≤ (X.card : ℝ)
+      / ((bohrSet (Finset.univ.image γ) ρ).card : ℝ) := by positivity
+  apply mul_le_mul_of_nonneg_left _ hβnn
+  linarith [hτsq]
+
+/-- Sub337 explicit threshold growth (evidence for the `hTboundS`
+sibling survivor; not consumed by `step275`): for the explicit
+`T271272`, `log₂(1024·r·T271272 r) ≤ 10000(r+2)log(r+2)`. -/
+theorem logb2_1024_mul_T272 {r : ℕ} (hr : 0 < r) :
+    Real.logb 2 (1024 * (r : ℝ) * T271272 r)
+      ≤ 10000 * ((r : ℝ) + 2) * Real.log ((r : ℝ) + 2) :=
+  logb2_1024_mul_T271272_le272 hr
+
+
+
+
+theorem logb2_one_add_nonneg270 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) :
+    0 ≤ Real.logb 2 (1 + Cstep265 * (K63 : ℝ))
+      ∧ 0 ≤ Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) := by
+  have hKnn : (0 : ℝ) ≤ (K63 : ℝ) := Nat.cast_nonneg _
+  have hprod : (0 : ℝ) ≤ Cstep265 * (K63 : ℝ) :=
+    mul_nonneg Cstep265_nonneg hKnn
+  constructor
+  · exact Real.logb_nonneg (by norm_num) (by linarith)
+  · exact Real.logb_nonneg (by norm_num) (by linarith)
+
+
+
+theorem Closs275_nonneg {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) :
+    0 ≤ Closs275 h := by
+  have hlog2 := (logb2_one_add_nonneg270 h).2
+  have h9 : (0 : ℝ) ≤ 9 / Real.log 2 :=
+    div_nonneg (by norm_num)
+      (Real.log_pos (show (1 : ℝ) < 2 by norm_num)).le
+  have hprodnn : (0 : ℝ) ≤ Cstep265 * (K63 : ℝ) :=
+    mul_nonneg Cstep265_nonneg (Nat.cast_nonneg _)
+  have t1 : (0 : ℝ) ≤ CsCoefS272 K63 40 * Acoef272 K63 * Lb272 K63 :=
+    mul_nonneg (mul_nonneg (CsCoefS272_nonneg (by norm_num))
+      (Acoef272_nonneg K63)) (Lb272_nonneg K63)
+  have t3 : (0 : ℝ) ≤ Cd2 * (2 + Cstep265 * (K63 : ℝ)) :=
+    mul_nonneg h.hCd2 (by linarith)
+  have t4 : (0 : ℝ) ≤ Cr * (2 + Cstep265 * (K63 : ℝ)) *
+      (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) :=
+    mul_nonneg (mul_nonneg h.hCr (by linarith)) (add_nonneg hlog2 h9)
+  unfold Closs275
+  linarith [t1, t3, t4, h.hC10]
+
+
+
+theorem C0total275_ge_two {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) :
+    2 ≤ C0total275 h := by
+  have t1 : (0 : ℝ) ≤ CpCoefS272 K63 40 * Acoef272 K63 * Lb272 K63 :=
+    mul_nonneg (mul_nonneg (CpCoefS272_nonneg (by norm_num))
+      (Acoef272_nonneg K63)) (Lb272_nonneg K63)
+  have t3 : (0 : ℝ) ≤ 2 * Cstep265 * Closs275 h :=
+    mul_nonneg (mul_nonneg (by norm_num) Cstep265_nonneg)
+      (Closs275_nonneg h)
+  unfold C0total275
+  linarith [t1, t3]
+
+
+
+theorem Cexpl275_pos {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) :
+    0 < Cexpl275 h := by
+  have hC0 : (0 : ℝ) < C0total275 h :=
+    lt_of_lt_of_le (by norm_num) (C0total275_ge_two h)
+  unfold Cexpl275
+  exact div_pos (mul_pos hC0 (by norm_num))
+    (pow_pos (Real.log_pos (show (1 : ℝ) < 2 by norm_num)) 11)
+
+
+
+theorem loss_bound275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css)
+    {d0 : ℝ} (hd0 : 0 ≤ d0) {r : ℕ}
+    (hr : (r : ℝ) ≤ Rbound270 K63 (d0 + 2)) :
+    loss270 (Csize274 K63 d0) C10 Cd2 Cr d0 r
+      ≤ Closs275 h * (d0 + 2) ^ 11 := by
+  set D : ℝ := d0 + 2 with hDdef
+  have hD2 : (2 : ℝ) ≤ D := by rw [hDdef]; linarith
+  have hD1 : (1 : ℝ) ≤ D := by linarith
+  have hDpos : (0 : ℝ) < D := by linarith
+  have hKnn : (0 : ℝ) ≤ (K63 : ℝ) := Nat.cast_nonneg _
+  have hprod : (0 : ℝ) ≤ Cstep265 * (K63 : ℝ) :=
+    mul_nonneg Cstep265_nonneg hKnn
+  have hLc2 : (0 : ℝ) ≤ Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) :=
+    (logb2_one_add_nonneg270 h).2
+  have h9log : (0 : ℝ) ≤ 9 / Real.log 2 :=
+    div_nonneg (by norm_num) (Real.log_pos (show (1 : ℝ) < 2 by norm_num)).le
+  have hRbnn : (0 : ℝ) ≤ Rbound270 K63 D := by
+    unfold Rbound270
+    positivity
+  have hlogD : Real.logb 2 D ≤ D / Real.log 2 := logb2_le265 hD1
+  have h9D : 9 * Real.logb 2 D ≤ (9 / Real.log 2) * D := by
+    have hmul := mul_le_mul_of_nonneg_left hlogD (show (0 : ℝ) ≤ 9 by norm_num)
+    have heq : (9 : ℝ) * (D / Real.log 2) = (9 / Real.log 2) * D := by ring
+    rwa [heq] at hmul
+  have hr1_le : (r : ℝ) + 1 ≤ (2 + Cstep265 * (K63 : ℝ)) * D ^ 9 := by
+    have hD9ge1 : (1 : ℝ) ≤ D ^ 9 := one_le_pow₀ hD1
+    have hr' : (r : ℝ) ≤ Rbound270 K63 D := hr
+    have hRb : Rbound270 K63 D = (1 + Cstep265 * (K63 : ℝ)) * D ^ 9 := rfl
+    rw [hRb] at hr'
+    have hstep : (r : ℝ) + 1 ≤ (1 + Cstep265 * (K63 : ℝ)) * D ^ 9 + D ^ 9 := by
+      linarith [hr', hD9ge1]
+    have heq : (1 + Cstep265 * (K63 : ℝ)) * D ^ 9 + D ^ 9
+        = (2 + Cstep265 * (K63 : ℝ)) * D ^ 9 := by ring
+    rwa [heq] at hstep
+  have hR2pos : (0 : ℝ) < (2 + Cstep265 * (K63 : ℝ)) * D ^ 9 :=
+    mul_pos (by linarith) (pow_pos hDpos 9)
+  have hlogR2 : Real.logb 2 ((2 + Cstep265 * (K63 : ℝ)) * D ^ 9)
+      ≤ (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) * D := by
+    rw [Real.logb_mul (by linarith : (2 + Cstep265 * (K63 : ℝ)) ≠ 0)
+      (pow_ne_zero 9 hDpos.ne'), Real.logb_pow]
+    have hLc2D : Real.logb 2 (2 + Cstep265 * (K63 : ℝ))
+        ≤ Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) * D := by
+      have h1 := mul_le_mul_of_nonneg_left hD1 hLc2
+      simpa using h1
+    push_cast
+    linarith [hLc2D, h9D]
+  have hlogRbnn : (0 : ℝ) ≤ Real.logb 2 (Rbound270 K63 D) :=
+    Real.logb_nonneg (by norm_num) (Rbound275_ge_one hD1)
+  have hlogRb : Real.logb 2 (Rbound270 K63 D) ≤ Lb272 K63 * D := by
+    rw [Rbound275_eq_Rmax272]
+    exact logb2_Rmax272_le K63 hD1
+  have hCsnn : (0 : ℝ) ≤ Csize274 K63 d0 := Csize274_nonneg275 hd0
+  have hCsleD : Csize274 K63 d0 ≤ CsCoefS272 K63 40 * D := by
+    have hh := Csize274_le_coef274 (K63 := K63) hd0
+    rwa [← hDdef] at hh
+  have hcomp1 : Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ)
+      ≤ (CsCoefS272 K63 40 * Acoef272 K63 * Lb272 K63) * D ^ 11 := by
+    by_cases hr0 : r = 0
+    · subst hr0
+      simp only [Nat.cast_zero, mul_zero, Real.logb_zero, zero_mul]
+      exact mul_nonneg (mul_nonneg (mul_nonneg
+        (CsCoefS272_nonneg (by norm_num)) (Acoef272_nonneg K63))
+        (Lb272_nonneg K63)) (pow_nonneg hDpos.le 11)
+    · have hrpos : (0 : ℝ) < (r : ℝ) := by
+        exact_mod_cast Nat.pos_of_ne_zero hr0
+      have hr1 : (1 : ℝ) ≤ (r : ℝ) :=
+        by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hr0
+      have hr' : (r : ℝ) ≤ Rbound270 K63 D := hr
+      have hlogr : Real.logb 2 (r : ℝ) ≤ Real.logb 2 (Rbound270 K63 D) :=
+        logb2_mono265 hrpos hr'
+      have hlogrnn : (0 : ℝ) ≤ Real.logb 2 (r : ℝ) :=
+        Real.logb_nonneg (by norm_num) hr1
+      have hstep1 : Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ)
+          ≤ Csize274 K63 d0 * (Rbound270 K63 D)
+            * Real.logb 2 (Rbound270 K63 D) := by
+        have h1 : (r : ℝ) * Real.logb 2 (r : ℝ)
+            ≤ (Rbound270 K63 D) * Real.logb 2 (Rbound270 K63 D) :=
+          mul_le_mul hr' hlogr hlogrnn hRbnn
+        have h2 := mul_le_mul_of_nonneg_left h1 hCsnn
+        calc Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ)
+            = Csize274 K63 d0 * ((r : ℝ) * Real.logb 2 (r : ℝ)) := by ring
+          _ ≤ Csize274 K63 d0
+              * ((Rbound270 K63 D) * Real.logb 2 (Rbound270 K63 D)) := h2
+          _ = Csize274 K63 d0 * (Rbound270 K63 D)
+              * Real.logb 2 (Rbound270 K63 D) := by ring
+      have hRbEq : Rbound270 K63 D = Acoef272 K63 * D ^ 9 :=
+        Rbound275_eq_Rmax272 K63 D
+      have hstep2 : Csize274 K63 d0 * (Rbound270 K63 D)
+            * Real.logb 2 (Rbound270 K63 D)
+          ≤ (CsCoefS272 K63 40 * Acoef272 K63 * Lb272 K63) * D ^ 11 := by
+        have hCDnn : (0 : ℝ) ≤ CsCoefS272 K63 40 * D :=
+          mul_nonneg (CsCoefS272_nonneg (by norm_num)) hDpos.le
+        have h1 : Csize274 K63 d0 * Rbound270 K63 D
+            ≤ (CsCoefS272 K63 40 * D) * (Acoef272 K63 * D ^ 9) :=
+          mul_le_mul hCsleD (le_of_eq hRbEq) hRbnn hCDnn
+        have hnn2 : (0 : ℝ) ≤ (CsCoefS272 K63 40 * D) * (Acoef272 K63 * D ^ 9) :=
+          mul_nonneg hCDnn (mul_nonneg (Acoef272_nonneg K63)
+            (pow_nonneg hDpos.le 9))
+        have hstep2a : Csize274 K63 d0 * (Rbound270 K63 D)
+              * Real.logb 2 (Rbound270 K63 D)
+            ≤ ((CsCoefS272 K63 40 * D) * (Acoef272 K63 * D ^ 9))
+              * (Lb272 K63 * D) :=
+          mul_le_mul h1 hlogRb hlogRbnn hnn2
+        refine le_trans hstep2a (le_of_eq ?_)
+        have hpow : D * D ^ 9 * D = D ^ 11 := by
+          calc D * D ^ 9 * D = D ^ 1 * D ^ 9 * D ^ 1 := by
+                rw [pow_one]
+            _ = D ^ (1 + 9 + 1) := by rw [← pow_add, ← pow_add]
+            _ = D ^ 11 := by norm_num
+        calc ((CsCoefS272 K63 40 * D) * (Acoef272 K63 * D ^ 9))
+              * (Lb272 K63 * D)
+            = (CsCoefS272 K63 40 * Acoef272 K63 * Lb272 K63)
+              * (D * D ^ 9 * D) := by ring
+          _ = (CsCoefS272 K63 40 * Acoef272 K63 * Lb272 K63) * D ^ 11 := by
+              rw [hpow]
+      exact le_trans hstep1 hstep2
+  have hcomp2 : C10 * D ^ 10 ≤ C10 * D ^ 11 :=
+    mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hD1 (by norm_num)) h.hC10
+  have hcomp3 : Cd2 * D ^ 2 * ((r : ℝ) + 1)
+      ≤ (Cd2 * (2 + Cstep265 * (K63 : ℝ))) * D ^ 11 := by
+    have h1 : Cd2 * D ^ 2 * ((r : ℝ) + 1)
+        ≤ Cd2 * D ^ 2 * ((2 + Cstep265 * (K63 : ℝ)) * D ^ 9) :=
+      mul_le_mul_of_nonneg_left hr1_le (mul_nonneg h.hCd2 (pow_nonneg hDpos.le 2))
+    refine le_trans h1 (le_of_eq ?_)
+    have hpow : D ^ 2 * D ^ 9 = D ^ 11 := by rw [← pow_add]
+    calc Cd2 * D ^ 2 * ((2 + Cstep265 * (K63 : ℝ)) * D ^ 9)
+        = (Cd2 * (2 + Cstep265 * (K63 : ℝ))) * (D ^ 2 * D ^ 9) := by ring
+      _ = (Cd2 * (2 + Cstep265 * (K63 : ℝ))) * D ^ 11 := by rw [hpow]
+  have hcomp4 : Cr * ((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1)
+      ≤ (Cr * (2 + Cstep265 * (K63 : ℝ)) *
+          (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2)) * D ^ 11 := by
+    have hlogr1 : Real.logb 2 ((r : ℝ) + 1)
+        ≤ Real.logb 2 ((2 + Cstep265 * (K63 : ℝ)) * D ^ 9) :=
+      logb2_mono265 (by positivity) hr1_le
+    have hlogr1nn : (0 : ℝ) ≤ Real.logb 2 ((r : ℝ) + 1) :=
+      Real.logb_nonneg (by norm_num) (by
+        have hcast : (0 : ℝ) ≤ (r : ℝ) := Nat.cast_nonneg _
+        linarith)
+    have hstep1 : ((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1)
+        ≤ ((2 + Cstep265 * (K63 : ℝ)) * D ^ 9) *
+            Real.logb 2 ((2 + Cstep265 * (K63 : ℝ)) * D ^ 9) :=
+      mul_le_mul hr1_le hlogr1 hlogr1nn hR2pos.le
+    have hstep2 : Cr * (((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1))
+        ≤ Cr * (((2 + Cstep265 * (K63 : ℝ)) * D ^ 9) *
+            Real.logb 2 ((2 + Cstep265 * (K63 : ℝ)) * D ^ 9)) :=
+      mul_le_mul_of_nonneg_left hstep1 h.hCr
+    have hstep3 : Cr * (((2 + Cstep265 * (K63 : ℝ)) * D ^ 9) *
+          Real.logb 2 ((2 + Cstep265 * (K63 : ℝ)) * D ^ 9))
+        ≤ Cr * (((2 + Cstep265 * (K63 : ℝ)) * D ^ 9) *
+            ((Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) * D)) :=
+      mul_le_mul_of_nonneg_left
+        (mul_le_mul_of_nonneg_left hlogR2 hR2pos.le) h.hCr
+    refine le_trans (by
+      calc Cr * ((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1)
+          = Cr * (((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1)) := by ring
+        _ ≤ Cr * (((2 + Cstep265 * (K63 : ℝ)) * D ^ 9) *
+              Real.logb 2 ((2 + Cstep265 * (K63 : ℝ)) * D ^ 9)) := hstep2) ?_
+    have heq4 : Cr * (((2 + Cstep265 * (K63 : ℝ)) * D ^ 9) *
+            ((Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) * D))
+        = (Cr * (2 + Cstep265 * (K63 : ℝ)) *
+            (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2)) * D ^ 10 := by
+      have hpow : D ^ 9 * D = D ^ 10 := by rw [← pow_succ]
+      calc Cr * (((2 + Cstep265 * (K63 : ℝ)) * D ^ 9) *
+            ((Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) * D))
+          = (Cr * (2 + Cstep265 * (K63 : ℝ)) *
+              (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2))
+              * (D ^ 9 * D) := by ring
+        _ = (Cr * (2 + Cstep265 * (K63 : ℝ)) *
+              (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2))
+              * D ^ 10 := by rw [hpow]
+    have hD10le11 : D ^ 10 ≤ D ^ 11 := pow_le_pow_right₀ hD1 (by norm_num)
+    have hnn4 : (0 : ℝ) ≤ Cr * (2 + Cstep265 * (K63 : ℝ)) *
+        (Real.logb 2 (2 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) := by
+      apply mul_nonneg _ (add_nonneg hLc2 h9log)
+      exact mul_nonneg h.hCr (by linarith)
+    refine le_trans hstep3 (le_trans heq4.le ?_)
+    exact mul_le_mul_of_nonneg_left hD10le11 hnn4
+  have hcomp5 : (1 : ℝ) ≤ D ^ 11 := one_le_pow₀ hD1
+  unfold loss270 Closs275
+  rw [← hDdef]
+  linarith [hcomp1, hcomp2, hcomp3, hcomp4, hcomp5]
+
+/-- The `Csize274` component of `loss270` is dominated by the full loss. -/
+theorem csizeterm_le_loss275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) {d0 : ℝ} (hd0 : 0 ≤ d0)
+    (r : ℕ) :
+    Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ)
+      ≤ loss270 (Csize274 K63 d0) C10 Cd2 Cr d0 r := by
+  unfold loss270
+  have hC10nn : (0 : ℝ) ≤ C10 * (d0 + 2) ^ 10 :=
+    mul_nonneg h.hC10 (pow_nonneg (by linarith) 10)
+  have hCd2nn : (0 : ℝ) ≤ Cd2 * (d0 + 2) ^ 2 * ((r : ℝ) + 1) := by
+    apply mul_nonneg (mul_nonneg h.hCd2 (pow_nonneg (by linarith) 2))
+    positivity
+  have hCrnn : (0 : ℝ) ≤ Cr * ((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1) := by
+    apply mul_nonneg (mul_nonneg h.hCr (by positivity))
+    apply Real.logb_nonneg (by norm_num)
+    have hcast : (0 : ℝ) ≤ (r : ℝ) := Nat.cast_nonneg _
+    linarith
+  linarith [hC10nn, hCd2nn, hCrnn]
+
+/-! ## §3. `step275` (Sub322 `step269` skeleton + amendments) -/
+
+
+theorem step275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css)
+    {d0 : ℝ} (hd0 : 0 ≤ d0) (c : Cfg265)
+    (hsub : c.2.2 ⊆ box261 c.2.1)
+    (hdens : (2 : ℝ) ^ (-d0) ≤ density265 c)
+    (hrbound : (c.1 : ℝ) ≤ Rbound270 K63 (d0 + 2)) :
+    ManyProps270 (Cprog := Cprog274 K63 d0) c ∨
+      ∃ c' : Cfg265, StepProps270 (K63 := K63) (Csize := Csize274 K63 d0) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) d0 c c' := by
+  classical
+  obtain ⟨r, Ns, A⟩ := c
+  have hμd0 : (2 : ℝ) ^ (-d0) ≤ density261 A (box261 Ns) := hdens
+  have hμpos : (0 : ℝ) < density261 A (box261 Ns) :=
+    lt_of_lt_of_le (Real.rpow_pos_of_pos (by norm_num) _) hμd0
+  have hμnn : (0 : ℝ) ≤ density261 A (box261 Ns) := density261_nonneg A _
+  have hAne : A.Nonempty := by
+    by_contra hcon
+    rw [Finset.not_nonempty_iff_eq_empty] at hcon
+    have hμ0 : density261 A (box261 Ns) = 0 := by
+      unfold density261
+      rw [hcon]
+      simp
+    linarith [hμpos, hμ0.le]
+  by_cases hr0 : r = 0
+  · -- Rank 0: `A` is a singleton in the one-point space.
+    subst hr0
+    left
+    have hboxcard : (box261 Ns).card = 1 := by
+      rw [card_box261]
+      simp
+    have hAcard : A.card = 1 := by
+      have hle : A.card ≤ 1 := by
+        have h1 := Finset.card_le_card hsub
+        rw [hboxcard] at h1
+        exact h1
+      have hge : 1 ≤ A.card := Finset.card_pos.mpr hAne
+      omega
+    obtain ⟨a, haA⟩ := Finset.card_eq_one.mp hAcard
+    have hmid : midCount261 A = 1 := by
+      rw [haA]
+      unfold midCount261 midTripleSet261
+      rw [Finset.filter_true_of_mem]
+      · simp
+      · intro x hx
+        simp only [Finset.mem_product, Finset.mem_singleton] at hx
+        obtain ⟨h1, h2, h3⟩ := hx
+        rw [h1, h2, h3]
+    have hμeq : density261 A (box261 Ns) = 1 := by
+      unfold density261
+      rw [hAcard, hboxcard]
+      norm_num
+    show (1 / 4 : ℝ) * (((0 : ℕ) : ℝ)) ^ (-(Cprog274 K63 d0 * ((0 : ℕ) : ℝ)))
+      * density261 A (box261 Ns)
+      * (A.card : ℝ) ^ 2 ≤ ((midCount261 A : ℕ) : ℝ)
+    rw [hmid, hμeq]
+    simp [hAcard]
+    norm_num
+  · have hr1 : 1 ≤ r := Nat.one_le_iff_ne_zero.mpr hr0
+    by_cases hr1eq : r = 1
+    · subst hr1eq
+      by_cases hμle : density261 A (box261 Ns) ≤ 1 / 2
+      · have hfield : Rank1Needed271 (K63 := K63) (Csize := Csize) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) := hRank1Needed271_of_roth271 h.hRank1Needed270
+        rcases hfield hd0 hsub hdens hμle with hm | hstep
+        · exact Or.inl (manyProps270_rank1_iff.mpr hm)
+        · obtain ⟨c', hc'⟩ := hstep
+          have hc'270 : StepProps270 (K63 := K63) (Csize := Csize) (C10 := C10)
+              (Cd2 := Cd2) (Cr := Cr) d0 ⟨1, Ns, A⟩ c' := hc'
+          exact Or.inr ⟨c', stepProps270_rank1_Csize_irrel hc'270⟩
+      · rcases h.hRank1High270 hd0 hsub hdens (not_le.mp hμle) with hm | hstep
+        · exact Or.inl (manyProps270_rank1_iff.mpr hm)
+        · obtain ⟨c', hc'⟩ := hstep
+          exact Or.inr ⟨c', stepProps270_rank1_Csize_irrel hc'⟩
+    · have hr2 : 2 ≤ r := by omega
+      have h810 := hProp810_275_of_record h hd0 hrbound hr2 hsub
+      unfold Prop810Outcome810 at h810
+      rcases h810 with h810 | h810
+      · left
+        show (1 / 4 : ℝ) * ((r : ℝ)) ^ (-(Cprog274 K63 d0 * (r : ℝ))) * density261 A (box261 Ns)
+          * (A.card : ℝ) ^ 2 ≤ ((midCount261 A : ℕ) : ℝ)
+        have hnn : (0 : ℝ) ≤ ((r : ℝ)) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+            * density261 A (box261 Ns) * (A.card : ℝ) ^ 2 :=
+          mul_nonneg (mul_nonneg (Real.rpow_nonneg (Nat.cast_nonneg _) _)
+            (density261_nonneg _ _)) (by positivity)
+        linarith [h810, hnn]
+      · obtain ⟨r', Ns', A', φ810, hA'sub, hφbox, hφfree, hr'le, hsize310,
+          hbranch⟩ := h810
+        have hinj810 : Set.InjOn φ810 ↑A' :=
+          fun x hx y hy hxy => hφfree.injOn261 x hx y hy hxy
+        have hcardIm810 : (A'.image φ810).card = A'.card :=
+          Finset.card_image_of_injOn hinj810
+        have hsize2 : (r : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ))) * (A.card : ℝ)
+            ≤ ((A'.image φ810).card : ℝ) := by
+          rw [hcardIm810]
+          exact hsize310
+        have hrposR : (0 : ℝ) < (r : ℝ) := by exact_mod_cast hr1
+        have hsize2pow : (2 : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ)))
+              * (A.card : ℝ)
+            ≤ ((A'.image φ810).card : ℝ) := by
+          have heq : (r : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ)))
+              = (2 : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ))) :=
+            rpow_eq265 hrposR
+          rw [heq] at hsize2
+          exact hsize2
+        rcases hbranch with ⟨hdensret, hNice⟩ | hdensinc
+        · -- Nice branch: Prop. 8.9 (Sub295) + Lem. 8.4 (Sub294) + B4.
+          by_cases hr'0 : r' = 0
+          · subst hr'0
+            have hbox1 : (box261 Ns').card = 1 := by
+              rw [card_box261]
+              simp
+            have hA'ne : A'.Nonempty := by
+              by_contra hcon
+              rw [Finset.not_nonempty_iff_eq_empty] at hcon
+              have h0 : (A'.card : ℝ) = 0 := by rw [hcon]; simp
+              have hpos : (0 : ℝ) < (1 - 5 * (1 / 512 : ℝ))
+                  * density261 A (box261 Ns) :=
+                mul_pos (by norm_num)
+                  (lt_of_lt_of_le (Real.rpow_pos_of_pos (by norm_num) _) hμd0)
+              rw [h0, zero_div] at hdensret
+              linarith [hpos, hdensret]
+            have hImcard1 : (A'.image φ810).card = 1 := by
+              have hsubbox : A'.image φ810 ⊆ box261 Ns' := by
+                intro x hx
+                obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
+                exact hφbox a ha
+              have hle1 : (A'.image φ810).card ≤ 1 := by
+                have h1 := Finset.card_le_card hsubbox
+                rw [hbox1] at h1
+                exact h1
+              have hge1 : 1 ≤ (A'.image φ810).card :=
+                Finset.card_pos.mpr (hA'ne.image _)
+              omega
+            have hmidIm : midCount261 (A'.image φ810) = 1 := by
+              obtain ⟨a0, ha0⟩ := Finset.card_eq_one.mp hImcard1
+              rw [ha0]
+              unfold midCount261 midTripleSet261
+              rw [Finset.filter_true_of_mem]
+              · simp
+              · intro x hx
+                simp only [Finset.mem_product, Finset.mem_singleton] at hx
+                obtain ⟨h1, h2, h3⟩ := hx
+                rw [h1, h2, h3]
+            by_cases hμsmall : (1 + 1 / 1024) * density261 A (box261 Ns) ≤ 1
+            · right
+              refine ⟨⟨0, Ns', A'.image φ810⟩, ?_, ?_, ?_, ?_, ?_⟩
+              · intro x hx
+                obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
+                exact hφbox a ha
+              · show (1 + 1 / 1024) * density261 A (box261 Ns)
+                  ≤ density261 (A'.image φ810) (box261 Ns')
+                have hdens1 : density261 (A'.image φ810) (box261 Ns') = 1 := by
+                  unfold density261
+                  rw [hImcard1, hbox1]
+                  norm_num
+                rw [hdens1]
+                exact hμsmall
+              · show ((0 : ℕ) : ℝ) ≤ (r : ℝ) + (K63 : ℝ) * (d0 + 2) ^ 8
+                have hKnn : (0 : ℝ) ≤ (K63 : ℝ) * (d0 + 2) ^ 8 :=
+                  mul_nonneg (Nat.cast_nonneg _) (pow_nonneg (by linarith) 8)
+                have hrnn : (0 : ℝ) ≤ (r : ℝ) := Nat.cast_nonneg _
+                simp only [Nat.cast_zero]
+                exact add_nonneg hrnn hKnn
+              · show (2 : ℝ) ^ (-(loss270 (Csize274 K63 d0) C10 Cd2 Cr d0 r)) * (A.card : ℝ)
+                  ≤ ((A'.image φ810).card : ℝ)
+                rw [hImcard1]
+                simp only [Nat.cast_one]
+                have hle := csizeterm_le_loss275 h hd0 r
+                have hmul : (2 : ℝ) ^ (-(loss270 (Csize274 K63 d0) C10 Cd2 Cr d0 r)) * (A.card : ℝ)
+                    ≤ (2 : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ)))
+                      * (A.card : ℝ) := by
+                  apply mul_le_mul_of_nonneg_right _ (Nat.cast_nonneg _)
+                  exact Real.rpow_le_rpow_of_exponent_le (by norm_num)
+                    (by linarith [hle])
+                have h2 := hsize2pow
+                rw [hImcard1] at h2
+                simp only [Nat.cast_one] at h2
+                exact le_trans hmul h2
+              · show ((midCount261 (A'.image φ810) : ℕ) : ℝ)
+                  ≤ ((midCount261 A : ℕ) : ℝ)
+                rw [hmidIm]
+                simp only [Nat.cast_one]
+                have hh1 : A.card ≤ midCount261 A := card_le_midCount271 A
+                have hh2 : 1 ≤ A.card := Finset.card_pos.mpr hAne
+                exact_mod_cast le_trans hh2 hh1
+            · left
+              show (1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ))) * density261 A (box261 Ns)
+                * (A.card : ℝ) ^ 2 ≤ ((midCount261 A : ℕ) : ℝ)
+              have hA'card1 : A'.card = 1 := by
+                rw [← hcardIm810]
+                exact hImcard1
+              have hsizeA : (r : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ))) * (A.card : ℝ) ≤ 1 := by
+                have hh := hsize310
+                rw [hA'card1] at hh
+                simpa using hh
+              have hAle : (A.card : ℝ) ≤ (r : ℝ) ^ (Csize274 K63 d0 * (r : ℝ)) := by
+                have hpos : (0 : ℝ) < (r : ℝ) ^ (Csize274 K63 d0 * (r : ℝ)) :=
+                  Real.rpow_pos_of_pos hrposR _
+                have he : (r : ℝ) ^ (Csize274 K63 d0 * (r : ℝ))
+                    * (r : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ))) = 1 := by
+                  rw [← Real.rpow_add hrposR, add_neg_cancel, Real.rpow_zero]
+                calc (A.card : ℝ)
+                    = ((r : ℝ) ^ (Csize274 K63 d0 * (r : ℝ))
+                        * (r : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ)))) * (A.card : ℝ) := by
+                      rw [he, one_mul]
+                  _ = (r : ℝ) ^ (Csize274 K63 d0 * (r : ℝ))
+                        * ((r : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ))) * (A.card : ℝ)) := by ring
+                  _ ≤ (r : ℝ) ^ (Csize274 K63 d0 * (r : ℝ)) * 1 :=
+                      mul_le_mul_of_nonneg_left hsizeA hpos.le
+                  _ = (r : ℝ) ^ (Csize274 K63 d0 * (r : ℝ)) := mul_one _
+              have hAle2 : (A.card : ℝ) ≤ (r : ℝ) ^ (Cprog274 K63 d0 * (r : ℝ)) :=
+                le_trans hAle (Real.rpow_le_rpow_of_exponent_le
+                  (by exact_mod_cast hr1 : (1 : ℝ) ≤ (r : ℝ))
+                  (mul_le_mul_of_nonneg_right (Csize274_le_Cprog274_275 hd0) (Nat.cast_nonneg _)))
+              have hPQ : (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                  * (r : ℝ) ^ (Cprog274 K63 d0 * (r : ℝ)) = 1 := by
+                rw [← Real.rpow_add hrposR, neg_add_cancel, Real.rpow_zero]
+              have hAnn : (0 : ℝ) ≤ (A.card : ℝ) := Nat.cast_nonneg _
+              have hfacnn : (0 : ℝ) ≤ (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ))) :=
+                Real.rpow_nonneg (Nat.cast_nonneg _) _
+              have hμle1 : density261 A (box261 Ns) ≤ 1 := density261_le_one hsub
+              have hstep1 : (A.card : ℝ) ^ 2
+                  ≤ (A.card : ℝ) * (r : ℝ) ^ (Cprog274 K63 d0 * (r : ℝ)) := by
+                rw [sq]
+                exact mul_le_mul_of_nonneg_left hAle2 hAnn
+              have hstep2 : (1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                    * density261 A (box261 Ns) * (A.card : ℝ) ^ 2
+                  ≤ (1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ))) * (A.card : ℝ) ^ 2 := by
+                have hnn : (0 : ℝ) ≤ (1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                    * (A.card : ℝ) ^ 2 :=
+                  mul_nonneg (mul_nonneg (by norm_num) hfacnn) (sq_nonneg _)
+                calc (1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                      * density261 A (box261 Ns) * (A.card : ℝ) ^ 2
+                    = ((1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                        * (A.card : ℝ) ^ 2) * density261 A (box261 Ns) := by ring
+                  _ ≤ ((1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                        * (A.card : ℝ) ^ 2) * 1 :=
+                      mul_le_mul_of_nonneg_left hμle1 hnn
+                  _ = (1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                        * (A.card : ℝ) ^ 2 := by ring
+              have hstep3 : (1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                    * (A.card : ℝ) ^ 2
+                  ≤ (1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                    * ((A.card : ℝ) * (r : ℝ) ^ (Cprog274 K63 d0 * (r : ℝ))) :=
+                mul_le_mul_of_nonneg_left hstep1 (mul_nonneg (by norm_num) hfacnn)
+              have hstep4 : (1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                    * ((A.card : ℝ) * (r : ℝ) ^ (Cprog274 K63 d0 * (r : ℝ)))
+                  = (1 / 4 : ℝ) * (A.card : ℝ) := by
+                calc (1 / 4 : ℝ) * (r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                      * ((A.card : ℝ) * (r : ℝ) ^ (Cprog274 K63 d0 * (r : ℝ)))
+                    = (1 / 4 : ℝ)
+                        * ((r : ℝ) ^ (-(Cprog274 K63 d0 * (r : ℝ)))
+                          * (r : ℝ) ^ (Cprog274 K63 d0 * (r : ℝ))) * (A.card : ℝ) := by ring
+                  _ = (1 / 4 : ℝ) * (A.card : ℝ) := by rw [hPQ]; ring
+              have hcardleR : (A.card : ℝ) ≤ ((midCount261 A : ℕ) : ℝ) := by
+                exact_mod_cast card_le_midCount271 A
+              exact le_trans hstep2 (le_trans hstep3 (le_trans (le_of_eq hstep4)
+                (le_trans (by linarith [hAnn] : (1 / 4 : ℝ) * (A.card : ℝ) ≤ (A.card : ℝ))
+                  hcardleR)))
+          · right
+            have hr'pos : 0 < r' := Nat.pos_of_ne_zero hr'0
+            unfold IsNice810 at hNice
+            obtain ⟨hprime, hinjNs, hA0subbox, hupper, h3nice, h4nice⟩ := hNice
+            set A₀ : Finset (Fin r' → ℤ) := A'.image φ810 with hA₀def
+            have hNice' : IsNice810 ((1 / 512) / (2 * (r : ℝ))) Ns' A₀ := by
+              refine ⟨hprime, hinjNs, hA0subbox, hupper, h3nice, h4nice⟩
+            obtain ⟨v, m, Mmid, δ', hδ'pos, hδ'le, hmrep, hA₀U, hinjCube,
+              hinjMod, hvmid, hR, hcardIm, h3rep⟩ := h.hRepair hNice'
+            have hNpos : ∀ i, 0 < Ns' i := fun i => (hprime i).1.pos
+            haveI : ∀ i, NeZero (Ns' i) := fun i => ⟨(hNpos i).ne'⟩
+            obtain ⟨Γ, ρ, hB_eq, hreg, hΓ1, hΓle, hρpos, hρle1⟩ :=
+              h.hEx73_270 (Ns' := Ns') (m := m) hr'pos hNpos
+                (h.hWidth270 hprime hinjNs hδ'pos hδ'le hmrep)
+            have hdensA₀ : density261 A₀ (box261 Ns')
+                = (A'.card : ℝ) / ((box261 Ns').card : ℝ) := by
+              unfold density261
+              rw [hcardIm810]
+            have hdensA₀ge : (1 - 5 * (1 / 512 : ℝ)) * density261 A (box261 Ns)
+                ≤ density261 A₀ (box261 Ns') := by
+              rw [hdensA₀]
+              exact hdensret
+            have hdensA₀half : (2 : ℝ) ^ (-(d0 + 1))
+                ≤ density261 A₀ (box261 Ns') := by
+              have hstep : (2 : ℝ) ^ (-d0) / 2 ≤ density261 A₀ (box261 Ns') := by
+                have hf : (1 : ℝ) / 2 ≤ 1 - 5 * (1 / 512) := by norm_num
+                have hmul := mul_le_mul_of_nonneg_right hf hμnn
+                have hmul2 : (2 : ℝ) ^ (-d0) / 2 ≤ density261 A (box261 Ns) / 2 :=
+                  div_le_div_of_nonneg_right hμd0 (by norm_num)
+                have h1 : (2 : ℝ) ^ (-d0) / 2
+                    ≤ (1 - 5 * (1 / 512 : ℝ)) * density261 A (box261 Ns) := by
+                  linarith [hmul, hmul2]
+                exact le_trans h1 hdensA₀ge
+              rw [rpow_neg_add_one265]
+              exact hstep
+            have h4 : ∀ z ∈ A₀, (rPlus262 A₀ (z + z) : ℝ)
+                ≤ ((A₀.card : ℝ) / ((box261 Ns').card : ℝ)) / 4 * (A₀.card : ℝ) := by
+              intro z hz
+              have h4z := h4nice z hz
+              unfold density261 at h4z
+              exact h4z
+            have hBoxpos : (0 : ℝ) < ((box261 Ns').card : ℝ) := by
+              have hpos : 0 < (box261 Ns').card := by
+                rw [card_box261]
+                exact Finset.prod_pos (fun i _ => hNpos i)
+              exact_mod_cast hpos
+            have hA'ne : A'.Nonempty := by
+              by_contra hcon
+              rw [Finset.not_nonempty_iff_eq_empty] at hcon
+              have h0 : (A'.card : ℝ) = 0 := by rw [hcon]; simp
+              have hpos : (0 : ℝ) < (1 - 5 * (1 / 512 : ℝ))
+                  * density261 A (box261 Ns) :=
+                mul_pos (by norm_num)
+                  (lt_of_lt_of_le (Real.rpow_pos_of_pos (by norm_num) _) hμd0)
+              rw [h0, zero_div] at hdensret
+              linarith [hpos, hdensret]
+            have hA₀ne : A₀.Nonempty := hA'ne.image _
+            set dℕ : ℕ := ⌈d0 + 1⌉₊ with hdℕdef
+            have hμd : ((2 : ℝ) ^ dℕ)⁻¹ ≤ density261 A₀ (box261 Ns') := by
+              have h1 : ((2 : ℝ) ^ dℕ)⁻¹ = (2 : ℝ) ^ (-(dℕ : ℝ)) := by
+                rw [← Real.rpow_natCast, ← Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2)]
+              rw [h1]
+              refine le_trans ?_ hdensA₀half
+              apply Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)
+              have hceil : d0 + 1 ≤ (dℕ : ℝ) := Nat.le_ceil _
+              linarith
+            have hkchoice : (2 : ℝ) ^ (dℕ + 1) ≤ (3 / 2) ^ (4 * (dℕ + 1)) := by
+              calc (2 : ℝ) ^ (dℕ + 1) ≤ ((3 / 2) ^ 4) ^ (dℕ + 1) :=
+                    pow_le_pow_left₀ (by norm_num) (by norm_num) _
+                _ = (3 / 2) ^ (4 * (dℕ + 1)) := by rw [← pow_mul]
+            have hkE : Even (4 * (dℕ + 1)) := ⟨2 * (dℕ + 1), by ring⟩
+            have hk2 : 2 ≤ 4 * (dℕ + 1) := by omega
+            obtain ⟨k2, hk2pos, -, hnorm⟩ :=
+              prop89_bohr_of_niceness34_264 hA₀ne hBoxpos hinjCube hvmid hR
+                hcardIm cardK265 h4 hkE hk2 hkchoice h3rep hμd hρpos.le hB_eq hreg
+            have hsafe : IsSafe262 A₀ (modMap262 Ns') (bohrSet Γ ρ) :=
+              bohr_isSafe_of_doubledCube_eq264 hNpos hδ'pos hδ'le hmrep hA₀U hB_eq
+            have hφadd : ∀ a b, modMap262 Ns' (a + b)
+                = modMap262 Ns' a + modMap262 Ns' b :=
+              fun a b => modMap_add264 a b
+            have h85 : ∀ {Γ0 : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)} {ρ0 : ℝ}
+                {A M L : Finset (∀ i, ZMod (Ns' i))} {k : ℕ}
+                {ε ν η Dexp D263 : ℝ},
+                0 < ρ0 → ρ0 ≤ 2 → IsRegularBohr Γ0 ρ0 → 0 < (Γ0.card : ℝ) →
+                M.Nonempty → L.Nonempty → 0 ≤ ε → 0 < ν → ν ≤ 1 →
+                η = (M.card : ℝ) / (L.card : ℝ) → ν ≤ ε * Real.sqrt η →
+                2 * (1 / 2 : ℝ) ^ k ≤ ε * Real.sqrt η →
+                Ss51Output264 (Γ₀ := Γ0) (ρ := ρ0) (A := A) (M := M) (L := L)
+                  k ε Dexp →
+                2 * Dexp + 4 * Real.log 2 ≤ D263 →
+                ∃ (Δ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)) (ρ' : ℝ)
+                  (T X : Finset (∀ i, ZMod (Ns' i))) (z : ∀ i, ZMod (Ns' i)),
+                  T ⊆ bohrSet Γ0 ρ0 ∧ X = T.image (· - z) ∧ z ∈ T ∧
+                  0 < ρ' ∧ ρ' ≤ ρ0 ∧ IsRegularBohr (Γ0 ∪ Δ) ρ' ∧
+                  ((Γ0 ∪ Δ).card : ℝ) ≤ (Γ0.card : ℝ) + 4 * D263 ∧
+                  (((ρ0 * ν * (1 / 2 : ℝ) ^ 2) /
+                      (1000000 * (Γ0.card : ℝ) ^ 2 * (1 + D263))) ≤ 2 * ρ') ∧
+                  (((ρ' / 10) ^ (Γ0 ∪ Δ).card) *
+                      ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) ≤
+                    ((bohrSet (Γ0 ∪ Δ) ρ').card : ℝ)) ∧
+                  (∀ γ ∈ Finset.univ.filter
+                      (fun ψ : AddChar (∀ i, ZMod (Ns' i)) ℂ => (1 / 2 : ℝ) ≤
+                        ‖fourierCoeff (densityOfSubset X) ψ‖),
+                    ∀ t ∈ bohrSet (Γ0 ∪ Δ) ρ', ‖γ t - 1‖ ≤ ν) ∧
+                  (∀ t ∈ bohrSet (Γ0 ∪ Δ) ρ', ∀ x,
+                    ‖convExp (convExp (indFun263 A) (indFun263 M)) (indFun263 L) (x + t) -
+                      convExp (convExp (indFun263 A) (indFun263 M)) (indFun263 L) x‖ ≤
+                      4 * ε * (((A.card : ℝ) /
+                          ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) *
+                        ((M.card : ℝ) /
+                          ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)))) ∧
+                  (∀ x,
+                    ‖convExp (iterConv (densityOfSubset X) k)
+                        (convExp (convExp (indFun263 A) (indFun263 M)) (indFun263 L)) x -
+                      convExp (convExp (indFun263 A) (indFun263 M)) (indFun263 L) x‖ ≤
+                      ε * (((A.card : ℝ) /
+                          ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) *
+                        ((M.card : ℝ) /
+                          ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)))) ∧
+                  (2 * Real.log ((2 * ((bohrSet Γ0 ρ0).card : ℝ)) / (T.card : ℝ)) +
+                    2 * Real.log 2 ≤ D263) := by
+              intro Γ0 ρ0 A M L k ε ν η Dexp D263 hρ0 hρ2 hreg0 hdpos hM hL
+                hε0 hν0 hν1 hηdef hνle hdecay hSS hD263bd
+              exact Sub298CrootSisask.exists_km85_of_ss51_output264
+                hρ0 hρ2 hreg0 hdpos hM hL hε0 hν0 hν1 hηdef hνle hdecay
+                hSS hD263bd
+            have h77 : Prop77Field4π810 := prop77Field4π810_proved
+            have hdensA2 : (2 : ℝ) ^ (-(d0 + 1))
+                ≤ ((A₀.image (modMap262 Ns')).card : ℝ) /
+                  ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) := by
+              rw [hcardIm, cardK265]
+              exact hdensA₀half
+            have hSS51_270 : ∀ {Γ0 : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)} {ρ0 : ℝ}
+                {A M L : Finset (∀ i, ZMod (Ns' i))} {k : ℕ} {ε : ℝ} {Dpar : ℕ},
+                0 < ρ0 → ρ0 ≤ 2 → IsRegularBohr Γ0 ρ0 → 0 < (Γ0.card : ℝ) →
+                A.Nonempty → M.Nonempty → L.Nonempty → 0 ≤ ε →
+                (k : ℝ) ≤ (Dpar : ℝ) + 2 → (1 : ℝ) / ((Dpar : ℝ) + 2) ≤ ε →
+                (∃ K : ℝ, 0 < K ∧ 1 ≤ K ∧ K ≤ (2 : ℝ) ^ Dpar ∧
+                  ((sumset265 A (bohrSet Γ0 ρ0)).card : ℝ) ≤ K * (A.card : ℝ)) →
+                (1 : ℝ) / (2 : ℝ) ^ Dpar ≤ (M.card : ℝ) / (L.card : ℝ) →
+                (M.card : ℝ) ≤ (L.card : ℝ) →
+                ∃ Dexp : ℝ, Dexp ≤ Css * ((Dpar : ℝ) + 2) ^ 6 ∧
+                  Ss51Output264 (Γ₀ := Γ0) (ρ := ρ0) (A := A) (M := M) (L := L)
+                    k ε Dexp := by
+              intro Γ0 ρ0 A M L k ε Dpar hρ0 hρ2 hreg0 hdpos hA hM hL hε0 hkle hεge hKex hηfit hEta
+              exact hB1ss51_270_of_326 (le_trans Css269_le_Css271 h.hCss271ge) hρ0 hρ2 hreg0 hdpos hA hM hL hε0 hkle hεge hKex hηfit hEta
+            have hK63ge271 : 512 * Css271 + 16 ≤ (K63 : ℝ) := by
+              have hh1 : (512 : ℝ) * Css271 ≤ 512 * Css :=
+                mul_le_mul_of_nonneg_left h.hCss271ge (by norm_num)
+              linarith [h.hK63ge, hh1]
+            have hM1a_270 : ∀ {X Y : Finset (∀ i, ZMod (Ns' i))} {Dpar : ℕ} {K : ℝ},
+                X.Nonempty → Y.Nonempty →
+                (Y.card : ℝ) ≤ ((negSublevel269 (A₀.image (modMap262 Ns')) (1 / 16)).card : ℝ) →
+                (1 : ℝ) / (2 : ℝ) ^ Dpar ≤
+                  (Y.card : ℝ) / ((negSublevel269 (A₀.image (modMap262 Ns')) (1 / 16)).card : ℝ) →
+                1 ≤ K → K ≤ (2 : ℝ) ^ Dpar →
+                ((sumset265 X (bohrSet Γ ρ)).card : ℝ) ≤ K * (X.card : ℝ) →
+                (Dpar : ℝ) ≤ d0 →
+                innerExp259 (convR260 (densR259 X) (densR259 Y))
+                  (subInd262 (A₀.image (modMap262 Ns')) (1 / 16)) ≤ 1 / 128 →
+                (∀ (Δ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)) (ρ' : ℝ),
+                  0 < ρ' → ρ' ≤ ρ → IsRegularBohr (Γ ∪ Δ) ρ' →
+                  ∃ P : Finset (∀ i, ZMod (Ns' i)),
+                    P.Nonempty ∧ P ⊆ bohrSet (Γ ∪ Δ) ρ') →
+                ∃ (Δ : Finset (AddChar (∀ i, ZMod (Ns' i)) ℂ)) (ρ' ν : ℝ)
+                  (T X' P P' : Finset (∀ i, ZMod (Ns' i)))
+                  (z t : ∀ i, ZMod (Ns' i)),
+                  T ⊆ bohrSet Γ ρ ∧ X' = T.image (· - z) ∧ z ∈ T ∧
+                  0 < ρ' ∧ ρ' ≤ ρ ∧ IsRegularBohr (Γ ∪ Δ) ρ' ∧
+                  ((Γ ∪ Δ).card : ℝ) ≤ (Γ.card : ℝ)
+                    + 4 * (2 * Css271 * ((Dpar : ℝ) + 2) ^ 6 + 4 * Real.log 2) ∧
+                  (((ρ * ν * (1 / 2 : ℝ) ^ 2)
+                      / (1000000 * (Γ.card : ℝ) ^ 2
+                        * (1 + (2 * Css271 * ((Dpar : ℝ) + 2) ^ 6 + 4 * Real.log 2)))) ≤ 2 * ρ') ∧
+                  (ρ * (Real.sqrt ((1 : ℝ) / (2 : ℝ) ^ Dpar) / 512)
+                      / (8000000 * (Γ.card : ℝ) ^ 2
+                        * (1 + (2 * Css271 * ((Dpar : ℝ) + 2) ^ 6 + 4 * Real.log 2))) ≤ ρ') ∧
+                  (∀ t ∈ bohrSet (Γ ∪ Δ) ρ', ∀ x,
+                    ‖convExp (convExp (indFun263 X) (indFun263 Y))
+                        (indFun263 (negSublevel269 (A₀.image (modMap262 Ns')) (1 / 16))) (x + t)
+                      - convExp (convExp (indFun263 X) (indFun263 Y))
+                          (indFun263 (negSublevel269 (A₀.image (modMap262 Ns')) (1 / 16))) x‖ ≤
+                      4 * (1 / 512 : ℝ) * (((X.card : ℝ) /
+                          ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) *
+                        ((Y.card : ℝ) /
+                          ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)))) ∧
+                  ((Γ ∪ Δ).card : ℝ) ≤ (Γ.card : ℝ) + (K63 : ℝ) * (d0 + 2) ^ 8 ∧
+                  0 < ν ∧ ν ≤ 1
+                    ∧ Real.sqrt ((1 : ℝ) / (2 : ℝ) ^ Dpar) / 512 ≤ ν ∧
+                  P' = P.image (fun p => p + t) ∧ P'.Nonempty ∧
+                    innerExp259 (densR259 P') (subInd262 (A₀.image (modMap262 Ns')) (1 / 16)) ≤ 1 / 64 := by
+              intro X Y Dpar K hX hY hEta hηfit hK1 hKle hdbl hDparle htrig hPof
+              exact m1a_closed271 hρpos (le_trans hρle1 (by norm_num)) hreg
+                (by exact_mod_cast (lt_of_lt_of_le (show (0 : ℕ) < 1 by norm_num) hΓ1) :
+                  (0 : ℝ) < (Γ.card : ℝ))
+                hX hY (hA₀ne.image _) hEta hηfit hK1 hKle hdbl hd0 hDparle hK63ge271 htrig hPof
+            obtain ⟨rbound, sbound, hspec, hrbound2, hsbound⟩ :=
+              hB3stage3_272 h.hCss271ge h.hK63ge hprime hinjNs hreg hρpos hρle1 hΓ1 hΓle
+                (hA₀ne.image _) hdensA2 hk2pos h85 hSS51_270 h77 hM1a_270
+                (h.hDblEta270 hprime hinjNs hreg hρpos hρle1 hΓ1 hΓle (hA₀ne.image _) hdensA2 hd0)
+            -- Lem. 8.4 nice branch. The Sub294/Sub291 wrappers
+            -- (`nice_then_increment810`, `prop89_then_lemma84_of_stage12_263`)
+            -- carry an explicit `[Fintype H]` hypothesis, unavailable at
+            -- `H = Fin r' → ℤ`; reproved here from Sub291 stages 1+2 and
+            -- Sub288 `lemma84_of_inputs262` at the finite group, plus the
+            -- safety pullback directly from `IsSafe262`.
+            have hstage1 := stage1_strong269 (G := ∀ i, ZMod (Ns' i))
+              (hA₀ne.image _) hρpos.le hΓ1 (by norm_num) (by norm_num) hk2pos
+              hreg hnorm
+            obtain ⟨P, Rprog, θ, hprog, hPsub, hrankP, hsboundP, hdensP⟩ :=
+              lemma84_of_stage2_specific269 (G := ∀ i, ZMod (Ns' i)) (hA₀ne.image _)
+                ⟨0, zero_mem_bohrSet hρpos.le⟩ hk2pos (by norm_num) (by norm_num)
+                hstage1 hspec
+            have h32 : (1 : ℝ) + 1 / 4 / 8 = 1 + 1 / 32 := by norm_num
+            rw [h32] at hdensP
+            have hfreePull : Freiman2HomG262
+                (A₀.filter (fun x => modMap262 Ns' x ∈ P)) (modMap262 Ns') := by
+              intro x hx y hy u hu v hv hsum
+              have hs := hsafe θ
+              rw [Finset.mem_filter] at hx hy hu hv
+              exact hs x (Finset.mem_filter.mpr ⟨hx.1, hPsub hx.2⟩)
+                y (Finset.mem_filter.mpr ⟨hy.1, hPsub hy.2⟩)
+                u (Finset.mem_filter.mpr ⟨hu.1, hPsub hu.2⟩)
+                v (Finset.mem_filter.mpr ⟨hv.1, hPsub hv.2⟩) hsum
+            obtain ⟨Nsnext, Anext, hAnextsub, hdensNextEq, hcountNext,
+              hcardNext⟩ :=
+              nextPack269_of_267 (Ns := Ns) (A := A) (A' := A') (φ810 := φ810) (P := P)
+                (A2 := A₀.image (modMap262 Ns')) hA'sub rfl hprog hfreePull hφfree
+                hinjMod
+            refine ⟨⟨Rprog, Nsnext, Anext⟩, hAnextsub, ?_, ?_, ?_, hcountNext⟩
+            · -- Density increment `(1+1/1024)·μ ≤ μ_next`.
+              show (1 + 1 / 1024) * density261 A (box261 Ns)
+                ≤ density261 Anext (box261 Nsnext)
+              have hdensNextEq' : density261 Anext (box261 Nsnext)
+                  = ((A₀.image (modMap262 Ns') ∩ P).card : ℝ) / (P.card : ℝ) :=
+                hdensNextEq
+              rw [hdensNextEq']
+              have hGcyc : ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)
+                  = ((box261 Ns').card : ℝ) := cardK265
+              have hA2card : ((A₀.image (modMap262 Ns')).card : ℝ)
+                  = (A₀.card : ℝ) := by exact_mod_cast hcardIm
+              have hstep1 : (1 + 1 / 1024) * density261 A (box261 Ns)
+                  ≤ (1 + 1 / 32) * ((1 - 5 * (1 / 512 : ℝ))
+                      * density261 A (box261 Ns)) := by
+                have hfac := (factor_unified810).1
+                have hmul := mul_le_mul_of_nonneg_right hfac hμnn
+                have heq : (1 + 1 / 32) * (1 - 5 * (1 / 512 : ℝ))
+                      * density261 A (box261 Ns)
+                    = (1 + 1 / 32) * ((1 - 5 * (1 / 512 : ℝ))
+                      * density261 A (box261 Ns)) := by ring
+                rw [heq] at hmul
+                exact hmul
+              have hstep2 : (1 + 1 / 32) * ((1 - 5 * (1 / 512 : ℝ))
+                    * density261 A (box261 Ns))
+                  ≤ ((A₀.image (modMap262 Ns') ∩ P).card : ℝ) / (P.card : ℝ) := by
+                have h1 : (1 - 5 * (1 / 512 : ℝ)) * density261 A (box261 Ns)
+                    ≤ ((A₀.image (modMap262 Ns')).card : ℝ) /
+                      ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) := by
+                  rw [hA2card, hGcyc]
+                  exact hdensA₀ge
+                have hmul := mul_le_mul_of_nonneg_left h1
+                  (show (0 : ℝ) ≤ 1 + 1 / 32 by norm_num)
+                exact le_trans hmul hdensP
+              exact le_trans hstep1 hstep2
+            · -- Rank step.
+              show (Rprog : ℝ) ≤ (r : ℝ) + (K63 : ℝ) * (d0 + 2) ^ 8
+              have hΓle' : (Γ.card : ℝ) ≤ (r : ℝ) := by
+                refine le_trans hΓle ?_
+                exact_mod_cast hr'le
+              linarith [hrankP, hrbound, hΓle']
+            · -- Size step.
+              show (2 : ℝ) ^ (-(loss270 (Csize274 K63 d0) C10 Cd2 Cr d0 r)) * (A.card : ℝ)
+                ≤ (Anext.card : ℝ)
+              have hGcycpos : (0 : ℝ)
+                  < ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) := by
+                exact_mod_cast Fintype.card_pos
+              have hPpos : (0 : ℝ) < (P.card : ℝ) := by
+                have hsbpos : (0 : ℝ) < sbound :=
+                  lt_of_lt_of_le (mul_pos hGcycpos
+                    (Real.rpow_pos_of_pos (by norm_num) _)) hsbound
+                exact lt_of_lt_of_le hsbpos hsboundP
+              have hPge : ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) *
+                    (2 : ℝ) ^ (-(C10 * (d0 + 2) ^ 10
+                      + Cd2 * (d0 + 2) ^ 2 * ((r' : ℝ) + 1)
+                      + Cr * ((r' : ℝ) + 1) * Real.logb 2 ((r' : ℝ) + 1)))
+                  ≤ (P.card : ℝ) :=
+                le_trans hsbound hsboundP
+              set loss3' : ℝ := C10 * (d0 + 2) ^ 10
+                + Cd2 * (d0 + 2) ^ 2 * ((r' : ℝ) + 1)
+                + Cr * ((r' : ℝ) + 1) * Real.logb 2 ((r' : ℝ) + 1) with hloss3'def
+              have hstep1 : (2 : ℝ) ^ (-loss3')
+                    * ((A₀.image (modMap262 Ns')).card : ℝ)
+                  ≤ ((A₀.image (modMap262 Ns') ∩ P).card : ℝ) := by
+                have hmul1 : (1 + 1 / 32) *
+                      (((A₀.image (modMap262 Ns')).card : ℝ) /
+                        ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) * (P.card : ℝ)
+                    ≤ ((A₀.image (modMap262 Ns') ∩ P).card : ℝ) :=
+                  (le_div_iff₀ hPpos).mp hdensP
+                have hnn1 : (0 : ℝ) ≤ (1 + 1 / 32) *
+                    (((A₀.image (modMap262 Ns')).card : ℝ) /
+                      ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) := by
+                  apply mul_nonneg (by norm_num)
+                  positivity
+                have hmul2 := mul_le_mul_of_nonneg_left hPge hnn1
+                have hGne : ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) ≠ 0 :=
+                  hGcycpos.ne'
+                have heq2 : (1 + 1 / 32) *
+                      (((A₀.image (modMap262 Ns')).card : ℝ) *
+                        (2 : ℝ) ^ (-loss3'))
+                    = (1 + 1 / 32) *
+                      (((A₀.image (modMap262 Ns')).card : ℝ) /
+                        ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) *
+                      (((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) *
+                        (2 : ℝ) ^ (-loss3')) := by
+                  field_simp
+                have hge1 : (1 : ℝ) ≤ 1 + 1 / 32 := by norm_num
+                have hnn2 : (0 : ℝ) ≤ ((A₀.image (modMap262 Ns')).card : ℝ) *
+                    (2 : ℝ) ^ (-loss3') :=
+                  mul_nonneg (Nat.cast_nonneg _)
+                    (Real.rpow_pos_of_pos (by norm_num) _).le
+                calc (2 : ℝ) ^ (-loss3')
+                      * ((A₀.image (modMap262 Ns')).card : ℝ)
+                    = ((A₀.image (modMap262 Ns')).card : ℝ)
+                      * (2 : ℝ) ^ (-loss3') := by ring
+                  _ = 1 * (((A₀.image (modMap262 Ns')).card : ℝ)
+                      * (2 : ℝ) ^ (-loss3')) := by ring
+                  _ ≤ (1 + 1 / 32) * (((A₀.image (modMap262 Ns')).card : ℝ)
+                      * (2 : ℝ) ^ (-loss3')) :=
+                      mul_le_mul_of_nonneg_right hge1 hnn2
+                  _ = (1 + 1 / 32) *
+                      (((A₀.image (modMap262 Ns')).card : ℝ) /
+                        ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) *
+                      (((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ) *
+                        (2 : ℝ) ^ (-loss3')) := heq2
+                  _ ≤ (1 + 1 / 32) *
+                      (((A₀.image (modMap262 Ns')).card : ℝ) /
+                        ((Fintype.card (∀ i, ZMod (Ns' i))) : ℝ)) * (P.card : ℝ) :=
+                      mul_le_mul_of_nonneg_left hPge hnn1
+                  _ ≤ ((A₀.image (modMap262 Ns') ∩ P).card : ℝ) := hmul1
+              have hloss3le : loss3'
+                  ≤ loss270 (Csize274 K63 d0) C10 Cd2 Cr d0 r
+                    - Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ) := by
+                have hr'cast : (r' : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr'le
+                have hCd2le : Cd2 * (d0 + 2) ^ 2 * ((r' : ℝ) + 1)
+                    ≤ Cd2 * (d0 + 2) ^ 2 * ((r : ℝ) + 1) :=
+                  mul_le_mul_of_nonneg_left (by linarith)
+                    (mul_nonneg h.hCd2 (pow_nonneg (by linarith) 2))
+                have hCrle : Cr * ((r' : ℝ) + 1) * Real.logb 2 ((r' : ℝ) + 1)
+                    ≤ Cr * ((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1) := by
+                  have hlogmono : Real.logb 2 ((r' : ℝ) + 1)
+                      ≤ Real.logb 2 ((r : ℝ) + 1) :=
+                    logb2_mono265 (by positivity) (by linarith)
+                  have hlognn : (0 : ℝ) ≤ Real.logb 2 ((r' : ℝ) + 1) :=
+                    Real.logb_nonneg (by norm_num) (by
+                      have hcc : (0 : ℝ) ≤ (r' : ℝ) := Nat.cast_nonneg _
+                      linarith)
+                  have hstep : ((r' : ℝ) + 1) * Real.logb 2 ((r' : ℝ) + 1)
+                      ≤ ((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1) :=
+                    mul_le_mul (by linarith) hlogmono hlognn (by positivity)
+                  calc Cr * ((r' : ℝ) + 1) * Real.logb 2 ((r' : ℝ) + 1)
+                      = Cr * (((r' : ℝ) + 1) * Real.logb 2 ((r' : ℝ) + 1)) := by ring
+                    _ ≤ Cr * (((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1)) :=
+                        mul_le_mul_of_nonneg_left hstep h.hCr
+                    _ = Cr * ((r : ℝ) + 1) * Real.logb 2 ((r : ℝ) + 1) := by ring
+                unfold loss270
+                rw [hloss3'def]
+                linarith [hCd2le, hCrle]
+              have hA2cardR : ((A₀.image (modMap262 Ns')).card : ℝ)
+                  = ((A'.image φ810).card : ℝ) := by
+                rw [hcardIm, hcardIm810]
+              rw [hcardNext]
+              have hAcardnn : (0 : ℝ) ≤ (A.card : ℝ) := Nat.cast_nonneg _
+              calc (2 : ℝ) ^ (-(loss270 (Csize274 K63 d0) C10 Cd2 Cr d0 r)) * (A.card : ℝ)
+                  ≤ (2 : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ)))
+                    * (2 : ℝ) ^ (-loss3') * (A.card : ℝ) := by
+                    rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
+                    apply mul_le_mul_of_nonneg_right _ hAcardnn
+                    apply Real.rpow_le_rpow_of_exponent_le
+                      (by norm_num : (1 : ℝ) ≤ 2)
+                    linarith [hloss3le]
+                _ = ((2 : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ)))
+                    * (A.card : ℝ)) * (2 : ℝ) ^ (-loss3') := by ring
+                _ ≤ ((A₀.image (modMap262 Ns')).card : ℝ) * (2 : ℝ) ^ (-loss3') := by
+                    rw [hA2cardR]
+                    exact mul_le_mul_of_nonneg_right hsize2pow
+                      (Real.rpow_pos_of_pos (by norm_num) _).le
+                _ = (2 : ℝ) ^ (-loss3')
+                    * ((A₀.image (modMap262 Ns')).card : ℝ) := by ring
+                _ ≤ ((A₀.image (modMap262 Ns') ∩ P).card : ℝ) := hstep1
+        · -- Direct branch: density factor `1+ε/2 = 1+1/1024`.
+          right
+          refine ⟨⟨r', Ns', A'.image φ810⟩, ?_, ?_, ?_, ?_, ?_⟩
+          · intro x hx
+            obtain ⟨a, ha, rfl⟩ := Finset.mem_image.mp hx
+            exact hφbox a ha
+          · show (1 + 1 / 1024) * density261 A (box261 Ns)
+              ≤ density261 (A'.image φ810) (box261 Ns')
+            have hfac : (1 + (1 / 512 : ℝ) / 2) = 1 + 1 / 1024 := by norm_num
+            unfold density261
+            rw [hcardIm810, ← hfac]
+            exact hdensinc
+          · show (r' : ℝ) ≤ (r : ℝ) + (K63 : ℝ) * (d0 + 2) ^ 8
+            have hr'cast : (r' : ℝ) ≤ (r : ℝ) := by exact_mod_cast hr'le
+            have hKnn : (0 : ℝ) ≤ (K63 : ℝ) * (d0 + 2) ^ 8 :=
+              mul_nonneg (Nat.cast_nonneg _) (pow_nonneg (by linarith) 8)
+            linarith [hr'cast, hKnn]
+          · show (2 : ℝ) ^ (-(loss270 (Csize274 K63 d0) C10 Cd2 Cr d0 r)) * (A.card : ℝ)
+              ≤ ((A'.image φ810).card : ℝ)
+            have hle := csizeterm_le_loss275 h hd0 r
+            have hmul : (2 : ℝ) ^ (-(loss270 (Csize274 K63 d0) C10 Cd2 Cr d0 r)) * (A.card : ℝ)
+                ≤ (2 : ℝ) ^ (-(Csize274 K63 d0 * (r : ℝ) * Real.logb 2 (r : ℝ)))
+                  * (A.card : ℝ) := by
+              apply mul_le_mul_of_nonneg_right _ (Nat.cast_nonneg _)
+              exact Real.rpow_le_rpow_of_exponent_le (by norm_num)
+                (by linarith [hle])
+            exact le_trans hmul hsize2pow
+          · show ((midCount261 (A'.image φ810) : ℕ) : ℝ)
+              ≤ ((midCount261 A : ℕ) : ℝ)
+            have h1 : midCount261 (A'.image φ810) ≤ midCount261 A' :=
+              midCount_image_le261 hφfree
+            have h2 : midCount261 A' ≤ midCount261 A :=
+              midCount261_mono hA'sub
+            exact_mod_cast le_trans h1 h2
+
+
+
+noncomputable def nextCfg275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) (d0 : ℝ) (c : Cfg265) :
+    Cfg265 :=
+  @dite Cfg265 ((∃ c', StepProps270 (K63 := K63) (Csize := Csize274 K63 d0) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) d0 c c')
+      ∧ ¬ManyProps270 (Cprog := Cprog274 K63 d0) c) (Classical.propDecidable _)
+    (fun hex => Classical.choose hex.1) (fun _ => c)
+
+theorem nextCfg275_of_not {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) (d0 : ℝ) (c : Cfg265)
+    (hcond : ¬ ((∃ c', StepProps270 (K63 := K63) (Csize := Csize274 K63 d0) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) d0 c c')
+      ∧ ¬ManyProps270 (Cprog := Cprog274 K63 d0) c)) :
+    nextCfg275 h d0 c = c := by
+  unfold nextCfg275
+  rw [dif_neg hcond]
+
+theorem nextCfg275_step {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) (d0 : ℝ) (c : Cfg265)
+    (hcond : (∃ c', StepProps270 (K63 := K63) (Csize := Csize274 K63 d0) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) d0 c c')
+      ∧ ¬ManyProps270 (Cprog := Cprog274 K63 d0) c) :
+    StepProps270 (K63 := K63) (Csize := Csize274 K63 d0) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) d0 c (nextCfg275 h d0 c) := by
+  unfold nextCfg275
+  rw [dif_pos hcond]
+  exact Classical.choose_spec hcond.1
+
+/-- Iterated greedy chain from an initial configuration. -/
+noncomputable def seqCfg275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) (d0 : ℝ)
+    (c0 : Cfg265) (n : ℕ) : Cfg265 :=
+  Nat.rec c0 (fun _ c => nextCfg275 h d0 c) n
+
+theorem seqCfg275_zero {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) (d0 : ℝ) (c0 : Cfg265) :
+    seqCfg275 h d0 c0 0 = c0 := rfl
+
+theorem seqCfg275_succ {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) (d0 : ℝ) (c0 : Cfg265)
+    (n : ℕ) :
+    seqCfg275 h d0 c0 (n + 1) = nextCfg275 h d0 (seqCfg275 h d0 c0 n) := rfl
+
+/-- Terminal predicate for the chain: many-progressions already, or
+no Lemma 6.6 step exists (spread; many then follows from `step275`). -/
+def TerminalAt275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) (d0 : ℝ) (c : Cfg265) :
+    Prop :=
+  ManyProps270 (Cprog := Cprog274 K63 d0) c ∨ ¬∃ c', StepProps270 (K63 := K63) (Csize := Csize274 K63 d0) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) d0 c c'
+
+
+
+
+/-! ## §4. Final arithmetic at `κ = 1/4` -/
+
+
+theorem final_arith275 {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css)
+    {M cardT rn n : ℕ} {d0 μn An midn : ℝ}
+    (hM1 : 1 ≤ M) (hcardpos : 0 < cardT) (hcardleM : cardT ≤ M)
+    (hd0 : 0 ≤ d0)
+    (hd0eq : d0 = Real.logb 2 (((M : ℝ) + 1) / (cardT : ℝ)))
+    (hmany : (1 / 4 : ℝ) * (rn : ℝ) ^ (-(Cprog274 K63 d0 * (rn : ℝ))) * μn * An ^ 2 ≤ midn)
+    (hμn : (2 : ℝ) ^ (-(d0 + 2)) ≤ μn)
+    (hAn : (2 : ℝ) ^ (-((n : ℝ) * (Closs275 h * (d0 + 2) ^ 11)))
+        * (cardT : ℝ) ≤ An)
+    (hn : (n : ℝ) ≤ Cstep265 * (d0 + 2))
+    (hrn : (rn : ℝ) ≤ Rbound270 K63 (d0 + 2))
+    (hμnn : 0 ≤ μn) :
+    (cardT : ℝ) ^ 2
+      * Real.exp (-(Cexpl275 h
+          * (Real.log (2 * (M : ℝ) / (cardT : ℝ))) ^ 12))
+    ≤ midn := by
+  classical
+  set D : ℝ := d0 + 2 with hDdef
+  have hD2 : (2 : ℝ) ≤ D := by rw [hDdef]; linarith
+  have hD1 : (1 : ℝ) ≤ D := by linarith
+  have hDpos : (0 : ℝ) < D := by linarith
+  have hcardTposR : (0 : ℝ) < (cardT : ℝ) := by exact_mod_cast hcardpos
+  set ℓ : ℝ := Real.log (2 * (M : ℝ) / (cardT : ℝ)) with hℓdef
+  have hℓge : Real.log 2 ≤ ℓ := by
+    rw [hℓdef]
+    apply Real.log_le_log (by norm_num)
+    rw [le_div_iff₀ hcardTposR]
+    have hcast : (cardT : ℝ) ≤ (M : ℝ) := by exact_mod_cast hcardleM
+    linarith
+  have hd0le : d0 ≤ ℓ / Real.log 2 := by
+    rw [hd0eq, hℓdef]
+    unfold Real.logb
+    apply div_le_div_of_nonneg_right _ (Real.log_pos (show (1 : ℝ) < 2 by norm_num)).le
+    apply Real.log_le_log (by positivity)
+    rw [div_le_div_iff_of_pos_right hcardTposR]
+    have hMcast : (1 : ℝ) ≤ (M : ℝ) := by exact_mod_cast hM1
+    push_cast
+    linarith
+  have hℓover : (1 : ℝ) ≤ ℓ / Real.log 2 := by
+    rw [le_div_iff₀ (Real.log_pos (show (1 : ℝ) < 2 by norm_num))]
+    linarith [hℓge]
+  have hDle : D ≤ 3 * ℓ / Real.log 2 := by
+    have h2le : (2 : ℝ) ≤ 2 * (ℓ / Real.log 2) := by linarith [hℓover]
+    have h3 : (3 : ℝ) * ℓ / Real.log 2 = 3 * (ℓ / Real.log 2) := by ring
+    rw [hDdef, h3]
+    linarith [hd0le, h2le]
+  have hC0nn : (0 : ℝ) ≤ C0total275 h :=
+    by have hh := C0total275_ge_two h; linarith
+  have hpowD : D ^ 12 ≤ 531441 * ℓ ^ 12 / (Real.log 2) ^ 12 := by
+    have hstep : D ^ 12 ≤ (3 * ℓ / Real.log 2) ^ 12 :=
+      pow_le_pow_left₀ hDpos.le hDle 12
+    refine le_trans hstep (le_of_eq ?_)
+    norm_num [div_pow, mul_pow]
+  have hexpdom : C0total275 h * D ^ 12 * Real.log 2
+      ≤ Cexpl275 h * ℓ ^ 12 := by
+    unfold Cexpl275
+    have h2ne : Real.log 2 ≠ 0 := (Real.log_pos (show (1 : ℝ) < 2 by norm_num)).ne'
+    have hmul := mul_le_mul_of_nonneg_left hpowD hC0nn
+    have hmul2 := mul_le_mul_of_nonneg_right hmul (Real.log_pos (show (1 : ℝ) < 2 by norm_num)).le
+    have heq1 : C0total275 h * (531441 * ℓ ^ 12 / (Real.log 2) ^ 12)
+          * Real.log 2
+        = C0total275 h * 531441 / (Real.log 2) ^ 11 * ℓ ^ 12 := by
+      field_simp
+    rw [heq1] at hmul2
+    calc C0total275 h * D ^ 12 * Real.log 2
+        = (C0total275 h * D ^ 12) * Real.log 2 := by ring
+      _ ≤ C0total275 h * 531441 / (Real.log 2) ^ 11 * ℓ ^ 12 := hmul2
+  obtain ⟨hlog1, -⟩ := logb2_one_add_nonneg270 h
+  have hKnn : (0 : ℝ) ≤ (K63 : ℝ) := Nat.cast_nonneg _
+  have hprodnn : (0 : ℝ) ≤ Cstep265 * (K63 : ℝ) :=
+    mul_nonneg Cstep265_nonneg hKnn
+  have hRbnn : (0 : ℝ) ≤ Rbound270 K63 D := by
+    unfold Rbound270; positivity
+  have hlogDle : Real.logb 2 D ≤ D / Real.log 2 := logb2_le265 hD1
+  have h9D : 9 * Real.logb 2 D ≤ (9 / Real.log 2) * D := by
+    have hmul := mul_le_mul_of_nonneg_left hlogDle (show (0 : ℝ) ≤ 9 by norm_num)
+    have heq : (9 : ℝ) * (D / Real.log 2) = (9 / Real.log 2) * D := by ring
+    rwa [heq] at hmul
+  have hlogRb : Real.logb 2 (Rbound270 K63 D)
+      ≤ (Real.logb 2 (1 + Cstep265 * (K63 : ℝ)) + 9 / Real.log 2) * D := by
+    unfold Rbound270
+    rw [Real.logb_mul (by linarith : (1 + Cstep265 * (K63 : ℝ)) ≠ 0)
+      (pow_ne_zero 9 hDpos.ne'), Real.logb_pow]
+    have hLcD : Real.logb 2 (1 + Cstep265 * (K63 : ℝ))
+        ≤ Real.logb 2 (1 + Cstep265 * (K63 : ℝ)) * D := by
+      have h1 := mul_le_mul_of_nonneg_left hD1 hlog1
+      simpa using h1
+    push_cast
+    linarith [hLcD, h9D]
+  have hRbge1 : (1 : ℝ) ≤ Rbound270 K63 D := by
+    unfold Rbound270
+    have h1 : (1 : ℝ) ≤ 1 + Cstep265 * (K63 : ℝ) := by linarith
+    have h2 : (1 : ℝ) ≤ D ^ 9 := one_le_pow₀ hD1
+    calc (1 : ℝ) = 1 * 1 := by ring
+      _ ≤ (1 + Cstep265 * (K63 : ℝ)) * D ^ 9 :=
+          mul_le_mul h1 h2 (by norm_num) (by linarith)
+  have hlogRbnn : (0 : ℝ) ≤ Real.logb 2 (Rbound270 K63 D) :=
+    Real.logb_nonneg (by norm_num) hRbge1
+  have hr' : (rn : ℝ) ≤ Rbound270 K63 D := hrn
+  have hrankfactor : (2 : ℝ) ^ (-(Cprog274 K63 d0 * Rbound270 K63 D
+        * Real.logb 2 (Rbound270 K63 D)))
+      ≤ (rn : ℝ) ^ (-(Cprog274 K63 d0 * (rn : ℝ))) := by
+    by_cases hrn0 : rn = 0
+    · subst hrn0
+      simp only [Nat.cast_zero, mul_zero, neg_zero, Real.rpow_zero]
+      have hnn : (0 : ℝ) ≤ Cprog274 K63 d0 * Rbound270 K63 D
+          * Real.logb 2 (Rbound270 K63 D) :=
+        mul_nonneg (mul_nonneg (Cprog274_nonneg275 hd0) hRbnn) hlogRbnn
+      calc (2 : ℝ) ^ (-(Cprog274 K63 d0 * Rbound270 K63 D * Real.logb 2 (Rbound270 K63 D)))
+          ≤ (2 : ℝ) ^ (0 : ℝ) :=
+            Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
+        _ = 1 := Real.rpow_zero 2
+    · have hrnpos : (0 : ℝ) < (rn : ℝ) := by
+        exact_mod_cast Nat.pos_of_ne_zero hrn0
+      have hrn1 : (1 : ℝ) ≤ (rn : ℝ) :=
+        by exact_mod_cast Nat.one_le_iff_ne_zero.mpr hrn0
+      have heq : (rn : ℝ) ^ (-(Cprog274 K63 d0 * (rn : ℝ)))
+          = (2 : ℝ) ^ (-(Cprog274 K63 d0 * (rn : ℝ) * Real.logb 2 (rn : ℝ))) :=
+        rpow_eq265 hrnpos
+      rw [heq]
+      apply Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)
+      have hlogmono : Real.logb 2 (rn : ℝ) ≤ Real.logb 2 (Rbound270 K63 D) :=
+        logb2_mono265 hrnpos hr'
+      have hlognn : (0 : ℝ) ≤ Real.logb 2 (rn : ℝ) :=
+        Real.logb_nonneg (by norm_num) hrn1
+      have hmul : Cprog274 K63 d0 * (rn : ℝ) * Real.logb 2 (rn : ℝ)
+          ≤ Cprog274 K63 d0 * Rbound270 K63 D * Real.logb 2 (Rbound270 K63 D) := by
+        have h1 : (rn : ℝ) * Real.logb 2 (rn : ℝ)
+            ≤ Rbound270 K63 D * Real.logb 2 (Rbound270 K63 D) :=
+          mul_le_mul hr' hlogmono hlognn hRbnn
+        calc Cprog274 K63 d0 * (rn : ℝ) * Real.logb 2 (rn : ℝ)
+            = Cprog274 K63 d0 * ((rn : ℝ) * Real.logb 2 (rn : ℝ)) := by ring
+          _ ≤ Cprog274 K63 d0 * (Rbound270 K63 D * Real.logb 2 (Rbound270 K63 D)) :=
+              mul_le_mul_of_nonneg_left h1 (Cprog274_nonneg275 hd0)
+          _ = Cprog274 K63 d0 * Rbound270 K63 D * Real.logb 2 (Rbound270 K63 D) := by ring
+      linarith [hmul]
+  have hAn' : (2 : ℝ) ^ (-((n : ℝ) * (Closs275 h * D ^ 11)))
+      * (cardT : ℝ) ≤ An := hAn
+  have hAn2 : (2 : ℝ) ^ (-(2 * ((n : ℝ) * (Closs275 h * D ^ 11))))
+      * (cardT : ℝ) ^ 2 ≤ An ^ 2 := by
+    have hstep : ((2 : ℝ) ^ (-((n : ℝ) * (Closs275 h * D ^ 11)))
+        * (cardT : ℝ)) ^ 2 ≤ An ^ 2 :=
+      pow_le_pow_left₀ (mul_nonneg
+        (Real.rpow_pos_of_pos (by norm_num) _).le hcardTposR.le) hAn' 2
+    refine le_trans (le_of_eq ?_) hstep
+    rw [mul_pow]
+    have hpow2 : ((2 : ℝ) ^ (-((n : ℝ) * (Closs275 h * D ^ 11)))) ^ 2
+        = (2 : ℝ) ^ (-(2 * ((n : ℝ) * (Closs275 h * D ^ 11)))) := by
+      rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num : (0 : ℝ) ≤ 2)]
+      congr 1
+      push_cast
+      ring
+    rw [hpow2]
+  have hterm1 : Cprog274 K63 d0 * Rbound270 K63 D
+        * Real.logb 2 (Rbound270 K63 D)
+      ≤ (CpCoefS272 K63 40 * Acoef272 K63 * Lb272 K63) * D ^ 12 := by
+    have hcle : Cprog274 K63 d0 ≤ CpCoefS272 K63 40 * D ^ 1 := by
+      have hh := Cprog274_le_coef274 (K63 := K63) hd0
+      rw [← hDdef] at hh
+      simpa using hh
+    have h1 := prop810Term_le272 K63 (CpCoefS272_nonneg (by norm_num))
+      (Cprog274_nonneg275 hd0) hD1 hcle
+    rw [Rbound275_eq_Rmax272]
+    refine le_trans h1 ?_
+    have hnn1 : (0 : ℝ) ≤ CpCoefS272 K63 40 * Acoef272 K63 * Lb272 K63 :=
+      mul_nonneg (mul_nonneg (CpCoefS272_nonneg (by norm_num))
+        (Acoef272_nonneg K63)) (Lb272_nonneg K63)
+    have hpowle : D ^ (1 + 10) ≤ D ^ 12 :=
+      pow_le_pow_right₀ hD1 (by norm_num)
+    exact mul_le_mul_of_nonneg_left hpowle hnn1
+
+  have hterm2 : D + 2 ≤ 2 * D ^ 12 := D_add_two_le271 hD2
+  have hn' : (n : ℝ) ≤ Cstep265 * D := hn
+  have hterm3 : 2 * ((n : ℝ) * (Closs275 h * D ^ 11))
+      ≤ (2 * Cstep265 * Closs275 h) * D ^ 12 := by
+    have hClossnn : (0 : ℝ) ≤ Closs275 h := Closs275_nonneg h
+    have hstep : (n : ℝ) * (Closs275 h * D ^ 11)
+        ≤ (Cstep265 * D) * (Closs275 h * D ^ 11) :=
+      mul_le_mul_of_nonneg_right hn'
+        (mul_nonneg hClossnn (pow_nonneg hDpos.le 11))
+    have hmul2 := mul_le_mul_of_nonneg_left hstep (show (0 : ℝ) ≤ 2 by norm_num)
+    refine le_trans hmul2 (le_of_eq ?_)
+    have hpow : D * D ^ 11 = D ^ 12 := by rw [← pow_succ']
+    calc 2 * ((Cstep265 * D) * (Closs275 h * D ^ 11))
+        = (2 * Cstep265 * Closs275 h) * (D * D ^ 11) := by ring
+      _ = (2 * Cstep265 * Closs275 h) * D ^ 12 := by rw [hpow]
+  have hE : Cprog274 K63 d0 * Rbound270 K63 D * Real.logb 2 (Rbound270 K63 D) + D + 2
+        + 2 * ((n : ℝ) * (Closs275 h * D ^ 11))
+      ≤ C0total275 h * D ^ 12 := by
+    unfold C0total275
+    linarith [hterm1, hterm2, hterm3]
+  have hprod : (cardT : ℝ) ^ 2
+        * (2 : ℝ) ^ (-(C0total275 h * D ^ 12)) ≤ midn := by
+    have hfac1 : (0 : ℝ) ≤ (rn : ℝ) ^ (-(Cprog274 K63 d0 * (rn : ℝ))) :=
+      Real.rpow_nonneg (Nat.cast_nonneg _) _
+    have hmul1 : (2 : ℝ) ^ (-(Cprog274 K63 d0 * Rbound270 K63 D
+            * Real.logb 2 (Rbound270 K63 D))) * (2 : ℝ) ^ (-D)
+        ≤ (rn : ℝ) ^ (-(Cprog274 K63 d0 * (rn : ℝ))) * μn :=
+      mul_le_mul hrankfactor hμn
+        (Real.rpow_pos_of_pos (by norm_num) _).le hfac1
+    have hnn1 : (0 : ℝ) ≤ (rn : ℝ) ^ (-(Cprog274 K63 d0 * (rn : ℝ))) * μn :=
+      mul_nonneg hfac1 hμnn
+    have h2 : ((2 : ℝ) ^ (-(Cprog274 K63 d0 * Rbound270 K63 D
+              * Real.logb 2 (Rbound270 K63 D))) * (2 : ℝ) ^ (-D))
+          * ((2 : ℝ) ^ (-(2 * ((n : ℝ) * (Closs275 h * D ^ 11))))
+            * (cardT : ℝ) ^ 2)
+        ≤ ((rn : ℝ) ^ (-(Cprog274 K63 d0 * (rn : ℝ))) * μn) * An ^ 2 :=
+      mul_le_mul hmul1 hAn2 (by positivity) hnn1
+    have hhalf : (2 : ℝ) ^ (-(2 : ℝ)) = 1 / 4 := by
+      have he : (-(2 : ℝ)) = (-(1 : ℝ)) + (-(1 : ℝ)) := by ring
+      rw [he, Real.rpow_add (by norm_num : (0 : ℝ) < 2), Real.rpow_neg_one]
+      norm_num
+    have hE' : (2 : ℝ) ^ (-(C0total275 h * D ^ 12))
+        ≤ (2 : ℝ) ^ (-(Cprog274 K63 d0 * Rbound270 K63 D
+            * Real.logb 2 (Rbound270 K63 D))) * (2 : ℝ) ^ (-D)
+          * (2 : ℝ) ^ (-(2 : ℝ))
+          * (2 : ℝ) ^ (-(2 * ((n : ℝ) * (Closs275 h * D ^ 11)))) := by
+      rw [← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
+        ← Real.rpow_add (by norm_num : (0 : ℝ) < 2),
+        ← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
+      apply Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)
+      linarith [hE]
+    calc (cardT : ℝ) ^ 2 * (2 : ℝ) ^ (-(C0total275 h * D ^ 12))
+        ≤ (cardT : ℝ) ^ 2 *
+            ((2 : ℝ) ^ (-(Cprog274 K63 d0 * Rbound270 K63 D
+              * Real.logb 2 (Rbound270 K63 D))) * (2 : ℝ) ^ (-D)
+              * (2 : ℝ) ^ (-(2 : ℝ))
+              * (2 : ℝ) ^ (-(2 * ((n : ℝ) * (Closs275 h * D ^ 11))))) :=
+          mul_le_mul_of_nonneg_left hE' (sq_nonneg (cardT : ℝ))
+      _ = (1 / 4 : ℝ) * (((2 : ℝ) ^ (-(Cprog274 K63 d0 * Rbound270 K63 D
+              * Real.logb 2 (Rbound270 K63 D))) * (2 : ℝ) ^ (-D))
+            * ((2 : ℝ) ^ (-(2 * ((n : ℝ) * (Closs275 h * D ^ 11))))
+              * (cardT : ℝ) ^ 2)) := by rw [hhalf]; ring
+      _ ≤ (1 / 4 : ℝ) * (((rn : ℝ) ^ (-(Cprog274 K63 d0 * (rn : ℝ))) * μn) * An ^ 2) :=
+          mul_le_mul_of_nonneg_left h2 (by norm_num)
+      _ = (1 / 4 : ℝ) * (rn : ℝ) ^ (-(Cprog274 K63 d0 * (rn : ℝ))) * μn * An ^ 2 := by ring
+      _ ≤ midn := hmany
+  refine le_trans ?_ hprod
+  apply mul_le_mul_of_nonneg_left _ (sq_nonneg (cardT : ℝ))
+  have heq : (2 : ℝ) ^ (-(C0total275 h * D ^ 12))
+      = Real.exp (-(C0total275 h * D ^ 12 * Real.log 2)) := by
+    rw [Real.rpow_def_of_pos (by norm_num : (0 : ℝ) < 2)]
+    congr 1
+    ring
+  rw [heq]
+  exact Real.exp_le_exp.mpr (by linarith [hexpdom])
+
+
+
+/-! ## §5. Main assembly -/
+
+
+/-- **KMInput230 assembled from the five named inputs** (corrected
+range `T.card ≤ M`; see §0 for the literal form's falsity).
+`Cexpl275 h` is explicit in the record constants. -/
+theorem kmInput230_of_inputs275
+    {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) :
+    KMInput230le265 (Cexpl275 h) ∧ 0 < Cexpl275 h := by
+  classical
+  refine ⟨?_, Cexpl275_pos h⟩
+  intro M T hTsub hTpos hTcardle
+  have hM1 : 1 ≤ M := by omega
+  have hcardTle : T.card ≤ M + 1 := by
+    have h1 := Finset.card_le_card hTsub
+    rw [Int.card_Icc] at h1
+    simp at h1
+    exact h1
+  set d0 : ℝ := Real.logb 2 (((M : ℝ) + 1) / (T.card : ℝ)) with hd0def
+  have hcardTposR : (0 : ℝ) < (T.card : ℝ) := by exact_mod_cast hTpos
+  have hratio1 : (1 : ℝ) ≤ ((M : ℝ) + 1) / (T.card : ℝ) := by
+    rw [le_div_iff₀ hcardTposR]
+    have hcast : (T.card : ℝ) ≤ (M : ℝ) + 1 := by exact_mod_cast hcardTle
+    linarith
+  have hd0nn : 0 ≤ d0 := by
+    rw [hd0def]
+    exact Real.logb_nonneg (by norm_num) hratio1
+  set c0 : Cfg265 := ⟨1, fun _ => M + 1, initA0265 T⟩ with hc0def
+  have hc0sub : c0.2.2 ⊆ box261 c0.2.1 := initA0265_subset hTsub
+  have hc0card : c0.2.2.card = T.card := initA0265_card T
+  have hc0boxcard : (box261 c0.2.1).card = M + 1 := box261_one_card M
+  have hμ0eq : (2 : ℝ) ^ (-d0) = (T.card : ℝ) / ((M : ℝ) + 1) := by
+    rw [hd0def, Real.rpow_neg (by norm_num : (0 : ℝ) ≤ 2),
+      Real.rpow_logb (by norm_num) (by norm_num)
+        (div_pos (by positivity) hcardTposR), inv_div]
+  have hdens0 : density265 c0 = (2 : ℝ) ^ (-d0) := by
+    unfold density265 density261
+    rw [hc0card, hc0boxcard, hμ0eq]
+    push_cast
+    ring
+  set seq : ℕ → Cfg265 := seqCfg275 h d0 c0 with hseqdef
+  have hseq0 : seq 0 = c0 := seqCfg275_zero h d0 c0
+  have hseqsucc : ∀ i, seq (i + 1) = nextCfg275 h d0 (seq i) :=
+    fun i => seqCfg275_succ h d0 c0 i
+  have hinvar : ∀ i, (seq i).2.2 ⊆ box261 (seq i).2.1
+      ∧ (2 : ℝ) ^ (-d0) ≤ density265 (seq i) := by
+    intro i
+    induction i with
+    | zero =>
+      rw [hseq0]
+      exact ⟨hc0sub, hdens0.ge⟩
+    | succ i ih =>
+      rw [hseqsucc i]
+      by_cases hcond : (∃ c', StepProps270 (K63 := K63) (Csize := Csize274 K63 d0) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) d0 (seq i) c')
+          ∧ ¬ManyProps270 (Cprog := Cprog274 K63 d0) (seq i)
+      · have hstep := nextCfg275_step h d0 (seq i) hcond
+        refine ⟨hstep.1, ?_⟩
+        have hμnn : (0 : ℝ) ≤ density265 (seq i) := by
+          unfold density265
+          exact density261_nonneg _ _
+        have hge : density265 (seq i)
+            ≤ (1 + 1 / 1024) * density265 (seq i) := by
+          have h1 : (1 : ℝ) ≤ 1 + 1 / 1024 := by norm_num
+          calc density265 (seq i) = 1 * density265 (seq i) := by ring
+            _ ≤ (1 + 1 / 1024) * density265 (seq i) :=
+                mul_le_mul_of_nonneg_right h1 hμnn
+        exact le_trans ih.2 (le_trans hge hstep.2.1)
+      · rw [nextCfg275_of_not h d0 _ hcond]
+        exact ih
+  have hcardpos_seq : ∀ i, 0 < (seq i).2.2.card := by
+    intro i
+    by_contra hcon
+    push_neg at hcon
+    have hcard0 : (seq i).2.2.card = 0 := by omega
+    have hμ0 : density265 (seq i) = 0 := by
+      unfold density265 density261
+      rw [hcard0]
+      simp
+    have hpos : (0 : ℝ) < (2 : ℝ) ^ (-d0) :=
+      Real.rpow_pos_of_pos (by norm_num) _
+    have hle := (hinvar i).2
+    rw [hμ0] at hle
+    linarith
+  have hstep_at : ∀ i, ¬TerminalAt275 h d0 (seq i) →
+      StepProps270 (K63 := K63) (Csize := Csize274 K63 d0) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) d0 (seq i) (seq (i + 1)) := by
+    intro i hterm
+    have hcond : (∃ c', StepProps270 (K63 := K63) (Csize := Csize274 K63 d0) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) d0 (seq i) c')
+        ∧ ¬ManyProps270 (Cprog := Cprog274 K63 d0) (seq i) := by
+      unfold TerminalAt275 at hterm
+      push_neg at hterm
+      exact ⟨hterm.2, hterm.1⟩
+    rw [hseqsucc i]
+    exact nextCfg275_step h d0 _ hcond
+  have hfreeze : ∀ i, TerminalAt275 h d0 (seq i) → seq (i + 1) = seq i := by
+    intro i hterm
+    rw [hseqsucc i]
+    apply nextCfg275_of_not
+    rintro ⟨hex, hnmany⟩
+    unfold TerminalAt275 at hterm
+    rcases hterm with hm | hno
+    · exact hnmany hm
+    · exact hno hex
+  have hfreeze_all : ∀ {j : ℕ}, TerminalAt275 h d0 (seq j) →
+      ∀ n, seq (j + n) = seq j := by
+    intro j hj n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      have hterm_n : TerminalAt275 h d0 (seq (j + n)) := by
+        unfold TerminalAt275 at hj ⊢
+        rw [ih]
+        exact hj
+      have h1 : seq (j + n + 1) = seq (j + n) := hfreeze _ hterm_n
+      have h2 : j + (n + 1) = j + n + 1 := by ring
+      rw [h2, h1, ih]
+  have hnotterm_prefix : ∀ {i : ℕ}, ¬TerminalAt275 h d0 (seq i) →
+      ∀ j, j < i → ¬TerminalAt275 h d0 (seq j) := by
+    intro i hi j hj htermj
+    apply hi
+    have h1 : seq i = seq j := by
+      have h2 := hfreeze_all htermj (i - j)
+      rwa [Nat.add_sub_cancel' hj.le] at h2
+    unfold TerminalAt275 at htermj ⊢
+    rw [h1]
+    exact htermj
+  set Dchain : ℝ := d0 + 2 with hDchaindef
+  have hDchain1 : (1 : ℝ) ≤ Dchain := by rw [hDchaindef]; linarith [hd0nn]
+  have hDchainpos : (0 : ℝ) < Dchain := by linarith
+  have hμle : ∀ i, density265 (seq i) ≤ 1 := by
+    intro i
+    unfold density265
+    exact density261_le_one (hinvar i).1
+  have hμ0D : (2 : ℝ) ^ (-Dchain) ≤ density265 (seq 0) := by
+    rw [hseq0, hdens0]
+    show (2 : ℝ) ^ (-(d0 + 2)) ≤ (2 : ℝ) ^ (-d0)
+    apply Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)
+    linarith [hd0nn]
+  have hpre_n : ∀ i, (∀ j, j < i → ¬TerminalAt275 h d0 (seq j)) →
+      (i : ℝ) ≤ Cstep265 * Dchain := by
+    intro i hi
+    have hsteps : ∀ j, j < i →
+        (1 + 1 / 1024) * density265 (seq j) ≤ density265 (seq (j + 1)) :=
+      fun j hj => (hstep_at j (hi j hj)).2.1
+    have hdens := density_iter_prefix810 (μ := fun i => density265 (seq i))
+      (γ := 1 / 1024) (by norm_num) i hsteps
+    have hle1 : density265 (seq 0) * (1 + 1 / 1024) ^ i ≤ 1 := by
+      have h1 : (1 + 1 / 1024) ^ i * density265 (seq 0)
+          ≤ density265 (seq i) := hdens
+      rw [mul_comm] at h1
+      exact le_trans h1 (hμle i)
+    have hlog := log_steps_bound261 (ε := 1 / 1024) (d := Dchain)
+      (a := density265 (seq 0)) (n := i) (by norm_num) hμ0D hle1
+    have hlogpos : (0 : ℝ) < Real.log (1 + 1 / 1024) :=
+      Real.log_pos (by norm_num)
+    have hstep_eq : Cstep265 * Dchain
+        = (Dchain * Real.log 2) / Real.log (1 + 1 / 1024) := by
+      unfold Cstep265
+      ring
+    rw [hstep_eq, le_div_iff₀ hlogpos]
+    exact hlog
+  have hpre_r : ∀ i, (∀ j, j < i → ¬TerminalAt275 h d0 (seq j)) →
+      ((seq i).1 : ℝ) ≤ Rbound270 K63 Dchain := by
+    intro i hi
+    have hsteps : ∀ j, j < i →
+        ((seq (j + 1)).1 : ℝ) ≤ ((seq j).1 : ℝ)
+          + (K63 : ℝ) * Dchain ^ 8 :=
+      fun j hj => (hstep_at j (hi j hj)).2.2.1
+    have hdim := dim_iter_prefix810 (rseq := fun i => (seq i).1)
+      (K := K63) (c := 8) (d := Dchain) i hsteps
+    have hi_le := hpre_n i hi
+    have hr0 : ((seq 0).1 : ℝ) = 1 := by
+      rw [hseq0]
+      rfl
+    rw [hr0] at hdim
+    have hKnn : (0 : ℝ) ≤ (K63 : ℝ) * Dchain ^ 8 :=
+      mul_nonneg (Nat.cast_nonneg _) (pow_nonneg hDchainpos.le 8)
+    have hmul : (i : ℝ) * ((K63 : ℝ) * Dchain ^ 8)
+        ≤ (Cstep265 * Dchain) * ((K63 : ℝ) * Dchain ^ 8) :=
+      mul_le_mul_of_nonneg_right hi_le hKnn
+    have heq : (Cstep265 * Dchain) * ((K63 : ℝ) * Dchain ^ 8)
+        = (Cstep265 * (K63 : ℝ)) * Dchain ^ 9 := by
+      calc (Cstep265 * Dchain) * ((K63 : ℝ) * Dchain ^ 8)
+          = (Cstep265 * (K63 : ℝ)) * (Dchain * Dchain ^ 8) := by ring
+        _ = (Cstep265 * (K63 : ℝ)) * Dchain ^ 9 := by
+            rw [← pow_succ']
+    rw [heq] at hmul
+    have hD9ge1 : (1 : ℝ) ≤ Dchain ^ 9 := one_le_pow₀ hDchain1
+    unfold Rbound270
+    linarith [hdim, hmul, hD9ge1]
+  obtain ⟨n, hnterm, hnlog, hrn_n, hsn⟩ :=
+    exists_terminal810 (TerminalAt := fun i => TerminalAt275 h d0 (seq i))
+      (μ := fun i => density265 (seq i)) (rseq := fun i => (seq i).1)
+      (s := fun i => Real.logb 2 ((seq i).2.2.card : ℝ))
+      (γ := 1 / 1024) (d := Dchain)
+      (L := Closs275 h * Dchain ^ 11) (K := K63) (c := 8)
+      (by norm_num)
+      (lt_of_lt_of_le (Real.rpow_pos_of_pos (by norm_num) _) hμ0D)
+      hμ0D hμle
+      (by
+        intro i
+        by_cases hterm : TerminalAt275 h d0 (seq i)
+        · exact Or.inl hterm
+        · exact Or.inr (hstep_at i hterm).2.1)
+      (by
+        intro i hterm
+        exact (hstep_at i hterm).2.2.1)
+      (by
+        intro i hterm
+        show Real.logb 2 ((seq i).2.2.card : ℝ)
+            - Closs275 h * Dchain ^ 11
+          ≤ Real.logb 2 ((seq (i + 1)).2.2.card : ℝ)
+        have hstep := hstep_at i hterm
+        have hr_i : ((seq i).1 : ℝ) ≤ Rbound270 K63 (d0 + 2) :=
+          hpre_r i (hnotterm_prefix hterm)
+        have hloss := loss_bound275 h hd0nn hr_i
+        have hsize_mul := hstep.2.2.2.1
+        have hcardpos_i : (0 : ℝ) < ((seq i).2.2.card : ℝ) := by
+          exact_mod_cast hcardpos_seq i
+        have hexple : -(Closs275 h * (d0 + 2) ^ 11)
+            ≤ -(loss270 (Csize274 K63 d0) C10 Cd2 Cr d0 (seq i).1) := by linarith [hloss]
+        have hge : (2 : ℝ) ^ (-(Closs275 h * Dchain ^ 11))
+              * ((seq i).2.2.card : ℝ)
+            ≤ ((seq (i + 1)).2.2.card : ℝ) := by
+          refine le_trans ?_ hsize_mul
+          apply mul_le_mul_of_nonneg_right _ hcardpos_i.le
+          exact Real.rpow_le_rpow_of_exponent_le (by norm_num) hexple
+        calc Real.logb 2 ((seq i).2.2.card : ℝ) - Closs275 h * Dchain ^ 11
+            = Real.logb 2 ((2 : ℝ) ^ (-(Closs275 h * Dchain ^ 11))
+                * ((seq i).2.2.card : ℝ)) := by
+              rw [Real.logb_mul (Real.rpow_pos_of_pos (by norm_num) _).ne'
+                hcardpos_i.ne', logb2_rpow_neg265]
+              ring
+          _ ≤ Real.logb 2 ((seq (i + 1)).2.2.card : ℝ) :=
+              logb2_mono265
+                (mul_pos (Real.rpow_pos_of_pos (by norm_num) _) hcardpos_i) hge)
+  have hmany_n : ManyProps270 (Cprog := Cprog274 K63 d0) (seq n) := by
+    rcases hnterm with hm | hno
+    · exact hm
+    · have hn_le_n : (n : ℝ) ≤ Cstep265 * (d0 + 2) := by
+        have hlogpos : (0 : ℝ) < Real.log (1 + 1 / 1024) :=
+          Real.log_pos (by norm_num)
+        have hstep_eq : Cstep265 * (d0 + 2)
+            = (Dchain * Real.log 2) / Real.log (1 + 1 / 1024) := by
+          rw [hDchaindef]
+          unfold Cstep265
+          ring
+        rw [hstep_eq, le_div_iff₀ hlogpos]
+        exact hnlog
+      have hrbound_n : ((seq n).1 : ℝ) ≤ Rbound270 K63 (d0 + 2) := by
+        have hr0 : ((seq 0).1 : ℝ) = 1 := by
+          rw [hseq0]
+          rfl
+        rw [hr0] at hrn_n
+        have hKnn : (0 : ℝ) ≤ (K63 : ℝ) * Dchain ^ 8 :=
+          mul_nonneg (Nat.cast_nonneg _) (pow_nonneg hDchainpos.le 8)
+        have hn_le' : (n : ℝ) ≤ Cstep265 * Dchain := hn_le_n
+        have hmul : (n : ℝ) * ((K63 : ℝ) * Dchain ^ 8)
+            ≤ (Cstep265 * Dchain) * ((K63 : ℝ) * Dchain ^ 8) :=
+          mul_le_mul_of_nonneg_right hn_le' hKnn
+        have heq : (Cstep265 * Dchain) * ((K63 : ℝ) * Dchain ^ 8)
+            = (Cstep265 * (K63 : ℝ)) * Dchain ^ 9 := by
+          calc (Cstep265 * Dchain) * ((K63 : ℝ) * Dchain ^ 8)
+              = (Cstep265 * (K63 : ℝ)) * (Dchain * Dchain ^ 8) := by ring
+            _ = (Cstep265 * (K63 : ℝ)) * Dchain ^ 9 := by
+                rw [← pow_succ']
+        rw [heq] at hmul
+        have hD9ge1 : (1 : ℝ) ≤ Dchain ^ 9 := one_le_pow₀ hDchain1
+        have htarget : ((seq n).1 : ℝ) ≤ Rbound270 K63 Dchain := by
+          unfold Rbound270
+          linarith [hrn_n, hmul, hD9ge1]
+        exact htarget
+      have hstep := step275 h hd0nn (seq n) (hinvar n).1 (hinvar n).2 hrbound_n
+      rcases hstep with hm | ⟨c', hc'⟩
+      · exact hm
+      · exact absurd ⟨c', hc'⟩ hno
+  have hcount : ∀ i, ((midCount261 (seq i).2.2 : ℕ) : ℝ) ≤ midRepInt T := by
+    intro i
+    induction i with
+    | zero =>
+      rw [hseq0]
+      exact (initA0265_midCount T).le
+    | succ i ih =>
+      rw [hseqsucc i]
+      by_cases hcond : (∃ c', StepProps270 (K63 := K63) (Csize := Csize274 K63 d0) (C10 := C10) (Cd2 := Cd2) (Cr := Cr) d0 (seq i) c')
+          ∧ ¬ManyProps270 (Cprog := Cprog274 K63 d0) (seq i)
+      · exact le_trans (nextCfg275_step h d0 _ hcond).2.2.2.2 ih
+      · rw [nextCfg275_of_not h d0 _ hcond]
+        exact ih
+  have hn_le : (n : ℝ) ≤ Cstep265 * (d0 + 2) := by
+    have hlogpos : (0 : ℝ) < Real.log (1 + 1 / 1024) :=
+      Real.log_pos (by norm_num)
+    have hstep_eq : Cstep265 * (d0 + 2)
+        = (Dchain * Real.log 2) / Real.log (1 + 1 / 1024) := by
+      rw [hDchaindef]
+      unfold Cstep265
+      ring
+    rw [hstep_eq, le_div_iff₀ hlogpos]
+    exact hnlog
+  have hrn_n' : ((seq n).1 : ℝ) ≤ Rbound270 K63 (d0 + 2) := by
+    have hr0 : ((seq 0).1 : ℝ) = 1 := by
+      rw [hseq0]
+      rfl
+    rw [hr0] at hrn_n
+    have hKnn : (0 : ℝ) ≤ (K63 : ℝ) * Dchain ^ 8 :=
+      mul_nonneg (Nat.cast_nonneg _) (pow_nonneg hDchainpos.le 8)
+    have hn_le' : (n : ℝ) ≤ Cstep265 * Dchain := hn_le
+    have hmul : (n : ℝ) * ((K63 : ℝ) * Dchain ^ 8)
+        ≤ (Cstep265 * Dchain) * ((K63 : ℝ) * Dchain ^ 8) :=
+      mul_le_mul_of_nonneg_right hn_le' hKnn
+    have heq : (Cstep265 * Dchain) * ((K63 : ℝ) * Dchain ^ 8)
+        = (Cstep265 * (K63 : ℝ)) * Dchain ^ 9 := by
+      calc (Cstep265 * Dchain) * ((K63 : ℝ) * Dchain ^ 8)
+          = (Cstep265 * (K63 : ℝ)) * (Dchain * Dchain ^ 8) := by ring
+        _ = (Cstep265 * (K63 : ℝ)) * Dchain ^ 9 := by
+            rw [← pow_succ']
+    rw [heq] at hmul
+    have hD9ge1 : (1 : ℝ) ≤ Dchain ^ 9 := one_le_pow₀ hDchain1
+    have htarget : ((seq n).1 : ℝ) ≤ Rbound270 K63 Dchain := by
+      unfold Rbound270
+      linarith [hrn_n, hmul, hD9ge1]
+    exact htarget
+  have hAn : (2 : ℝ) ^ (-((n : ℝ) * (Closs275 h * (d0 + 2) ^ 11)))
+      * (T.card : ℝ) ≤ ((seq n).2.2.card : ℝ) := by
+    have hcardpos_n : (0 : ℝ) < ((seq n).2.2.card : ℝ) := by
+      exact_mod_cast hcardpos_seq n
+    have hs0eq : Real.logb 2 ((seq 0).2.2.card : ℝ)
+        = Real.logb 2 (T.card : ℝ) := by
+      rw [hseq0]
+      show Real.logb 2 (c0.2.2.card : ℝ) = Real.logb 2 (T.card : ℝ)
+      rw [hc0card]
+    rw [hs0eq] at hsn
+    have hLHS : (2 : ℝ) ^ (-((n : ℝ) * (Closs275 h * Dchain ^ 11)))
+          * (T.card : ℝ)
+        = (2 : ℝ) ^ (Real.logb 2 (T.card : ℝ)
+            - (n : ℝ) * (Closs275 h * Dchain ^ 11)) := by
+      have e1 : (2 : ℝ) ^ (-((n : ℝ) * (Closs275 h * Dchain ^ 11)))
+            * (T.card : ℝ)
+          = (2 : ℝ) ^ (-((n : ℝ) * (Closs275 h * Dchain ^ 11)))
+            * (2 : ℝ) ^ (Real.logb 2 (T.card : ℝ)) := by
+        rw [Real.rpow_logb (by norm_num : (0 : ℝ) < 2)
+          (by norm_num : (2 : ℝ) ≠ 1) hcardTposR]
+      rw [e1, ← Real.rpow_add (by norm_num : (0 : ℝ) < 2)]
+      congr 1
+      ring
+    have htarget : (2 : ℝ) ^ (-((n : ℝ) * (Closs275 h * Dchain ^ 11)))
+          * (T.card : ℝ)
+        ≤ ((seq n).2.2.card : ℝ) := by
+      rw [hLHS, ← Real.rpow_logb (by norm_num : (0 : ℝ) < 2)
+        (by norm_num : (2 : ℝ) ≠ 1) hcardpos_n]
+      exact Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2) hsn
+    exact htarget
+  have hμn' : (2 : ℝ) ^ (-(d0 + 2)) ≤ density265 (seq n) := by
+    refine le_trans ?_ (hinvar n).2
+    apply Real.rpow_le_rpow_of_exponent_le (by norm_num : (1 : ℝ) ≤ 2)
+    linarith [hd0nn]
+  have hμnn' : (0 : ℝ) ≤ density265 (seq n) := by
+    unfold density265
+    exact density261_nonneg _ _
+  have hm : (1 / 4 : ℝ) * ((seq n).1 : ℝ) ^ (-(Cprog274 K63 d0 * ((seq n).1 : ℝ)))
+      * density265 (seq n) * (((seq n).2.2.card : ℝ)) ^ 2
+      ≤ midRepInt T := by
+    have hm1 : (1 / 4 : ℝ) * ((seq n).1 : ℝ) ^ (-(Cprog274 K63 d0 * ((seq n).1 : ℝ)))
+        * density265 (seq n) * (((seq n).2.2.card : ℝ)) ^ 2
+        ≤ ((midCount261 (seq n).2.2 : ℕ) : ℝ) := hmany_n
+    exact le_trans hm1 (hcount n)
+  exact final_arith275 h hM1 hTpos hTcardle hd0nn hd0def hm hμn' hAn
+    hn_le hrn_n' hμnn'
+
+
+/-- The literal `KMInput230 (Cexpl275 h)` modulo the edge case
+`T.card > M` (which includes the unsatisfiable `M = 1, T = {0,1}`
+case; see `not_kmInput230265`). -/
+theorem kmInput230_full_of_inputs275
+    {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css)
+    (hedge : ∀ (M : ℕ) (T : Finset ℤ),
+      T ⊆ Finset.Icc (0 : ℤ) (M : ℤ) → 0 < T.card → M < T.card →
+      (T.card : ℝ) ^ 2
+        * Real.exp (-(Cexpl275 h
+            * (Real.log (2 * (M : ℝ) / (T.card : ℝ))) ^ 12))
+      ≤ midRepInt T) :
+    KMInput230 (Cexpl275 h) := by
+  intro M T hsub hpos
+  by_cases hle : T.card ≤ M
+  · exact (kmInput230_of_inputs275 h).1 M T hsub hpos hle
+  · exact hedge M T hsub hpos (lt_of_not_ge hle)
+
+
+
+
+/-- **Final assembly (275)**: `KMInput230le265` modulo exactly the
+remaining `KmInputs275` fields (discharge table in report
+`sub275_capstone3.md`). -/
+theorem kmInput230le_unconditional275
+    {K63 : ℕ} {Cprog Csize C10 Cd2 Cr Css : ℝ}
+    (h : KmInputs275 K63 Cprog Csize C10 Cd2 Cr Css) :
+    KMInput230le265 (Cexpl275 h) ∧ 0 < Cexpl275 h :=
+  kmInput230_of_inputs275 h
+
+
+end Erdos787Analytic.Sub352Capstone3
+
+#print axioms Erdos787Analytic.Sub352Capstone3.step275
+
+#print axioms Erdos787Analytic.Sub352Capstone3.kmInput230_of_inputs275
+
+#print axioms Erdos787Analytic.Sub352Capstone3.relPerStep270_proved
+
+#print axioms Erdos787Analytic.Sub352Capstone3.kmInput230le_unconditional275
+
+#print axioms Erdos787Analytic.Sub352Capstone3.hB3stage3_272
+
+#print axioms Erdos787Analytic.Sub352Capstone3.hProp810_272
+
+#print axioms Erdos787Analytic.Sub352Capstone3.reduced810Form270_proved272
+
+#print axioms Erdos787Analytic.Sub352Capstone3.rothInput271_of_W270_realize272
+
+#print axioms Erdos787Analytic.Sub352Capstone3.dens_gain1024_of_iiiV272
+
+#print axioms Erdos787Analytic.Sub352Capstone3.loss_bound275
+
+#print axioms Erdos787Analytic.Sub352Capstone3.final_arith275
+
+#print axioms Erdos787Analytic.Sub352Capstone3.hProp810_275_of_record
+
+#print axioms Erdos787Analytic.Sub352Capstone3.Csize274_le_Cprog274_275
+
+#print axioms Erdos787Analytic.Sub352Capstone3.hTboundS270_discharged275
+
+#print axioms Erdos787Analytic.Sub352Capstone3.exponent12_275

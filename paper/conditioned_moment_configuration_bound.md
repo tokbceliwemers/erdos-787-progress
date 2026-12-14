@@ -1,5 +1,19 @@
 # Conditioning the centred moments in Erdős–Moser
 
+> **Supersedes pointer (2026-12-05).** The opening status and the old
+> Section 2 endpoint-cost tables below are historical; retain them as part
+> of the record, but do not use them to justify the corrected `1/13`
+> endpoint. The current internal conventional synthesis is
+> [luna_1_13_integrated_audit_2026-12-05.md](luna_1_13_integrated_audit_2026-12-05.md),
+> with its separate check in
+> [luna_1_13_referee_2026-12-05.md](luna_1_13_referee_2026-12-05.md).
+> It uses a sampler proved in that synthesis plus the cited published
+> Beker v2, SSV, and Schoen–Sisask inputs. The synthesis is not published or
+> externally reviewed and is not a full Lean proof; the internally audited
+> [1/15 synthesis](luna_1_15_integrated_proof_2026-12-04.md) remains a
+> fallback. The published unconditional baseline and the open
+> square-root-order goal are unchanged.
+
 **Status: internal candidate, not a verified theorem.** Section 1 gives a
 self-contained two-moment graph-counting lemma. The global conclusion below
 is conditional on the local density-increment accounting and configuration

@@ -17,3 +17,4 @@ learned_cores_m*.txt
 _build/
 build/
 tmp/
+/private-archive/
