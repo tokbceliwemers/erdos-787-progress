@@ -147,8 +147,8 @@ def solve_cg(N, B, tlimit, master_tlimit=60.0, sep_tlimit=120.0):
             print(f"  CG N={N} B={B} it={it} master_lb={master_lb} alpha={al} cons={len(cons)} "
                   f"t={time.time()-t0:.1f}s", flush=True)
 
-CASES_DIRECT = [(16,2),(16,3),(16,4),(32,2),(64,2)]
-CASES_CG = [(32,3),(32,4),(64,3),(64,4)]
+CASES_DIRECT = [(16,2),(16,3),(16,4),(32,2),(32,3),(32,4),(64,2),(64,3)]
+CASES_CG = [(64,4)]
 
 def decorate(res):
     N, B = res["N"], res["B"]
@@ -187,7 +187,8 @@ def main():
     if os.path.exists(out_path):
         try: out = json.load(open(out_path))
         except Exception: out = []
-    done = {(r.get("N"), r.get("B"), r.get("method")) for r in out}
+    done = {(r.get("N"), r.get("B"), r.get("method")) for r in out
+            if r.get("mu_count") is not None or r.get("status_note") == "OPTIMAL_CG"}
     for (N, B) in specs:
         direct_ok = (N, B) in CASES_DIRECT
         method = "direct" if direct_ok else "CG"
