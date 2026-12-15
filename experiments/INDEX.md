@@ -105,3 +105,13 @@ terminal-cost milestone CON-10) was met by any tested family.**
 | NX-11b | Beker audit | Eq.(4) losses | 181 not the loss; s=13 intrinsic; Eq.(3) unformalized | track8-beker-audit/BEKER-AUDIT.md | - |
 | NX-12 | Transfer | Beat 14/13 via transfer? | **Forced** given E=13 (all transfer losses constant-level) | track9-transfer/TRANSFER.md | Upstream E reduction only |
 | NX-13 | Literature | Prior bounds + priority | Primary-verified; Beker IMRN published; no sqrt-lower conjecture in lit.; E1-E8 corrections pending | track10-literature/LITERATURE.md | Author decision on paper errata |
+
+## Round 4 2026-12-15 (experiments/next-2026-12-15/round4-*/)
+
+| ID | Track | Question | Verdict | Evidence | Next step |
+|---|---|---|---|---|---|
+| OV-07 | Multi-modulus | Simultaneous capacity successor to ML3-extract' | Thm M proved (AP/mixed covers); S5 family one-step unreachable; gap ML3-mix-extract | round4-multimodulus/MULTIMODULUS.md | Tight mixed cover existence |
+| OV-08 | Pivot Lemma M | Averaged pinned lemma for collective pivot | **Refuted as stated** (random-sign/B0/tensor); corrected M'' open; E-cond 2a+9 inf 9 | round4-pivot-lemmaM/PIVOT-LEMMA-M.md | Prove M'' by |A|-induction or dens-family |
+| OV-09 | W2/W3 formalize | Capacity ceiling + certificate in Lean | **Lean-proved zero-sorry** (Sub572W2W3 integrated) | round4-w2w3/FORMALIZE-W2W3.md | Retention formalization chunk |
+| OV-10 | Lemma TOP | G1'' top-density | Literal **false**; TOP-weak **proved**; TOP-log open at Freiman counting | round4-top/TOP.md | mu(C,B) counting / AP-hitting dual |
+| OV-11 | POS lower | Omega(sqrt(n)) for positive hosts? | Dyadic exact formula proved; reduced to potential (*); no o(sqrt(n)) family | round4-pos-lower/POS-LOWER.md | Prove (*) slack-carryover |
