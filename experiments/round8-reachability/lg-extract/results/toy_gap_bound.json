@@ -1,0 +1,103 @@
+{
+  "label": "Toy finite analogue; alpha exact by branch-and-bound; A_cap free (not literal A=C lambda^3)",
+  "trials": 400,
+  "trials_with_alpha_le_Acap": 10,
+  "trials_with_pool_gt_RHS": 0,
+  "violations_alpha_le_but_pool_gt_RHS": 0,
+  "first_counterexamples": [],
+  "seed": 20261215,
+  "N_range": "12..18 (regime 1)",
+  "moduli": [
+    3,
+    5
+  ],
+  "regime2_large_gap": {
+    "N": 3000,
+    "moduli": [
+      101,
+      103
+    ],
+    "A_cap": 10,
+    "gap_lengths": [
+      999,
+      900,
+      901
+    ],
+    "rhs": "13075690/10403",
+    "trials": [
+      {
+        "pool": 2000,
+        "rhs": "13075690/10403",
+        "pool_gt_rhs": true,
+        "alpha_lb_greedy": 418,
+        "alpha_lb_gt_Acap": true
+      },
+      {
+        "pool": 2000,
+        "rhs": "13075690/10403",
+        "pool_gt_rhs": true,
+        "alpha_lb_greedy": 418,
+        "alpha_lb_gt_Acap": true
+      },
+      {
+        "pool": 2000,
+        "rhs": "13075690/10403",
+        "pool_gt_rhs": true,
+        "alpha_lb_greedy": 413,
+        "alpha_lb_gt_Acap": true
+      },
+      {
+        "pool": 2000,
+        "rhs": "13075690/10403",
+        "pool_gt_rhs": true,
+        "alpha_lb_greedy": 393,
+        "alpha_lb_gt_Acap": true
+      },
+      {
+        "pool": 2000,
+        "rhs": "13075690/10403",
+        "pool_gt_rhs": true,
+        "alpha_lb_greedy": 422,
+        "alpha_lb_gt_Acap": true
+      },
+      {
+        "pool": 2000,
+        "rhs": "13075690/10403",
+        "pool_gt_rhs": true,
+        "alpha_lb_greedy": 435,
+        "alpha_lb_gt_Acap": true
+      },
+      {
+        "pool": 2000,
+        "rhs": "13075690/10403",
+        "pool_gt_rhs": true,
+        "alpha_lb_greedy": 422,
+        "alpha_lb_gt_Acap": true
+      },
+      {
+        "pool": 2000,
+        "rhs": "13075690/10403",
+        "pool_gt_rhs": true,
+        "alpha_lb_greedy": 422,
+        "alpha_lb_gt_Acap": true
+      },
+      {
+        "pool": 2000,
+        "rhs": "13075690/10403",
+        "pool_gt_rhs": true,
+        "alpha_lb_greedy": 421,
+        "alpha_lb_gt_Acap": true
+      },
+      {
+        "pool": 2000,
+        "rhs": "13075690/10403",
+        "pool_gt_rhs": true,
+        "alpha_lb_greedy": 436,
+        "alpha_lb_gt_Acap": true
+      }
+    ],
+    "pool_gt_rhs_count": 10,
+    "pool_gt_rhs_and_alpha_lb_gt_Acap_count": 10,
+    "note": "alpha_lb is a verified greedy independent set (rigorous lower bound on alpha); pool>RHS trials certify alpha>A_cap via the contrapositive and independently via alpha_lb"
+  }
+}

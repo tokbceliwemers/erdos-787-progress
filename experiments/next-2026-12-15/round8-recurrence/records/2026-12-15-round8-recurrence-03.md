@@ -1,0 +1,11 @@
+# Erdős #787 experiment record
+
+- **ID / date / investigator / track:** 2026-12-15-round8-recurrence-03 / 2026-12-15 / R8-C subagent / round8-recurrence
+- **Exact claim, quantifiers and hypotheses:** Finite mechanism checks: (P1) odd-AP degree/domination bound for random $X,Y\subseteq[1,60]$, primes $3,5,7,11$, all cells; (P2) even same-cell counterexamples; (P3) doubled-cell bound for arbitrary masks $(4,\{0,1\}),(6,\{2,5\}),(9,\{1,4\})$; (P4) exact-$\alpha$ toy chain recurrence. Analytic path costs at $\lambda=10^3,10^4,10^5$, $C=1$: AP DP, scaled DP, MIXEXTRACT terminal/blockmask DPs, $F^{\rm 2lvl}$ AP-only/coarse DPs, hybrid singleton estimate.
+- **Method and reason for testing:** Exhaustive enumeration in Python (`scripts/recurrence_check.py`, seed 20261215; branch-and-bound exact $\alpha$ in P4); log-domain DP for $B(i,r)$ equality recursions (`scripts/path_cost.py`).
+- **Reproduce:** From `experiments/next-2026-12-15/round8-recurrence/`: `python scripts/recurrence_check.py` (~4 min); `python scripts/path_cost.py` (seconds). Python 3.11.9. No Lean run.
+- **Verdict:** P1: 51,392 degree checks, 0 violations (worst ratio 1.0000); 38,434 domination checks, 0 violations. P2: both counterexamples confirmed. P3: 10,296 checks, 0 violations. P4: $\alpha=(7,8)$, 6 recurrence checks, 0 violations. Path costs: AP DP $\log B/\lambda=2.806,0.683,0.293$ (limits $7/32$); MIX $3.24/1.17$/$0.79$ (limit $0.719$); 2lvl AP-only $>1$ throughout (proved failure); 2lvl coarse $3.05,0.72,0.30$; hybrid singleton $1.061,1.011,1.002$ ($>1$, correctly no certificate). $\lambda=10^3$ crossover in all rows.
+- **Evidence:** `results/recurrence_check.json`, `results/path_cost.json`; summary in `RECURRENCE.md` §5.
+- **What failed, and why:** Nothing in the proved mechanisms. At $\lambda=10^3$ all DP bounds exceed $\log N$ (crossover: $t\log A\approx51(\log\lambda)^2\gg\lambda$); certificates become numeric only at larger $\lambda$ as predicted asymptotically.
+- **Retention:** scripts + JSON are the evidence for §5 of `RECURRENCE.md`; toy caveats apply (free small parameters in P1–P4).
+- **Next experiment or stopping reason:** Larger-$\lambda$ crossover point for MIXEXTRACT DP (between $10^4$ and $10^5$) if needed; main open step remains LG-extract.

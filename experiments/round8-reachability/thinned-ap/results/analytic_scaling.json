@@ -1,0 +1,110 @@
+{
+  "note": "[Numerical-exact] log10 arithmetic, C0=1. P=ceil(kA^6) replaced by kA^6 in logs (ceil changes log10P by <1e-300 relative). W_bound uses W(U)<=(sum W_j^{1/3})^3 <=4*k^3*N/P from THINNED-AP.md Section D. alpha_bound uses t=ceil(12*lambda), alpha<=8*k*t^2 whp (THINNED-AP.md Section C); prompt's t=ceil(36*lambda) multiplies this bound by 9. Positive log10(alpha/A) at displayed lambda is crossover (bound only beats A once log lam >~ 1152/C0).",
+  "C0": 1.0,
+  "rows": [
+    {
+      "lambda": 100,
+      "log10A": 6.0,
+      "k": 22,
+      "t_R": 84,
+      "log10P": 37.3424226808222,
+      "log10Pi": 529.2865378761381,
+      "log10(Pi/P)": 491.94411519531593,
+      "log10(Pi/(2P*lambda))_RP_exponent_margin": 489.643085199652,
+      "window": {
+        "log10_n_typical_N/(3A^6)": 6.651296939941538,
+        "log10_lower_N4^-tR": -7.444621076887643,
+        "log10_upper_N2^-tR": 17.84189855888678,
+        "margin_above_lower_dex": 14.09591801682918,
+        "margin_below_upper_dex": 11.19060161894524
+      },
+      "log10(W_bound/thr)": -19.81000466003568,
+      "log10(alpha_bound_8kt^2/A)": 2.403875159909399,
+      "log10(k*lambda^2/A)": -0.6575773191777934,
+      "log10(G/(P*lambda))_gap_margin": 464.657613799896,
+      "log10_Dunif_lower_scale_k^2": 2.6848453616444123,
+      "log10_prod_pj_lower_P^k": 821.5332989780885,
+      "log10N": 43.1284181946612,
+      "prod_vs_N_dex": 778.4048807834273,
+      "crossover_note": "lambda=100 is crossover for Pi/P and gap margins; lambda>=1000 rows are the asymptotic regime being proved."
+    },
+    {
+      "lambda": 1000,
+      "log10A": 9.0,
+      "k": 145,
+      "t_R": 124,
+      "log10P": 56.16136800223497,
+      "log10Pi": 1153.3277194892598,
+      "log10(Pi/P)": 1097.166351487025,
+      "log10(Pi/(2P*lambda))_RP_exponent_margin": 1093.8653214913609,
+      "window": {
+        "log10_n_typical_N/(3A^6)": 379.5163306528682,
+        "log10_lower_N4^-tR": 359.3380129829205,
+        "log10_upper_N2^-tR": 396.66573244525415,
+        "margin_above_lower_dex": 20.178317669947717,
+        "margin_below_upper_dex": 17.14940179238596
+      },
+      "log10(W_bound/thr)": -30.172114017210163,
+      "log10(alpha_bound_8kt^2/A)": 2.2228204813221684,
+      "log10(k*lambda^2/A)": -0.8386319977650256,
+      "log10(G/(P*lambda))_gap_margin": 1056.8386320516177,
+      "log10_Dunif_lower_scale_k^2": 4.32273600446995,
+      "log10_prod_pj_lower_P^k": 8143.398360324071,
+      "log10N": 433.9934519075878,
+      "prod_vs_N_dex": 7709.4049084164835,
+      "crossover_note": "lambda=100 is crossover for Pi/P and gap margins; lambda>=1000 rows are the asymptotic regime being proved."
+    },
+    {
+      "lambda": 10000,
+      "log10A": 12.0,
+      "k": 1086,
+      "t_R": 164,
+      "log10P": 75.03582982525283,
+      "log10Pi": 2017.3689192889285,
+      "log10(Pi/P)": 1942.3330894636756,
+      "log10(Pi/(2P*lambda))_RP_exponent_margin": 1938.0320594680115,
+      "window": {
+        "log10_n_typical_N/(3A^6)": 4270.166667782134,
+        "log10_lower_N4^-tR": 4243.905950459068,
+        "log10_upper_N2^-tR": 4293.27486974796,
+        "margin_above_lower_dex": 26.260717323066274,
+        "margin_below_upper_dex": 23.108201965826083
+      },
+      "log10(W_bound/thr)": -40.423190371174314,
+      "log10(alpha_bound_8kt^2/A)": 2.0972823043400215,
+      "log10(k*lambda^2/A)": -0.9641701747471725,
+      "log10(G/(P*lambda))_gap_margin": 1888.9641701748183,
+      "log10_Dunif_lower_scale_k^2": 6.071659650505656,
+      "log10_prod_pj_lower_P^k": 81488.91119022458,
+      "log10N": 4342.643789036853,
+      "prod_vs_N_dex": 77146.26740118772,
+      "crossover_note": "lambda=100 is crossover for Pi/P and gap margins; lambda>=1000 rows are the asymptotic regime being proved."
+    },
+    {
+      "lambda": 100000,
+      "log10A": 15.0,
+      "k": 8686,
+      "t_R": 204,
+      "log10P": 93.93881982502621,
+      "log10Pi": 3121.4101191154523,
+      "log10(Pi/P)": 3027.471299290426,
+      "log10(Pi/(2P*lambda))_RP_exponent_margin": 3022.170269294762,
+      "window": {
+        "log10_n_typical_N/(3A^6)": 43338.670039074794,
+        "log10_lower_N4^-tR": 43306.32692209861,
+        "log10_upper_N2^-tR": 43367.73704121406,
+        "margin_above_lower_dex": 32.3431169761825,
+        "margin_below_upper_dex": 29.06700213926524
+      },
+      "log10(W_bound/thr)": -50.617210371623514,
+      "log10(alpha_bound_8kt^2/A)": 2.000272304113402,
+      "log10(k*lambda^2/A)": -1.0611801749737904,
+      "log10(G/(P*lambda))_gap_margin": 2961.0611801749737,
+      "log10_Dunif_lower_scale_k^2": 7.87763965005242,
+      "log10_prod_pj_lower_P^k": 815952.5890001777,
+      "log10N": 43429.147160329514,
+      "prod_vs_N_dex": 772523.4418398482,
+      "crossover_note": "lambda=100 is crossover for Pi/P and gap margins; lambda>=1000 rows are the asymptotic regime being proved."
+    }
+  ]
+}
