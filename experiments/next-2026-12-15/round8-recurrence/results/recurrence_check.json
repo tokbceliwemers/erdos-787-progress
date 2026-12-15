@@ -1,0 +1,31 @@
+{
+  "part1": {
+    "deg": 51392,
+    "violations": 0,
+    "domination": 38434,
+    "dom_viol": 0,
+    "sel_U_partners": 0
+  },
+  "part1_worst_deg_over_bound": 1.0,
+  "part2": {
+    "p2_counterexample": true,
+    "m4_counterexample": true
+  },
+  "part3": {
+    "deg": 10296,
+    "violations": 0
+  },
+  "part4": {
+    "alphas": [
+      7,
+      8
+    ],
+    "checks": 6,
+    "violations": 0,
+    "sizes": [
+      24,
+      12,
+      6
+    ]
+  }
+}

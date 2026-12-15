@@ -1,0 +1,137 @@
+{
+  "label": "Analytic scaling (log10 upper bounds/exponents, C=1); paper proof in LG-AUDIT.md",
+  "rows": [
+    {
+      "lambda": 100,
+      "log10A": 6.0,
+      "log10N": 43.1284181946612,
+      "F2lvl": {
+        "log10_Gamma_ub": -22.570551809674818,
+        "log10_term1_ub": -5.071581805338798,
+        "log10_term2_ub": -17.17261180100278,
+        "log10_RHSsum_ub": -5.071581805338455,
+        "log10_n_lb": 6.225328207669257,
+        "log10_(pool_lb/RHS_ub)_margin": 11.296910013007711,
+        "U_over_n_lower_bound": 0.984251968503937,
+        "residual_deficit_ub_16A^-1/2": 0.016
+      },
+      "MIX_tight": {
+        "log10_Gamma_ub": 3.8652390929945817,
+        "log10_term1_ub": 21.3642090973306,
+        "log10_term2_ub": -17.17261180100278,
+        "log10_RHSsum_ub": 21.3642090973306,
+        "log10_n_lb": 6.225328207669257,
+        "log10_(pool_lb/RHS_ub)_margin": -15.138880889661344,
+        "log10_residual_deficit_ub_16A^5/sqrtN": 9.639910885325325
+      },
+      "wasteful_overcover": {
+        "log10X0": 42.0,
+        "log10n_scale": 1.1284181946612009,
+        "log10_threshold_scale": -28.8715818053388,
+        "log10_(threshold/n)_scale": -30.0,
+        "min_pool_over_n": 0.0,
+        "note": "|U|>=2n for large N (5 APs in [X0,2X0], overlaps o(n)); X subseteq U, |X|=2n gives pool 0",
+        "tight_subcover_log10_(n/RHS_tight)_scale": -10.8715818053388
+      }
+    },
+    {
+      "lambda": 1000,
+      "log10A": 9.0,
+      "log10N": 433.9934519075878,
+      "F2lvl": {
+        "log10_Gamma_ub": 335.2944819032518,
+        "log10_term1_ub": 361.1934519075878,
+        "log10_term2_ub": 343.6924219119239,
+        "log10_RHSsum_ub": 361.1934519075878,
+        "log10_n_lb": 379.0903619205959,
+        "log10_(pool_lb/RHS_ub)_margin": 17.896910013008096,
+        "U_over_n_lower_bound": 0.9994942914449118,
+        "residual_deficit_ub_16A^-1/2": 0.0005059644256269407
+      },
+      "MIX_tight": {
+        "log10_Gamma_ub": 190.2977559494579,
+        "log10_term1_ub": 216.1967259537939,
+        "log10_term2_ub": 343.6924219119239,
+        "log10_RHSsum_ub": 343.6924219119239,
+        "log10_n_lb": 379.0903619205959,
+        "log10_(pool_lb/RHS_ub)_margin": 35.39794000867204,
+        "log10_residual_deficit_ub_16A^5/sqrtN": -170.792605971138
+      },
+      "wasteful_overcover": {
+        "log10X0": 63.0,
+        "log10n_scale": 370.9934519075878,
+        "log10_threshold_scale": 325.9934519075878,
+        "log10_(threshold/n)_scale": -45.0,
+        "min_pool_over_n": 0.0,
+        "note": "|U|>=2n for large N (5 APs in [X0,2X0], overlaps o(n)); X subseteq U, |X|=2n gives pool 0",
+        "tight_subcover_log10_(n/RHS_tight)_scale": 352.9934519075878
+      }
+    },
+    {
+      "lambda": 10000,
+      "log10A": 12.0,
+      "log10N": 4342.643789036853,
+      "F2lvl": {
+        "log10_Gamma_ub": 4210.944819032517,
+        "log10_term1_ub": 4245.243789036854,
+        "log10_term2_ub": 4222.342759041189,
+        "log10_RHSsum_ub": 4245.243789036854,
+        "log10_n_lb": 4269.740699049861,
+        "log10_(pool_lb/RHS_ub)_margin": 24.496910013007437,
+        "U_over_n_lower_bound": 0.9999840002559959,
+        "residual_deficit_ub_16A^-1/2": 1.6e-05
+      },
+      "MIX_tight": {
+        "log10_Gamma_ub": 2135.6229245140908,
+        "log10_term1_ub": 2169.9218945184266,
+        "log10_term2_ub": 4222.342759041189,
+        "log10_RHSsum_ub": 4222.342759041189,
+        "log10_n_lb": 4269.740699049861,
+        "log10_(pool_lb/RHS_ub)_margin": 47.39794000867187,
+        "log10_residual_deficit_ub_16A^5/sqrtN": -2110.117774535771
+      },
+      "wasteful_overcover": {
+        "log10X0": 84.0,
+        "log10n_scale": 4258.643789036853,
+        "log10_threshold_scale": 4198.643789036853,
+        "log10_(threshold/n)_scale": -60.0,
+        "min_pool_over_n": 0.0,
+        "note": "|U|>=2n for large N (5 APs in [X0,2X0], overlaps o(n)); X subseteq U, |X|=2n gives pool 0",
+        "tight_subcover_log10_(n/RHS_tight)_scale": 4234.643789036853
+      }
+    },
+    {
+      "lambda": 100000,
+      "log10A": 15.0,
+      "log10N": 43429.147160329514,
+      "F2lvl": {
+        "log10_Gamma_ub": 43264.44819032518,
+        "log10_term1_ub": 43307.147160329514,
+        "log10_term2_ub": 43278.84613033385,
+        "log10_RHSsum_ub": 43307.147160329514,
+        "log10_n_lb": 43338.24407034252,
+        "log10_(pool_lb/RHS_ub)_margin": 31.09691001300962,
+        "U_over_n_lower_bound": 0.9999994940358303,
+        "residual_deficit_ub_16A^-1/2": 5.059644256269407e-07
+      },
+      "MIX_tight": {
+        "log10_Gamma_ub": 21669.87461016042,
+        "log10_term1_ub": 21712.573580164757,
+        "log10_term2_ub": 43278.84613033385,
+        "log10_RHSsum_ub": 43278.84613033385,
+        "log10_n_lb": 43338.24407034252,
+        "log10_(pool_lb/RHS_ub)_margin": 59.397940008675505,
+        "log10_residual_deficit_ub_16A^5/sqrtN": -21638.3694601821
+      },
+      "wasteful_overcover": {
+        "log10X0": 105.0,
+        "log10n_scale": 43324.147160329514,
+        "log10_threshold_scale": 43249.147160329514,
+        "log10_(threshold/n)_scale": -75.0,
+        "min_pool_over_n": 0.0,
+        "note": "|U|>=2n for large N (5 APs in [X0,2X0], overlaps o(n)); X subseteq U, |X|=2n gives pool 0",
+        "tight_subcover_log10_(n/RHS_tight)_scale": 43294.147160329514
+      }
+    }
+  ]
+}

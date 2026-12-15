@@ -1,0 +1,895 @@
+{
+  "note": "[Toy]/[Numerical-exact] mechanism checks at feasible sizes. Literal asymptotic parameters (A=C0*log(2N)^3, k=ceil(log(2N)/loglog(2N)), P=k*A^6) give P>>N at toy N and thr<1; toy primes/A_cap are free parameters as in sibling rounds. Greedy values are rigorous lower bounds on alpha (verified independent sets), never upper bounds. CP-SAT OPTIMAL (if reported) is exact for that toy instance only.",
+  "seed": 20261215,
+  "cases": [
+    {
+      "case": "tiny_N2000_p101_k4",
+      "N": 2000,
+      "primes": [
+        101,
+        103,
+        107,
+        109
+      ],
+      "seed": 20261215,
+      "|X|": 75,
+      "|Udot|": 70,
+      "|X|-|Udot| (endpoint-only points)": 5,
+      "|F|": 24,
+      "|F|/|X|": 0.32,
+      "|F|/|Udot|": 0.34285714285714286,
+      "claim1_F_subset_Mid_distinct_X_exact_check": {
+        "ok": true,
+        "info": 24
+      },
+      "span_F": 1642,
+      "maxgap_F": 190,
+      "min_F": 104,
+      "max_F": 1745,
+      "E_unif_F": {
+        "n": 24,
+        "sum_r": 576,
+        "sum_r2": 1448,
+        "E_unif": 0.004364390432098766,
+        "D_unif": 9.54696132596685,
+        "sum_r_check_n2": true
+      },
+      "E_unif_X": {
+        "n": 75,
+        "sum_r": 5625,
+        "sum_r2": 35131,
+        "E_unif": 0.001110313086419753,
+        "D_unif": 12.00862486123367,
+        "sum_r_check_n2": true
+      },
+      "D_unif_F_over_k2": 0.5966850828729281,
+      "D_unif_X_over_k2": 0.7505390538271044,
+      "construction_s": 0.011862039566040039,
+      "components_assigned": [
+        {
+          "j": 0,
+          "p": 101,
+          "|C_j|": 18,
+          "F_j": 7
+        },
+        {
+          "j": 1,
+          "p": 103,
+          "|C_j|": 18,
+          "F_j": 9
+        },
+        {
+          "j": 2,
+          "p": 107,
+          "|C_j|": 17,
+          "F_j": 1
+        },
+        {
+          "j": 3,
+          "p": 109,
+          "|C_j|": 17,
+          "F_j": 7
+        }
+      ],
+      "RP_diagnostic": {
+        "2": {
+          "min": 10,
+          "zeros": 0,
+          "mean": 12.0,
+          "max": 14,
+          "ap_thinned_scale_N/(3*m*pmax)": 3.058103975535168,
+          "min_over_ap_scale": 3.27
+        },
+        "3": {
+          "min": 4,
+          "zeros": 0,
+          "mean": 8.0,
+          "max": 12,
+          "ap_thinned_scale_N/(3*m*pmax)": 2.038735983690112,
+          "min_over_ap_scale": 1.9620000000000002
+        },
+        "4": {
+          "min": 5,
+          "zeros": 0,
+          "mean": 6.0,
+          "max": 8,
+          "ap_thinned_scale_N/(3*m*pmax)": 1.529051987767584,
+          "min_over_ap_scale": 3.27
+        },
+        "5": {
+          "min": 2,
+          "zeros": 0,
+          "mean": 4.8,
+          "max": 8,
+          "ap_thinned_scale_N/(3*m*pmax)": 1.2232415902140674,
+          "min_over_ap_scale": 1.6349999999999998
+        },
+        "7": {
+          "min": 3,
+          "zeros": 0,
+          "mean": 3.4285714285714284,
+          "max": 5,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.8737439930100481,
+          "min_over_ap_scale": 3.4334999999999996
+        },
+        "8": {
+          "min": 1,
+          "zeros": 0,
+          "mean": 3.0,
+          "max": 5,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.764525993883792,
+          "min_over_ap_scale": 1.308
+        },
+        "16": {
+          "min": 0,
+          "zeros": 2,
+          "mean": 1.5,
+          "max": 3,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.382262996941896,
+          "min_over_ap_scale": 0.0
+        },
+        "31": {
+          "min": 0,
+          "zeros": 13,
+          "mean": 0.7741935483870968,
+          "max": 3,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.19729703067968826,
+          "min_over_ap_scale": 0.0
+        },
+        "64": {
+          "min": 0,
+          "zeros": 43,
+          "mean": 0.375,
+          "max": 2,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.095565749235474,
+          "min_over_ap_scale": 0.0
+        },
+        "101": {
+          "min": 0,
+          "zeros": 85,
+          "mean": 0.2376237623762376,
+          "max": 7,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.06055651436703303,
+          "min_over_ap_scale": 0.0
+        },
+        "128": {
+          "min": 0,
+          "zeros": 106,
+          "mean": 0.1875,
+          "max": 2,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.047782874617737,
+          "min_over_ap_scale": 0.0
+        },
+        "256": {
+          "min": 0,
+          "zeros": 233,
+          "mean": 0.09375,
+          "max": 2,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.0238914373088685,
+          "min_over_ap_scale": 0.0
+        },
+        "1000": {
+          "min": 0,
+          "zeros": 977,
+          "mean": 0.024,
+          "max": 2,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.0061162079510703364,
+          "min_over_ap_scale": 0.0
+        }
+      },
+      "graph": {
+        "vertices_|X|": 75,
+        "edges": 134,
+        "build_s": 0.0,
+        "greedy_alpha_lb_max": 35,
+        "greedy_alpha_lb_trials": [
+          33,
+          35,
+          32,
+          32,
+          34,
+          33,
+          34,
+          34,
+          34,
+          34,
+          35,
+          34,
+          34,
+          35,
+          35,
+          35,
+          32,
+          34,
+          35,
+          33,
+          34,
+          34,
+          32,
+          34,
+          33,
+          32,
+          34,
+          34,
+          33,
+          33
+        ],
+        "greedy_best_verified": true,
+        "cpsat_exact_or_bound": {
+          "status": "OPTIMAL",
+          "lb": 37,
+          "proven_ub": 37.0,
+          "solution_verified_independent": true,
+          "wall_time_s": 0.0096057
+        }
+      },
+      "toy_scales": {
+        "lambda=log(2N)": 8.294049640102028,
+        "k*lambda^2": 275.1650377299063,
+        "greedy_lb_over_k_lambda2": 0.1271963919862339,
+        "note": "[Toy] asymptotic alpha bound constant (~10^4*k*lambda^2) is vacuous at toy lambda; comparison is a mechanism scale check only, not a literal parameter test."
+      },
+      "total_s": 0.28890395164489746
+    },
+    {
+      "case": "small_N20000_p101_k4",
+      "N": 20000,
+      "primes": [
+        101,
+        103,
+        107,
+        109
+      ],
+      "seed": 20261215,
+      "|X|": 756,
+      "|Udot|": 751,
+      "|X|-|Udot| (endpoint-only points)": 5,
+      "|F|": 267,
+      "|F|/|X|": 0.3531746031746032,
+      "|F|/|Udot|": 0.355525965379494,
+      "claim1_F_subset_Mid_distinct_X_exact_check": {
+        "ok": true,
+        "info": 267
+      },
+      "span_F": 19795,
+      "maxgap_F": 412,
+      "min_F": 104,
+      "max_F": 19898,
+      "E_unif_F": {
+        "n": 267,
+        "sum_r": 71289,
+        "sum_r2": 554899,
+        "E_unif": 0.00010918648790806827,
+        "D_unif": 34.30203154087501,
+        "sum_r_check_n2": true
+      },
+      "E_unif_X": {
+        "n": 756,
+        "sum_r": 571536,
+        "sum_r2": 27554160,
+        "E_unif": 8.435289532998719e-05,
+        "D_unif": 15.68116088459964,
+        "sum_r_check_n2": true
+      },
+      "D_unif_F_over_k2": 2.143876971304688,
+      "D_unif_X_over_k2": 0.9800725552874775,
+      "construction_s": 0.013718843460083008,
+      "components_assigned": [
+        {
+          "j": 0,
+          "p": 101,
+          "|C_j|": 197,
+          "F_j": 72
+        },
+        {
+          "j": 1,
+          "p": 103,
+          "|C_j|": 192,
+          "F_j": 73
+        },
+        {
+          "j": 2,
+          "p": 107,
+          "|C_j|": 183,
+          "F_j": 67
+        },
+        {
+          "j": 3,
+          "p": 109,
+          "|C_j|": 179,
+          "F_j": 55
+        }
+      ],
+      "RP_diagnostic": {
+        "2": {
+          "min": 123,
+          "zeros": 0,
+          "mean": 133.5,
+          "max": 144,
+          "ap_thinned_scale_N/(3*m*pmax)": 30.581039755351682,
+          "min_over_ap_scale": 4.0221
+        },
+        "3": {
+          "min": 81,
+          "zeros": 0,
+          "mean": 89.0,
+          "max": 99,
+          "ap_thinned_scale_N/(3*m*pmax)": 20.387359836901123,
+          "min_over_ap_scale": 3.9730499999999997
+        },
+        "4": {
+          "min": 56,
+          "zeros": 0,
+          "mean": 66.75,
+          "max": 84,
+          "ap_thinned_scale_N/(3*m*pmax)": 15.290519877675841,
+          "min_over_ap_scale": 3.6624
+        },
+        "5": {
+          "min": 48,
+          "zeros": 0,
+          "mean": 53.4,
+          "max": 59,
+          "ap_thinned_scale_N/(3*m*pmax)": 12.232415902140673,
+          "min_over_ap_scale": 3.924
+        },
+        "7": {
+          "min": 33,
+          "zeros": 0,
+          "mean": 38.142857142857146,
+          "max": 47,
+          "ap_thinned_scale_N/(3*m*pmax)": 8.73743993010048,
+          "min_over_ap_scale": 3.77685
+        },
+        "8": {
+          "min": 25,
+          "zeros": 0,
+          "mean": 33.375,
+          "max": 43,
+          "ap_thinned_scale_N/(3*m*pmax)": 7.6452599388379205,
+          "min_over_ap_scale": 3.27
+        },
+        "16": {
+          "min": 11,
+          "zeros": 0,
+          "mean": 16.6875,
+          "max": 23,
+          "ap_thinned_scale_N/(3*m*pmax)": 3.8226299694189603,
+          "min_over_ap_scale": 2.8776
+        },
+        "31": {
+          "min": 3,
+          "zeros": 0,
+          "mean": 8.612903225806452,
+          "max": 15,
+          "ap_thinned_scale_N/(3*m*pmax)": 1.972970306796883,
+          "min_over_ap_scale": 1.5205499999999998
+        },
+        "64": {
+          "min": 1,
+          "zeros": 0,
+          "mean": 4.171875,
+          "max": 8,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.9556574923547401,
+          "min_over_ap_scale": 1.0464
+        },
+        "101": {
+          "min": 0,
+          "zeros": 7,
+          "mean": 2.6435643564356437,
+          "max": 72,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.6055651436703303,
+          "min_over_ap_scale": 0.0
+        },
+        "128": {
+          "min": 0,
+          "zeros": 12,
+          "mean": 2.0859375,
+          "max": 5,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.47782874617737003,
+          "min_over_ap_scale": 0.0
+        },
+        "256": {
+          "min": 0,
+          "zeros": 81,
+          "mean": 1.04296875,
+          "max": 4,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.23891437308868502,
+          "min_over_ap_scale": 0.0
+        },
+        "1000": {
+          "min": 0,
+          "zeros": 761,
+          "mean": 0.267,
+          "max": 3,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.06116207951070337,
+          "min_over_ap_scale": 0.0
+        }
+      },
+      "graph": {
+        "vertices_|X|": 756,
+        "edges": 13783,
+        "build_s": 0.010657072067260742,
+        "greedy_alpha_lb_max": 69,
+        "greedy_alpha_lb_trials": [
+          63,
+          68,
+          62,
+          61,
+          65,
+          63,
+          60,
+          60,
+          66,
+          63,
+          63,
+          69,
+          67,
+          68,
+          67,
+          60,
+          68,
+          68,
+          69,
+          64,
+          65,
+          68,
+          65,
+          69,
+          66,
+          68,
+          65,
+          67,
+          68,
+          67
+        ],
+        "greedy_best_verified": true,
+        "cpsat_exact_or_bound": {
+          "status": "FEASIBLE",
+          "lb": 90,
+          "proven_ub": 101.0,
+          "solution_verified_independent": true,
+          "wall_time_s": 60.049900300000004
+        }
+      },
+      "toy_scales": {
+        "lambda=log(2N)": 10.596634733096073,
+        "k*lambda^2": 449.1546706666323,
+        "greedy_lb_over_k_lambda2": 0.1536219135773222,
+        "note": "[Toy] asymptotic alpha bound constant (~10^4*k*lambda^2) is vacuous at toy lambda; comparison is a mechanism scale check only, not a literal parameter test."
+      },
+      "total_s": 60.17149305343628
+    },
+    {
+      "case": "medium_N120000_p101_k4",
+      "N": 120000,
+      "primes": [
+        101,
+        103,
+        107,
+        109
+      ],
+      "seed": 20261215,
+      "|X|": 4513,
+      "|Udot|": 4508,
+      "|X|-|Udot| (endpoint-only points)": 5,
+      "|F|": 1486,
+      "|F|/|X|": 0.3292709949036118,
+      "|F|/|Udot|": 0.32963620230700974,
+      "claim1_F_subset_Mid_distinct_X_exact_check": {
+        "ok": true,
+        "info": 1486
+      },
+      "span_F": 119689,
+      "maxgap_F": 590,
+      "min_F": 104,
+      "max_F": 119792,
+      "E_unif_F": {
+        "n": 1486,
+        "sum_r": 2208196,
+        "sum_r2": 73107730,
+        "E_unif": 1.4992983448097953e-05,
+        "D_unif": 44.88416281014333,
+        "sum_r_check_n2": true
+      },
+      "E_unif_X": {
+        "n": 4513,
+        "sum_r": 20367169,
+        "sum_r2": 5844559077,
+        "E_unif": 1.4089332513932406e-05,
+        "D_unif": 15.726940644456763,
+        "sum_r_check_n2": true
+      },
+      "D_unif_F_over_k2": 2.805260175633958,
+      "D_unif_X_over_k2": 0.9829337902785477,
+      "construction_s": 0.07229781150817871,
+      "components_assigned": [
+        {
+          "j": 0,
+          "p": 101,
+          "|C_j|": 1187,
+          "F_j": 390
+        },
+        {
+          "j": 1,
+          "p": 103,
+          "|C_j|": 1153,
+          "F_j": 411
+        },
+        {
+          "j": 2,
+          "p": 107,
+          "|C_j|": 1099,
+          "F_j": 361
+        },
+        {
+          "j": 3,
+          "p": 109,
+          "|C_j|": 1069,
+          "F_j": 324
+        }
+      ],
+      "RP_diagnostic": {
+        "2": {
+          "min": 728,
+          "zeros": 0,
+          "mean": 743.0,
+          "max": 758,
+          "ap_thinned_scale_N/(3*m*pmax)": 183.4862385321101,
+          "min_over_ap_scale": 3.9676
+        },
+        "3": {
+          "min": 465,
+          "zeros": 0,
+          "mean": 495.3333333333333,
+          "max": 511,
+          "ap_thinned_scale_N/(3*m*pmax)": 122.32415902140673,
+          "min_over_ap_scale": 3.801375
+        },
+        "4": {
+          "min": 360,
+          "zeros": 0,
+          "mean": 371.5,
+          "max": 385,
+          "ap_thinned_scale_N/(3*m*pmax)": 91.74311926605505,
+          "min_over_ap_scale": 3.924
+        },
+        "5": {
+          "min": 279,
+          "zeros": 0,
+          "mean": 297.2,
+          "max": 320,
+          "ap_thinned_scale_N/(3*m*pmax)": 73.39449541284404,
+          "min_over_ap_scale": 3.801375
+        },
+        "7": {
+          "min": 190,
+          "zeros": 0,
+          "mean": 212.28571428571428,
+          "max": 234,
+          "ap_thinned_scale_N/(3*m*pmax)": 52.42463958060288,
+          "min_over_ap_scale": 3.6242500000000004
+        },
+        "8": {
+          "min": 180,
+          "zeros": 0,
+          "mean": 185.75,
+          "max": 200,
+          "ap_thinned_scale_N/(3*m*pmax)": 45.87155963302752,
+          "min_over_ap_scale": 3.924
+        },
+        "16": {
+          "min": 80,
+          "zeros": 0,
+          "mean": 92.875,
+          "max": 101,
+          "ap_thinned_scale_N/(3*m*pmax)": 22.93577981651376,
+          "min_over_ap_scale": 3.488
+        },
+        "31": {
+          "min": 39,
+          "zeros": 0,
+          "mean": 47.935483870967744,
+          "max": 57,
+          "ap_thinned_scale_N/(3*m*pmax)": 11.837821840781295,
+          "min_over_ap_scale": 3.294525
+        },
+        "64": {
+          "min": 16,
+          "zeros": 0,
+          "mean": 23.21875,
+          "max": 32,
+          "ap_thinned_scale_N/(3*m*pmax)": 5.73394495412844,
+          "min_over_ap_scale": 2.7904
+        },
+        "101": {
+          "min": 6,
+          "zeros": 0,
+          "mean": 14.712871287128714,
+          "max": 390,
+          "ap_thinned_scale_N/(3*m*pmax)": 3.6333908620219817,
+          "min_over_ap_scale": 1.65135
+        },
+        "128": {
+          "min": 6,
+          "zeros": 0,
+          "mean": 11.609375,
+          "max": 19,
+          "ap_thinned_scale_N/(3*m*pmax)": 2.86697247706422,
+          "min_over_ap_scale": 2.0928
+        },
+        "256": {
+          "min": 2,
+          "zeros": 0,
+          "mean": 5.8046875,
+          "max": 12,
+          "ap_thinned_scale_N/(3*m*pmax)": 1.43348623853211,
+          "min_over_ap_scale": 1.3952
+        },
+        "1000": {
+          "min": 0,
+          "zeros": 171,
+          "mean": 1.486,
+          "max": 5,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.3669724770642202,
+          "min_over_ap_scale": 0.0
+        }
+      },
+      "graph": {
+        "vertices_|X|": 4513,
+        "edges": 451453,
+        "build_s": 0.49988460540771484,
+        "greedy_alpha_lb_max": 112,
+        "greedy_alpha_lb_trials": [
+          104,
+          101,
+          101,
+          105,
+          107,
+          104,
+          101,
+          110,
+          108,
+          106,
+          108,
+          112,
+          104,
+          106,
+          108,
+          108,
+          106,
+          107,
+          107,
+          108
+        ],
+        "greedy_best_verified": true
+      },
+      "toy_scales": {
+        "lambda=log(2N)": 12.388394202324129,
+        "k*lambda^2": 613.8892436487124,
+        "greedy_lb_over_k_lambda2": 0.18244333348197592,
+        "note": "[Toy] asymptotic alpha bound constant (~10^4*k*lambda^2) is vacuous at toy lambda; comparison is a mechanism scale check only, not a literal parameter test."
+      },
+      "total_s": 0.6163415908813477
+    },
+    {
+      "case": "medium2_N240000_p1009_k5",
+      "N": 240000,
+      "primes": [
+        1009,
+        1013,
+        1019,
+        1021,
+        1031
+      ],
+      "seed": 20261215,
+      "|X|": 1176,
+      "|Udot|": 1170,
+      "|X|-|Udot| (endpoint-only points)": 6,
+      "|F|": 398,
+      "|F|/|X|": 0.33843537414965985,
+      "|F|/|Udot|": 0.3401709401709402,
+      "claim1_F_subset_Mid_distinct_X_exact_check": {
+        "ok": true,
+        "info": 398
+      },
+      "span_F": 237902,
+      "maxgap_F": 3082,
+      "min_F": 1014,
+      "max_F": 238915,
+      "E_unif_F": {
+        "n": 398,
+        "sum_r": 158404,
+        "sum_r2": 945110,
+        "E_unif": 3.766604926234082e-05,
+        "D_unif": 66.70630085386885,
+        "sum_r_check_n2": true
+      },
+      "E_unif_X": {
+        "n": 1176,
+        "sum_r": 1382976,
+        "sum_r2": 50083200,
+        "E_unif": 2.6185615272948903e-05,
+        "D_unif": 32.473559516963775,
+        "sum_r_check_n2": true
+      },
+      "D_unif_F_over_k2": 2.668252034154754,
+      "D_unif_X_over_k2": 1.298942380678551,
+      "construction_s": 0.14525437355041504,
+      "components_assigned": [
+        {
+          "j": 0,
+          "p": 1009,
+          "|C_j|": 236,
+          "F_j": 79
+        },
+        {
+          "j": 1,
+          "p": 1013,
+          "|C_j|": 235,
+          "F_j": 78
+        },
+        {
+          "j": 2,
+          "p": 1019,
+          "|C_j|": 234,
+          "F_j": 70
+        },
+        {
+          "j": 3,
+          "p": 1021,
+          "|C_j|": 234,
+          "F_j": 80
+        },
+        {
+          "j": 4,
+          "p": 1031,
+          "|C_j|": 231,
+          "F_j": 91
+        }
+      ],
+      "RP_diagnostic": {
+        "2": {
+          "min": 199,
+          "zeros": 0,
+          "mean": 199.0,
+          "max": 199,
+          "ap_thinned_scale_N/(3*m*pmax)": 38.797284190106694,
+          "min_over_ap_scale": 5.129225
+        },
+        "3": {
+          "min": 113,
+          "zeros": 0,
+          "mean": 132.66666666666666,
+          "max": 150,
+          "ap_thinned_scale_N/(3*m*pmax)": 25.864856126737795,
+          "min_over_ap_scale": 4.3688625
+        },
+        "4": {
+          "min": 95,
+          "zeros": 0,
+          "mean": 99.5,
+          "max": 104,
+          "ap_thinned_scale_N/(3*m*pmax)": 19.398642095053347,
+          "min_over_ap_scale": 4.89725
+        },
+        "5": {
+          "min": 75,
+          "zeros": 0,
+          "mean": 79.6,
+          "max": 86,
+          "ap_thinned_scale_N/(3*m*pmax)": 15.518913676042677,
+          "min_over_ap_scale": 4.8328125
+        },
+        "7": {
+          "min": 48,
+          "zeros": 0,
+          "mean": 56.857142857142854,
+          "max": 66,
+          "ap_thinned_scale_N/(3*m*pmax)": 11.084938340030483,
+          "min_over_ap_scale": 4.3302000000000005
+        },
+        "8": {
+          "min": 36,
+          "zeros": 0,
+          "mean": 49.75,
+          "max": 59,
+          "ap_thinned_scale_N/(3*m*pmax)": 9.699321047526674,
+          "min_over_ap_scale": 3.7116
+        },
+        "16": {
+          "min": 18,
+          "zeros": 0,
+          "mean": 24.875,
+          "max": 31,
+          "ap_thinned_scale_N/(3*m*pmax)": 4.849660523763337,
+          "min_over_ap_scale": 3.7116
+        },
+        "31": {
+          "min": 6,
+          "zeros": 0,
+          "mean": 12.838709677419354,
+          "max": 18,
+          "ap_thinned_scale_N/(3*m*pmax)": 2.503050592910109,
+          "min_over_ap_scale": 2.397075
+        },
+        "64": {
+          "min": 2,
+          "zeros": 0,
+          "mean": 6.21875,
+          "max": 13,
+          "ap_thinned_scale_N/(3*m*pmax)": 1.2124151309408342,
+          "min_over_ap_scale": 1.6496
+        },
+        "101": {
+          "min": 1,
+          "zeros": 0,
+          "mean": 3.9405940594059405,
+          "max": 8,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.7682630532694396,
+          "min_over_ap_scale": 1.3016374999999998
+        },
+        "128": {
+          "min": 0,
+          "zeros": 1,
+          "mean": 3.109375,
+          "max": 7,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.6062075654704171,
+          "min_over_ap_scale": 0.0
+        },
+        "256": {
+          "min": 0,
+          "zeros": 42,
+          "mean": 1.5546875,
+          "max": 5,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.30310378273520855,
+          "min_over_ap_scale": 0.0
+        },
+        "1000": {
+          "min": 0,
+          "zeros": 658,
+          "mean": 0.398,
+          "max": 4,
+          "ap_thinned_scale_N/(3*m*pmax)": 0.07759456838021338,
+          "min_over_ap_scale": 0.0
+        }
+      },
+      "graph": {
+        "vertices_|X|": 1176,
+        "edges": 23697,
+        "build_s": 0.023535490036010742,
+        "greedy_alpha_lb_max": 103,
+        "greedy_alpha_lb_trials": [
+          91,
+          94,
+          89,
+          93,
+          103,
+          95,
+          90,
+          91,
+          97,
+          94,
+          100,
+          94,
+          91,
+          93,
+          92,
+          96,
+          93,
+          91,
+          97,
+          92
+        ],
+        "greedy_best_verified": true
+      },
+      "toy_scales": {
+        "lambda=log(2N)": 13.081541382884074,
+        "k*lambda^2": 855.633624760543,
+        "greedy_lb_over_k_lambda2": 0.12037862587369157,
+        "note": "[Toy] asymptotic alpha bound constant (~10^4*k*lambda^2) is vacuous at toy lambda; comparison is a mechanism scale check only, not a literal parameter test."
+      },
+      "total_s": 0.1781463623046875
+    }
+  ]
+}

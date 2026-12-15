@@ -145,3 +145,13 @@ terminal-cost milestone CON-10) was met by any tested family.**
 | OV-24 | TOP-log repaired | (NEC)/(FD-INT) in R? | APH false; NEC beta in [0,1] open; FD-INT open; G1'' min-hit DEAD | round7-toplog3/TOPLOG3.md | (APH-log) / (FD-INT') per-GAP rate |
 | OV-25 | Cell potential | Correct potential for Omega(sqrt(n))? | Charging refuted; (**alpha) Sigma c<=C(alpha,2) conjectured; BC2 refuted | round7-potential2/POTENTIAL2.md | Collision charging for maximum independent set |
 | OV-26 | Retention Stage2/3 | Branch construction + interfaces? | **G2a-G2d + G1a + G3 + G5 proved in Lean** (Sub574/Sub575 integrated); hcover/hrec-bridge/hloss remain | round7-retention3/FORMALIZE-STAGE3.md | Discharge hcover/hrec-bridge; instantiate G5 |
+
+## Round 8 2026-12-15 (experiments/round8-reachability/)
+
+| ID | Track | Question | Verdict | Evidence | Next step |
+|---|---|---|---|---|---|
+| OV-27 | POS counterexample | Universal Omega(sqrt(n))? | **Refuted** (Ruzsa layered H_d, M=o(sqrt(n)) subsequence) | pos-counterexample/POS-COUNTEREXAMPLE.md | Width-restricted variants only |
+| OV-28 | LG audit | HCAP S7 inference under overcover? | Inference fails; corrected summed bound **proved**; Thm LG survives | lg-extract/LG-AUDIT.md | LG-extract certificate existence |
+| OV-29 | Thinned AP | Static (i)-(v)+(RP)+cheap predecessor? | **All hold whp** (corrections: endpoint loss 0, D_low route) - static test insufficient | thinned-ap/THINNED-AP.md | Chain-history reachability (Track C) |
+| OV-30 | Recurrence | b(i,r) two-dim recurrence? | **Proved** (AP case, exponent 7/32); general masks weighted form proved; extraction tests pass | recurrence/RECURRENCE.md | LG-extract from (i)-(v)+(RP) |
+| OV-31 | TC shortcut | TC1+TC2 Jensen route? | **Refuted** (cap-invariant collapse, ratio=1); SEQ route conditional; E-infimum corrected to 11 | tc-check/TC-CHECK.md | SEQ survival estimate |
