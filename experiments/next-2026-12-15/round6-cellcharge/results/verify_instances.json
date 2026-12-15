@@ -1,0 +1,190 @@
+{
+ "anneal_best_layered_s20.json": {
+  "n": 268,
+  "k": 21,
+  "sumc": 247,
+  "Ck2": 210,
+  "ratio": 1.1761904761904762,
+  "max_excess_open": 37,
+  "first_violation_row": {
+   "i": 20,
+   "b_next": 21333333,
+   "c_next": 57,
+   "P": 0,
+   "N": 57,
+   "q": 20,
+   "E_i": 0,
+   "excess_open": 37,
+   "slack_P": 0
+  },
+  "stored_checks": {}
+ },
+ "layered_depth1multi_t20.json": {
+  "n": 1260,
+  "k": 40,
+  "sumc": 1220,
+  "Ck2": 780,
+  "ratio": 1.564102564102564,
+  "max_excess_open": 486,
+  "first_violation_row": {
+   "i": 20,
+   "b_next": 8494834551,
+   "c_next": 64,
+   "P": 0,
+   "N": 64,
+   "q": 20,
+   "E_i": 0,
+   "excess_open": 44,
+   "slack_P": 0
+  },
+  "stored_checks": {
+   "sumc": true,
+   "n": true,
+   "k": true
+  }
+ },
+ "layered_depth1multi_t30.json": {
+  "n": 3219,
+  "k": 60,
+  "sumc": 3159,
+  "Ck2": 1770,
+  "ratio": 1.7847457627118644,
+  "max_excess_open": 1631,
+  "first_violation_row": {
+   "i": 30,
+   "b_next": 201203735581,
+   "c_next": 148,
+   "P": 0,
+   "N": 148,
+   "q": 30,
+   "E_i": 0,
+   "excess_open": 118,
+   "slack_P": 0
+  },
+  "stored_checks": {
+   "sumc": true,
+   "n": true,
+   "k": true
+  }
+ },
+ "layered_depth2_t16.json": {
+  "n": 3468,
+  "k": 48,
+  "sumc": 3420,
+  "Ck2": 1128,
+  "ratio": 3.0319148936170213,
+  "max_excess_open": 2329,
+  "first_violation_row": {
+   "i": 16,
+   "b_next": 22774211448,
+   "c_next": 40,
+   "P": 0,
+   "N": 40,
+   "q": 16,
+   "E_i": 0,
+   "excess_open": 24,
+   "slack_P": 0
+  },
+  "stored_checks": {
+   "sumc": true,
+   "n": true,
+   "k": true
+  }
+ },
+ "layered_depth2_t20.json": {
+  "n": 7876,
+  "k": 60,
+  "sumc": 7816,
+  "Ck2": 1770,
+  "ratio": 4.415819209039548,
+  "max_excess_open": 6089,
+  "first_violation_row": {
+   "i": 20,
+   "b_next": 169107059843,
+   "c_next": 64,
+   "P": 0,
+   "N": 64,
+   "q": 20,
+   "E_i": 0,
+   "excess_open": 44,
+   "slack_P": 0
+  },
+  "stored_checks": {
+   "sumc": true,
+   "n": true,
+   "k": true
+  }
+ },
+ "layered_single_s20.json": {
+  "n": 268,
+  "k": 21,
+  "sumc": 247,
+  "Ck2": 210,
+  "ratio": 1.1761904761904762,
+  "max_excess_open": 37,
+  "first_violation_row": {
+   "i": 20,
+   "b_next": 21333333,
+   "c_next": 57,
+   "P": 0,
+   "N": 57,
+   "q": 20,
+   "E_i": 0,
+   "excess_open": 37,
+   "slack_P": 0
+  },
+  "stored_checks": {
+   "sumc": true,
+   "n": true,
+   "k": true
+  }
+ },
+ "layered_single_s30.json": {
+  "n": 627,
+  "k": 31,
+  "sumc": 596,
+  "Ck2": 465,
+  "ratio": 1.281720430107527,
+  "max_excess_open": 131,
+  "first_violation_row": {
+   "i": 30,
+   "b_next": 243000000,
+   "c_next": 161,
+   "P": 0,
+   "N": 161,
+   "q": 30,
+   "E_i": 0,
+   "excess_open": 131,
+   "slack_P": 0
+  },
+  "stored_checks": {
+   "sumc": true,
+   "n": true,
+   "k": true
+  }
+ },
+ "layered_single_s40.json": {
+  "n": 1102,
+  "k": 41,
+  "sumc": 1061,
+  "Ck2": 820,
+  "ratio": 1.2939024390243903,
+  "max_excess_open": 241,
+  "first_violation_row": {
+   "i": 40,
+   "b_next": 1365333333,
+   "c_next": 281,
+   "P": 0,
+   "N": 281,
+   "q": 40,
+   "E_i": 0,
+   "excess_open": 241,
+   "slack_P": 0
+  },
+  "stored_checks": {
+   "sumc": true,
+   "n": true,
+   "k": true
+  }
+ }
+}

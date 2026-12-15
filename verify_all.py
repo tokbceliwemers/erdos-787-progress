@@ -475,6 +475,7 @@ MATHLIB_LEAN_MODULES = {
     "analytic/Erdos787Analytic/Sub571W1.lean": "Erdos787Analytic.Sub571W1",
     "analytic/Erdos787Analytic/Sub572W2W3.lean": "Erdos787Analytic.Sub572W2W3",
     "analytic/Erdos787Analytic/Sub573Retention.lean": "Erdos787Analytic.Sub573Retention",
+    "analytic/Erdos787Analytic/Sub574RetentionStage2.lean": "Erdos787Analytic.Sub574RetentionStage2",
     "analytic/Erdos787Analytic/OneThirteenthCumulative.lean": "Erdos787Analytic.OneThirteenthCumulative",
 }
 LEAN_MODULES = PURE_LEAN_MODULES + list(MATHLIB_LEAN_MODULES)
@@ -2649,6 +2650,11 @@ LEAN_AXIOM_PROBES = {
         "Erdos787Analytic.card_mul_sq_le_two_mul_log_measure_general",
         "Erdos787Analytic.sum_norm_sq_fourierCoeff_measure_le_two_mul_log_two_add_general",
         "Erdos787Analytic.sum_norm_sq_fourierCoeff_measure_zmod_le_two_mul_log_general",
+    ],
+    "analytic/Erdos787Analytic/Sub574RetentionStage2.lean": [
+        "Erdos787Analytic.RetentionStage2.boxCard_recurrence_of_eta_branches",
+        "Erdos787Analytic.RetentionStage2.boxCard_recurrence_of_sqrt_branches",
+        "Erdos787Analytic.RetentionStage2.exists_sqrtCharacters",
     ],
     "analytic/Erdos787Analytic/Sub573Retention.lean": [
         "Erdos787Analytic.RetentionFormalize.capacityW_ge_of_recurrence_osc",

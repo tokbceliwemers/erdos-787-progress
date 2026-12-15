@@ -1,0 +1,35 @@
+{
+  "caseA_AP5_7": {
+    "n": 66,
+    "combos": 980,
+    "shortlist_size": 0,
+    "exact": [],
+    "note": "residue-class-union X only; lb<=14 shortlist, exact alpha certified per listed X"
+  },
+  "caseA_X_equals_F_ratio1": {
+    "alpha": 4,
+    "status": "OPTIMAL",
+    "n": 66
+  },
+  "caseB_dyadic_periodic": {
+    "n": 64,
+    "alpha_XeqF": 4,
+    "status_XeqF": "OPTIMAL",
+    "doubled1-8": {
+      "Xsize": 128,
+      "alpha_lb": 58,
+      "alpha_exact_or_ub": 66,
+      "status": "OPTIMAL"
+    },
+    "shifted9-12plus1-4": {
+      "Xsize": 128,
+      "alpha_lb": 36,
+      "alpha_exact_or_ub": 36,
+      "status": "OPTIMAL"
+    }
+  },
+  "meta": {
+    "seed": 20261215,
+    "note": "Toy structured-X search only; exact alpha certifies listed X, lower bounds certify listed X not cheap. No all-X claim."
+  }
+}

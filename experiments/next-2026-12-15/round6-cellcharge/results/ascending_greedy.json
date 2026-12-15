@@ -1,0 +1,26 @@
+{
+ "layered_single_s20.json": {
+  "n": 268,
+  "k_desc": 21,
+  "k_asc": 97,
+  "sqrt2n": 23.15167380558045
+ },
+ "layered_single_s40.json": {
+  "n": 1102,
+  "k_desc": 41,
+  "k_asc": 316,
+  "sqrt2n": 46.94677837722201
+ },
+ "layered_depth1multi_t20.json": {
+  "n": 1260,
+  "k_desc": 40,
+  "k_asc": 1009,
+  "sqrt2n": 50.19960159204453
+ },
+ "layered_depth2_t20.json": {
+  "n": 7876,
+  "k_desc": 60,
+  "k_asc": 7704,
+  "sqrt2n": 125.50697191789786
+ }
+}

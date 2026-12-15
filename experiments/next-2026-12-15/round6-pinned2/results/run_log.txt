@@ -1,0 +1,100 @@
+==============================================================================
+S1. COLUMN-COVER COUNTEREXAMPLE AT d=k  (exact Fraction checks)
+==============================================================================
+k=d= 4 m= 3 v=9/8 (~1.125000)  Ephi=3/4 Ephi2=27/32 (~0.843750) Ephi^8~1.710523
+   Row_d equality: True | C2: Ephi2<=1 True, Ephi2^d<=2 True | G2k: Ephi^(2k)<=2 True
+   Z_[k-1]=1  Z_[k]=0  ratio=0 | truncated ||d_{k-1}||_2^2=3 (=k-1=3? True)
+   sum Var(phi_j)=27/32 (~0.843750)  sum q_j=1  m/d=2/4 boundary: q_j=1/3
+k=d= 5 m= 4 v=16/15 (~1.066667)  Ephi=4/5 Ephi2=64/75 (~0.853333) Ephi^10~1.430041
+   Row_d equality: True | C2: Ephi2<=1 True, Ephi2^d<=2 True | G2k: Ephi^(2k)<=2 True
+   Z_[k-1]=1  Z_[k]=0  ratio=0 | truncated ||d_{k-1}||_2^2=4 (=k-1=4? True)
+   sum Var(phi_j)=64/75 (~0.853333)  sum q_j=1  m/d=3/5 boundary: q_j=1/4
+k=d= 6 m= 5 v=25/24 (~1.041667)  Ephi=5/6 Ephi2=125/144 (~0.868056) Ephi^12~1.305675
+   Row_d equality: True | C2: Ephi2<=1 True, Ephi2^d<=2 True | G2k: Ephi^(2k)<=2 True
+   Z_[k-1]=1  Z_[k]=0  ratio=0 | truncated ||d_{k-1}||_2^2=5 (=k-1=5? True)
+   sum Var(phi_j)=125/144 (~0.868056)  sum q_j=1  m/d=4/6 boundary: q_j=1/5
+k=d= 8 m= 7 v=49/48 (~1.020833)  Ephi=7/8 Ephi2=343/384 (~0.893229) Ephi^16~1.192149
+   Row_d equality: True | C2: Ephi2<=1 True, Ephi2^d<=2 True | G2k: Ephi^(2k)<=2 True
+   Z_[k-1]=1  Z_[k]=0  ratio=0 | truncated ||d_{k-1}||_2^2=7 (=k-1=7? True)
+   sum Var(phi_j)=343/384 (~0.893229)  sum q_j=1  m/d=6/8 boundary: q_j=1/7
+k=d=10 m= 9 v=81/80 (~1.012500)  Ephi=9/10 Ephi2=729/800 (~0.911250) Ephi^20~1.139589
+   Row_d equality: True | C2: Ephi2<=1 True, Ephi2^d<=2 True | G2k: Ephi^(2k)<=2 True
+   Z_[k-1]=1  Z_[k]=0  ratio=0 | truncated ||d_{k-1}||_2^2=9 (=k-1=9? True)
+   sum Var(phi_j)=729/800 (~0.911250)  sum q_j=1  m/d=8/10 boundary: q_j=1/9
+k=d=16 m=15 v=225/224 (~1.004464)  Ephi=15/16 Ephi2=3375/3584 (~0.941685) Ephi^32~1.076318
+   Row_d equality: True | C2: Ephi2<=1 True, Ephi2^d<=2 True | G2k: Ephi^(2k)<=2 True
+   Z_[k-1]=1  Z_[k]=0  ratio=0 | truncated ||d_{k-1}||_2^2=15 (=k-1=15? True)
+   sum Var(phi_j)=3375/3584 (~0.941685)  sum q_j=1  m/d=14/16 boundary: q_j=1/15
+k=d=32 m=31 v=961/960 (~1.001042)  Ephi=31/32 Ephi2=29791/30720 (~0.969759) Ephi^64~1.034421
+   Row_d equality: True | C2: Ephi2<=1 True, Ephi2^d<=2 True | G2k: Ephi^(2k)<=2 True
+   Z_[k-1]=1  Z_[k]=0  ratio=0 | truncated ||d_{k-1}||_2^2=31 (=k-1=31? True)
+   sum Var(phi_j)=29791/30720 (~0.969759)  sum q_j=1  m/d=30/32 boundary: q_j=1/31
+S1 PASS: ratio exactly 0 for all tested k>=4 at d=k; ||d||_2^2=k-1.
+
+==============================================================================
+S2. THRESHOLD D_k: max d>=k for which column-cover tests pass
+==============================================================================
+conditions (exact in d, float logs):
+ (G) (1-1/d)^{2k} ((k-2)/(k-1))^{1-2k} <= 2
+ (C) (1-1/d)^2 (k-1)/(k-2) <= 2^{1/d}
+asymptotic alpha* = 2/(2-ln2) = 1.530394
+k=  4  D_k=   4  D_k/k=1.0000  d_G2k~4.25 (d_G/k=1.0629)  log2(G-moment at D_k)=0.7744 (<=1)
+k=  6  D_k=   7  D_k/k=1.1667  d_G2k~7.32 (d_G/k=1.2208)  log2(G-moment at D_k)=0.8725 (<=1)
+k=  8  D_k=  10  D_k/k=1.2500  d_G2k~10.39 (d_G/k=1.2988)  log2(G-moment at D_k)=0.9038 (<=1)
+k= 12  D_k=  16  D_k/k=1.3333  d_G2k~16.52 (d_G/k=1.3763)  log2(G-moment at D_k)=0.9280 (<=1)
+k= 16  D_k=  22  D_k/k=1.3750  d_G2k~22.64 (d_G/k=1.4150)  log2(G-moment at D_k)=0.9380 (<=1)
+k= 24  D_k=  34  D_k/k=1.4167  d_G2k~34.88 (d_G/k=1.4535)  log2(G-moment at D_k)=0.9468 (<=1)
+k= 32  D_k=  47  D_k/k=1.4688  d_G2k~47.13 (d_G/k=1.4728)  log2(G-moment at D_k)=0.9945 (<=1)
+k= 64  D_k=  96  D_k/k=1.5000  d_G2k~96.10 (d_G/k=1.5016)  log2(G-moment at D_k)=0.9979 (<=1)
+k=128  D_k= 194  D_k/k=1.5156  d_G2k~194.05 (d_G/k=1.5160)  log2(G-moment at D_k)=0.9995 (<=1)
+k=256  D_k= 389  D_k/k=1.5195  d_G2k~389.94 (d_G/k=1.5232)  log2(G-moment at D_k)=0.9954 (<=1)
+
+==============================================================================
+S3. SCALED-QUOTIENT HOMOGENEOUS VARIANT (same v, G=k-1, d=k)
+==============================================================================
+X_i=[G], F=v*1{x!=y}, v=(1-1/k)/(1-1/G). Z_m=(G)_m/G^m * v^{C(m,2)} (m<=G), 0 if m>G.
+k=4 G=3 v=9/8  brute==formula: True  Z_k=0 ratio_m=k-1: 0
+k=5 G=4 v=16/15  brute==formula: True  Z_k=0 ratio_m=k-1: 0
+k=6 G=5 v=25/24  brute==formula: True  Z_k=0 ratio_m=k-1: 0
+G2k occupancy check (float logs): log2 U_{2k,kp} <= kp ?
+ k= 4 G= 3 kp= 288 log2U~  211.943 <= kp=288 ? True  dominant t=1 term log2~211.943
+ k= 5 G= 4 kp= 450 log2U~  214.225 <= kp=450 ? True  dominant t=1 term log2~214.225
+ k= 6 G= 5 kp= 648 log2U~  223.807 <= kp=648 ? True  dominant t=1 term log2~223.807
+ k= 8 G= 7 kp=1152 log2U~  249.997 <= kp=1152 ? True  dominant t=1 term log2~249.997
+ k=10 G= 9 kp=1800 log2U~  279.095 <= kp=1800 ? True  dominant t=1 term log2~279.095
+ k=12 G=11 kp=2592 log2U~  308.818 <= kp=2592 ? True  dominant t=1 term log2~308.818
+
+==============================================================================
+S4. COMPARISON FAMILIES AT d>=k (no violation; exact/formula ratios)
+==============================================================================
+unscaled quotient d=k=4: ratios=['1', '3/4', '1/2', '1/4'] max(-log ratio_m)/m=0.462
+unscaled quotient d=k=8: ratios=['1', '7/8', '3/4', '5/8', '1/2', '3/8', '1/4', '1/8'] max(-log ratio_m)/m=0.297
+unscaled quotient d=k=8: ratios=['1', '15/16', '7/8', '13/16', '3/4', '11/16', '5/8', '9/16'] max(-log ratio_m)/m=0.082
+tensor R=1 d=4 k=4: ratio_m=['1', '7/8', '25/32', '91/128'] ||d_0||_2^2(A=[k])=9650/8281 (~1.1653)
+tensor R=1 d=8 k=8: ratio_m=['1', '15/16', '113/128', '855/1024', '6497/8192', '49575/65536', '379793/524288', '2920695/4194304'] ||d_0||_2^2(A=[k])=10152539167906/8530459283025 (~1.1902)
+tensor R=1 d=16 k=8: ratio_m=['1', '31/32', '481/512', '7471/8192', '116161/131072', '1807951/2097152', '28167841/33554432', '439294831/536870912'] ||d_0||_2^2(A=[k])=202501040126637122/192979948543318561 (~1.0493)
+spike (M=1e6,Bs=2) d=4 k=4: ratios~[1.0, 0.750001, 0.562503, 0.421883] loss/step~0.2877
+spike (M=1e6,Bs=2) d=8 k=8: ratios~[1.0, 0.875001, 0.765628, 0.669929, 0.586197, 0.51294, 0.448859, 0.392824] loss/step~0.1335
+
+==============================================================================
+S5. GRID SEARCH over two-point column kernels at d=k (phi in {0,v})
+==============================================================================
+phi_j zero-blocks of size q (disjoint in Y of size N=m*t); v=(1-1/d)/(1-q).
+ratio=(1-mq)_+ * v^m  (0 iff mq>=1). Tests: Ephi2<=2^{1/d}, Ephi^{2k}<=2.
+k=4: passing+covering q values (num/40/m): ['1/3']  first v=9/8
+k=6: passing+covering q values (num/40/m): ['1/5']  first v=25/24
+k=8: passing+covering q values (num/40/m): ['1/7']  first v=49/48
+
+S6. GRAM-DIAGONAL heterogeneous scaling (formula values, B/0 + partition)
+q_ch = (ln2)/(4k) (partition jk, passes C2/G2k at d=k with margin);
+sigma1(J_jk)^2 = q/(1-q);  D = E Gram_ij Gram_ik ~ B^2 (B/0 edges, M->inf).
+ k=8 B= 2: sigma1^2*D ~ 0.0886   ratio to (1/k^2+1/k) ~ 0.7 (grows as B^2)
+ k=8 B= 4: sigma1^2*D ~ 0.3542   ratio to (1/k^2+1/k) ~ 2.8 (grows as B^2)
+ k=8 B=16: sigma1^2*D ~ 5.6680   ratio to (1/k^2+1/k) ~ 45.3 (grows as B^2)
+ k=8 B=64: sigma1^2*D ~ 90.6872   ratio to (1/k^2+1/k) ~ 725.5 (grows as B^2)
+ k=16 B= 2: sigma1^2*D ~ 0.0438   ratio to (1/k^2+1/k) ~ 0.7 (grows as B^2)
+ k=16 B= 4: sigma1^2*D ~ 0.1752   ratio to (1/k^2+1/k) ~ 2.8 (grows as B^2)
+ k=16 B=16: sigma1^2*D ~ 2.8029   ratio to (1/k^2+1/k) ~ 44.8 (grows as B^2)
+ k=16 B=64: sigma1^2*D ~ 44.8471   ratio to (1/k^2+1/k) ~ 717.6 (grows as B^2)
+
+ALL CORE CHECKS PASS (S1 exact, S3 exact brute for k<=6).
