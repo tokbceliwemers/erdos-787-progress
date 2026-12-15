@@ -1,0 +1,23 @@
+{
+ "tag": "test_hillU20",
+ "objective": "maxexcess",
+ "seed_host": "hillU",
+ "rng_seed": 11,
+ "seconds": 20.0,
+ "Umax": 12000,
+ "iters": 69082,
+ "accepted": 67475,
+ "best_score": -1.9936974352194043,
+ "best_info": {
+  "k": 60,
+  "n": 225,
+  "max_excess_ge2": -2,
+  "argmax_excess": 2,
+  "max_ratio_ge2": 0.6240601503759399,
+  "argmax_ratio": 57,
+  "P_final": 4387,
+  "sumU": 4211,
+  "excess_at_target": null
+ },
+ "best_instance": "instances/anneal_best_test_hillU20.json"
+}

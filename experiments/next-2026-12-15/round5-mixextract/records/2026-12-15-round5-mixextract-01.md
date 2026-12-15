@@ -1,0 +1,11 @@
+# Erdős #787 experiment record
+
+- **ID / date / investigator / track:** 2026-12-15-round5-mixextract-01 / 2026-12-15 / R5-A subagent / `experiments/next-2026-12-15/round5-mixextract/`
+- **Exact claim, quantifiers and hypotheses:** ML3-mix-extract (MULTIMODULUS §7): ∃ absolute $D_0,N_0$ ∀$N\ge N_0$ ∀$F\subseteq[1,N]$ satisfying (i) span $\ge N-2(A+1)^{t_R}$, (ii) maxgap $\le(A+1)^{t_R}$, (iii) $N4^{-t_R}\le|F|\le N2^{-t_R}$, (iv) $W(F)\le N/(8A^2)$, (v) $D_{\rm low}(F)>D_0$ ($A=C\log^3(2N)$), $F$ admits a mixed cover (pairwise-coprime odd AP classes + disjoint intervals) with $(2n-|U|)/(r+1)>A(\sum B_i^{\rm mix}+1)$ and $|U|\le2n$. Refuted for arbitrary static $F$; chain reachability not claimed either way.
+- **Method and reason for testing:** Greedy interval+AP extraction attempted (§2 of MIXEXTRACT.md); exact failing step isolated, then a concrete family ($k=\lceil A^{2/5}\rceil$ prime APs + $b=\lfloor\sqrt NA^{-3}\rfloor$ random length-$A^2$ blocks) verified against (i)–(v) (selected-pair $W$ bound, $D_{\rm unif}$ bound via R4 Thm U2) and shown to admit no tight cover (density $S_1<A^{-4}$, backbone lemma forcing original APs, block dichotomy: interval-majority $\Rightarrow r\ge b/4$ vs AP-majority $\Rightarrow$ AP-HIT contradiction).
+- **Reproduce:** Paper proof in `MIXEXTRACT.md` §3–§5. No Lean run. Inputs quoted: PNT prime intervals in $[X_0,2X_0]$; Bernstein inequality for independent Bernoulli sums. Toy/analytic supporting scripts in `scripts/` (see record -03).
+- **Verdict:** refuted (static ML3-mix-extract′ tight form), modulo quoted PNT + Bernstein.
+- **Evidence:** `MIXEXTRACT.md` §3 (family, (i)–(v)), §3.6 Lemma AP-HIT, §5 (no tight cover). SHA-256 in `../SHA256SUMS.txt`.
+- **What failed, and why:** Tight extraction fails at many-blocks step: interval cover has $r=b\asymp\sqrt N/A^3$ ($\rho_{\rm nat}\asymp\sqrt N/A^7$); AP cover of blocks blocked by random-position AP-HIT + density bound. Precise lemmas: MIXEXTRACT §5.1–§5.3.
+- **Retention:** `MIXEXTRACT.md` is the unique proof record; scripts/results are supporting numerics only (record -03). Regenerate hashes with `Get-FileHash`.
+- **Next experiment or stopping reason:** ML3-min via reachability/chain history or stronger-than-Theorem-M capacity; static extraction route closed.
