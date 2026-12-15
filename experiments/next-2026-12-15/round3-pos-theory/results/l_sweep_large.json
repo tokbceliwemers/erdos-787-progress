@@ -1,0 +1,885 @@
+{
+ "96": {
+  "n": 96,
+  "num_candidates": 4378,
+  "best_lb": 19,
+  "best_exact_among_exactified": {
+   "c": 59,
+   "t": 36,
+   "E": 130,
+   "L": 198,
+   "f+E": 190,
+   "exact_M": 19,
+   "status": "EXACT-lb=ub"
+  },
+  "exactified": [
+   {
+    "c": 59,
+    "t": 36,
+    "E": 130,
+    "L": 198,
+    "f+E": 190,
+    "exact_M": 19,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 60,
+    "t": 35,
+    "E": 130,
+    "L": 198,
+    "f+E": 192,
+    "exact_M": 19,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 61,
+    "t": 34,
+    "E": 128,
+    "L": 194,
+    "f+E": 190,
+    "exact_M": 19,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 62,
+    "t": 33,
+    "E": 128,
+    "L": 194,
+    "f+E": 192,
+    "exact_M": 19,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 63,
+    "t": 32,
+    "E": 126,
+    "L": 190,
+    "f+E": 190,
+    "exact_M": 19,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 63,
+    "t": 32,
+    "E": 126,
+    "L": 192,
+    "f+E": 190,
+    "exact_M": 19,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 63,
+    "t": 32,
+    "E": 126,
+    "L": 194,
+    "f+E": 190,
+    "exact_M": 19,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 64,
+    "t": 31,
+    "E": 126,
+    "L": 190,
+    "f+E": 192,
+    "exact_M": 19,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 64,
+    "t": 31,
+    "E": 126,
+    "L": 192,
+    "f+E": 192,
+    "exact_M": 19,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 64,
+    "t": 31,
+    "E": 126,
+    "L": 194,
+    "f+E": 192,
+    "exact_M": 19,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 55,
+    "t": 40,
+    "E": 134,
+    "L": 202,
+    "f+E": 190,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 55,
+    "t": 40,
+    "E": 134,
+    "L": 204,
+    "f+E": 190,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 55,
+    "t": 40,
+    "E": 134,
+    "L": 206,
+    "f+E": 190,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 56,
+    "t": 39,
+    "E": 134,
+    "L": 202,
+    "f+E": 192,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 56,
+    "t": 39,
+    "E": 134,
+    "L": 204,
+    "f+E": 192,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 56,
+    "t": 39,
+    "E": 134,
+    "L": 206,
+    "f+E": 192,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 57,
+    "t": 38,
+    "E": 132,
+    "L": 198,
+    "f+E": 190,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 57,
+    "t": 38,
+    "E": 132,
+    "L": 200,
+    "f+E": 190,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 57,
+    "t": 38,
+    "E": 132,
+    "L": 202,
+    "f+E": 190,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 58,
+    "t": 37,
+    "E": 132,
+    "L": 198,
+    "f+E": 192,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 58,
+    "t": 37,
+    "E": 132,
+    "L": 200,
+    "f+E": 192,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 58,
+    "t": 37,
+    "E": 132,
+    "L": 202,
+    "f+E": 192,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 59,
+    "t": 36,
+    "E": 130,
+    "L": 194,
+    "f+E": 190,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 59,
+    "t": 36,
+    "E": 130,
+    "L": 196,
+    "f+E": 190,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 59,
+    "t": 36,
+    "E": 130,
+    "L": 200,
+    "f+E": 190,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 59,
+    "t": 36,
+    "E": 130,
+    "L": 202,
+    "f+E": 190,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 60,
+    "t": 35,
+    "E": 130,
+    "L": 194,
+    "f+E": 192,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 60,
+    "t": 35,
+    "E": 130,
+    "L": 196,
+    "f+E": 192,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 60,
+    "t": 35,
+    "E": 130,
+    "L": 200,
+    "f+E": 192,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 60,
+    "t": 35,
+    "E": 130,
+    "L": 202,
+    "f+E": 192,
+    "exact_M": 20,
+    "status": "EXACT-lb=ub"
+   }
+  ],
+  "L_minus_(f+E)_for_screen_best": [
+   -2,
+   0,
+   2,
+   4,
+   6,
+   8
+  ],
+  "subfamily_proved_optimum": true
+ },
+ "144": {
+  "n": 144,
+  "num_candidates": 6554,
+  "best_lb": 27,
+  "best_exact_among_exactified": {
+   "c": 91,
+   "t": 52,
+   "E": 194,
+   "L": 294,
+   "f+E": 286,
+   "exact_M": 27,
+   "status": "EXACT-lb=ub"
+  },
+  "exactified": [
+   {
+    "c": 91,
+    "t": 52,
+    "E": 194,
+    "L": 294,
+    "f+E": 286,
+    "exact_M": 27,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 92,
+    "t": 51,
+    "E": 194,
+    "L": 294,
+    "f+E": 288,
+    "exact_M": 27,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 93,
+    "t": 50,
+    "E": 192,
+    "L": 290,
+    "f+E": 286,
+    "exact_M": 27,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 94,
+    "t": 49,
+    "E": 192,
+    "L": 290,
+    "f+E": 288,
+    "exact_M": 27,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 95,
+    "t": 48,
+    "E": 190,
+    "L": 286,
+    "f+E": 286,
+    "exact_M": 27,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 95,
+    "t": 48,
+    "E": 190,
+    "L": 288,
+    "f+E": 286,
+    "exact_M": 27,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 95,
+    "t": 48,
+    "E": 190,
+    "L": 290,
+    "f+E": 286,
+    "exact_M": 27,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 96,
+    "t": 47,
+    "E": 190,
+    "L": 286,
+    "f+E": 288,
+    "exact_M": 27,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 96,
+    "t": 47,
+    "E": 190,
+    "L": 288,
+    "f+E": 288,
+    "exact_M": 27,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 96,
+    "t": 47,
+    "E": 190,
+    "L": 290,
+    "f+E": 288,
+    "exact_M": 27,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 87,
+    "t": 56,
+    "E": 198,
+    "L": 298,
+    "f+E": 286,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 87,
+    "t": 56,
+    "E": 198,
+    "L": 300,
+    "f+E": 286,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 87,
+    "t": 56,
+    "E": 198,
+    "L": 302,
+    "f+E": 286,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 88,
+    "t": 55,
+    "E": 198,
+    "L": 298,
+    "f+E": 288,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 88,
+    "t": 55,
+    "E": 198,
+    "L": 300,
+    "f+E": 288,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 88,
+    "t": 55,
+    "E": 198,
+    "L": 302,
+    "f+E": 288,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 89,
+    "t": 54,
+    "E": 196,
+    "L": 294,
+    "f+E": 286,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 89,
+    "t": 54,
+    "E": 196,
+    "L": 296,
+    "f+E": 286,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 89,
+    "t": 54,
+    "E": 196,
+    "L": 298,
+    "f+E": 286,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 90,
+    "t": 53,
+    "E": 196,
+    "L": 294,
+    "f+E": 288,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 90,
+    "t": 53,
+    "E": 196,
+    "L": 296,
+    "f+E": 288,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 90,
+    "t": 53,
+    "E": 196,
+    "L": 298,
+    "f+E": 288,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 91,
+    "t": 52,
+    "E": 194,
+    "L": 290,
+    "f+E": 286,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 91,
+    "t": 52,
+    "E": 194,
+    "L": 292,
+    "f+E": 286,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 91,
+    "t": 52,
+    "E": 194,
+    "L": 296,
+    "f+E": 286,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 91,
+    "t": 52,
+    "E": 194,
+    "L": 298,
+    "f+E": 286,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 92,
+    "t": 51,
+    "E": 194,
+    "L": 290,
+    "f+E": 288,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 92,
+    "t": 51,
+    "E": 194,
+    "L": 292,
+    "f+E": 288,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 92,
+    "t": 51,
+    "E": 194,
+    "L": 296,
+    "f+E": 288,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 92,
+    "t": 51,
+    "E": 194,
+    "L": 298,
+    "f+E": 288,
+    "exact_M": 28,
+    "status": "EXACT-lb=ub"
+   }
+  ],
+  "L_minus_(f+E)_for_screen_best": [
+   -2,
+   0,
+   2,
+   4,
+   6,
+   8
+  ],
+  "subfamily_proved_optimum": true
+ },
+ "200": {
+  "n": 200,
+  "num_candidates": 9104,
+  "best_lb": 36,
+  "best_exact_among_exactified": {
+   "c": 131,
+   "t": 68,
+   "E": 266,
+   "L": 402,
+   "f+E": 398,
+   "exact_M": 36,
+   "status": "EXACT-lb=ub"
+  },
+  "exactified": [
+   {
+    "c": 131,
+    "t": 68,
+    "E": 266,
+    "L": 402,
+    "f+E": 398,
+    "exact_M": 36,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 132,
+    "t": 67,
+    "E": 266,
+    "L": 402,
+    "f+E": 400,
+    "exact_M": 36,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 133,
+    "t": 66,
+    "E": 264,
+    "L": 398,
+    "f+E": 398,
+    "exact_M": 36,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 134,
+    "t": 65,
+    "E": 264,
+    "L": 398,
+    "f+E": 400,
+    "exact_M": 36,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 125,
+    "t": 74,
+    "E": 272,
+    "L": 410,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 126,
+    "t": 73,
+    "E": 272,
+    "L": 410,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 127,
+    "t": 72,
+    "E": 270,
+    "L": 406,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 127,
+    "t": 72,
+    "E": 270,
+    "L": 408,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 127,
+    "t": 72,
+    "E": 270,
+    "L": 410,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 128,
+    "t": 71,
+    "E": 270,
+    "L": 406,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 128,
+    "t": 71,
+    "E": 270,
+    "L": 408,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 128,
+    "t": 71,
+    "E": 270,
+    "L": 410,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 129,
+    "t": 70,
+    "E": 268,
+    "L": 402,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 129,
+    "t": 70,
+    "E": 268,
+    "L": 404,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 129,
+    "t": 70,
+    "E": 268,
+    "L": 406,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 130,
+    "t": 69,
+    "E": 268,
+    "L": 402,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 130,
+    "t": 69,
+    "E": 268,
+    "L": 404,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 130,
+    "t": 69,
+    "E": 268,
+    "L": 406,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 131,
+    "t": 68,
+    "E": 266,
+    "L": 398,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 131,
+    "t": 68,
+    "E": 266,
+    "L": 400,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 131,
+    "t": 68,
+    "E": 266,
+    "L": 404,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 131,
+    "t": 68,
+    "E": 266,
+    "L": 406,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 132,
+    "t": 67,
+    "E": 266,
+    "L": 398,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 132,
+    "t": 67,
+    "E": 266,
+    "L": 400,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 132,
+    "t": 67,
+    "E": 266,
+    "L": 404,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 132,
+    "t": 67,
+    "E": 266,
+    "L": 406,
+    "f+E": 400,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 133,
+    "t": 66,
+    "E": 264,
+    "L": 394,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 133,
+    "t": 66,
+    "E": 264,
+    "L": 396,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 133,
+    "t": 66,
+    "E": 264,
+    "L": 400,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   },
+   {
+    "c": 133,
+    "t": 66,
+    "E": 264,
+    "L": 402,
+    "f+E": 398,
+    "exact_M": 37,
+    "status": "EXACT-lb=ub"
+   }
+  ],
+  "L_minus_(f+E)_for_screen_best": [
+   -2,
+   0,
+   2,
+   4
+  ],
+  "subfamily_proved_optimum": true
+ }
+}
