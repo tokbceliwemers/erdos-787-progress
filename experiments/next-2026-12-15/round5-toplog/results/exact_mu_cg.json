@@ -1,0 +1,12 @@
+[
+ {
+  "C_sides": [
+   8,
+   8
+  ],
+  "B": 3,
+  "status": "FEASIBLE",
+  "rounds": 2,
+  "error": "master not optimal"
+ }
+]

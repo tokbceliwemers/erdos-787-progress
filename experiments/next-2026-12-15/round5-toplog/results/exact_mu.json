@@ -1,0 +1,2647 @@
+[
+ {
+  "C_sides": [
+   2
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 2,
+  "B": 1,
+  "|Mid(C)|_incl_diag": 3,
+  "|Mid*(C)|_distinct": 1,
+  "n_U_constraints": 1,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.01,
+  "mu_count": 1,
+  "Y": [
+   [
+    1
+   ]
+  ],
+  "mu_density_Midstar": 1.0,
+  "mu_density_Mid_incl": 0.3333333333333333,
+  "mu_density_x_B": 1.0,
+  "log|C|": 0.6931471805599453,
+  "density_x_B_over_log|C|": 1.4426950408889634,
+  "density_over_(log|C|)/B": 1.4426950408889634,
+  "verified_alpha_of_optimal_Y": 1,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 0,
+  "turan_density_lb": 0.0
+ },
+ {
+  "C_sides": [
+   4
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 4,
+  "B": 1,
+  "|Mid(C)|_incl_diag": 7,
+  "|Mid*(C)|_distinct": 5,
+  "n_U_constraints": 6,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 5,
+  "Y": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ]
+  ],
+  "mu_density_Midstar": 1.0,
+  "mu_density_Mid_incl": 0.7142857142857143,
+  "mu_density_x_B": 1.0,
+  "log|C|": 1.3862943611198906,
+  "density_x_B_over_log|C|": 0.7213475204444817,
+  "density_over_(log|C|)/B": 0.7213475204444817,
+  "verified_alpha_of_optimal_Y": 1,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 1,
+  "turan_density_lb": 0.2
+ },
+ {
+  "C_sides": [
+   4
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 4,
+  "B": 2,
+  "|Mid(C)|_incl_diag": 7,
+  "|Mid*(C)|_distinct": 5,
+  "n_U_constraints": 4,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 1,
+  "Y": [
+   [
+    3
+   ]
+  ],
+  "mu_density_Midstar": 0.2,
+  "mu_density_Mid_incl": 0.14285714285714285,
+  "mu_density_x_B": 0.4,
+  "log|C|": 1.3862943611198906,
+  "density_x_B_over_log|C|": 0.2885390081777927,
+  "density_over_(log|C|)/B": 0.2885390081777927,
+  "verified_alpha_of_optimal_Y": 2,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 0,
+  "turan_density_lb": 0.0
+ },
+ {
+  "C_sides": [
+   4
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 4,
+  "B": 3,
+  "|Mid(C)|_incl_diag": 7,
+  "|Mid*(C)|_distinct": 5,
+  "n_U_constraints": 1,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 1,
+  "Y": [
+   [
+    5
+   ]
+  ],
+  "mu_density_Midstar": 0.2,
+  "mu_density_Mid_incl": 0.14285714285714285,
+  "mu_density_x_B": 0.6000000000000001,
+  "log|C|": 1.3862943611198906,
+  "density_x_B_over_log|C|": 0.4328085122666891,
+  "density_over_(log|C|)/B": 0.4328085122666891,
+  "verified_alpha_of_optimal_Y": 3,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 0,
+  "turan_density_lb": 0.0
+ },
+ {
+  "C_sides": [
+   8
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 8,
+  "B": 1,
+  "|Mid(C)|_incl_diag": 15,
+  "|Mid*(C)|_distinct": 13,
+  "n_U_constraints": 28,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.01,
+  "mu_count": 13,
+  "Y": [
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ]
+  ],
+  "mu_density_Midstar": 1.0,
+  "mu_density_Mid_incl": 0.8666666666666667,
+  "mu_density_x_B": 1.0,
+  "log|C|": 2.0794415416798357,
+  "density_x_B_over_log|C|": 0.48089834696298783,
+  "density_over_(log|C|)/B": 0.48089834696298783,
+  "verified_alpha_of_optimal_Y": 1,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 3,
+  "turan_density_lb": 0.23076923076923078
+ },
+ {
+  "C_sides": [
+   8
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 8,
+  "B": 2,
+  "|Mid(C)|_incl_diag": 15,
+  "|Mid*(C)|_distinct": 13,
+  "n_U_constraints": 56,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 6,
+  "Y": [
+   [
+    3
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    11
+   ]
+  ],
+  "mu_density_Midstar": 0.46153846153846156,
+  "mu_density_Mid_incl": 0.4,
+  "mu_density_x_B": 0.9230769230769231,
+  "log|C|": 2.0794415416798357,
+  "density_x_B_over_log|C|": 0.4439061664273734,
+  "density_over_(log|C|)/B": 0.4439061664273734,
+  "verified_alpha_of_optimal_Y": 2,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 1,
+  "turan_density_lb": 0.07692307692307693
+ },
+ {
+  "C_sides": [
+   8
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 8,
+  "B": 3,
+  "|Mid(C)|_incl_diag": 15,
+  "|Mid*(C)|_distinct": 13,
+  "n_U_constraints": 70,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 3,
+  "Y": [
+   [
+    4
+   ],
+   [
+    7
+   ],
+   [
+    9
+   ]
+  ],
+  "mu_density_Midstar": 0.23076923076923078,
+  "mu_density_Mid_incl": 0.2,
+  "mu_density_x_B": 0.6923076923076923,
+  "log|C|": 2.0794415416798357,
+  "density_x_B_over_log|C|": 0.33292962482053,
+  "density_over_(log|C|)/B": 0.33292962482053,
+  "verified_alpha_of_optimal_Y": 3,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 1,
+  "turan_density_lb": 0.025641025641025637
+ },
+ {
+  "C_sides": [
+   2,
+   2
+  ],
+  "d": 2,
+  "s_support": 2,
+  "|C|": 4,
+  "B": 1,
+  "|Mid(C)|_incl_diag": 9,
+  "|Mid*(C)|_distinct": 5,
+  "n_U_constraints": 6,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 5,
+  "Y": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "mu_density_Midstar": 1.0,
+  "mu_density_Mid_incl": 0.5555555555555556,
+  "mu_density_x_B": 1.0,
+  "log|C|": 1.3862943611198906,
+  "density_x_B_over_log|C|": 0.7213475204444817,
+  "density_over_(log|C|)/B": 0.7213475204444817,
+  "verified_alpha_of_optimal_Y": 1,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 1,
+  "turan_density_lb": 0.2
+ },
+ {
+  "C_sides": [
+   2,
+   2
+  ],
+  "d": 2,
+  "s_support": 2,
+  "|C|": 4,
+  "B": 2,
+  "|Mid(C)|_incl_diag": 9,
+  "|Mid*(C)|_distinct": 5,
+  "n_U_constraints": 4,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 1,
+  "Y": [
+   [
+    1,
+    1
+   ]
+  ],
+  "mu_density_Midstar": 0.2,
+  "mu_density_Mid_incl": 0.1111111111111111,
+  "mu_density_x_B": 0.4,
+  "log|C|": 1.3862943611198906,
+  "density_x_B_over_log|C|": 0.2885390081777927,
+  "density_over_(log|C|)/B": 0.2885390081777927,
+  "verified_alpha_of_optimal_Y": 2,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 0,
+  "turan_density_lb": 0.0
+ },
+ {
+  "C_sides": [
+   2,
+   2
+  ],
+  "d": 2,
+  "s_support": 2,
+  "|C|": 4,
+  "B": 3,
+  "|Mid(C)|_incl_diag": 9,
+  "|Mid*(C)|_distinct": 5,
+  "n_U_constraints": 1,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 1,
+  "Y": [
+   [
+    2,
+    1
+   ]
+  ],
+  "mu_density_Midstar": 0.2,
+  "mu_density_Mid_incl": 0.1111111111111111,
+  "mu_density_x_B": 0.6000000000000001,
+  "log|C|": 1.3862943611198906,
+  "density_x_B_over_log|C|": 0.4328085122666891,
+  "density_over_(log|C|)/B": 0.4328085122666891,
+  "verified_alpha_of_optimal_Y": 3,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 0,
+  "turan_density_lb": 0.0
+ },
+ {
+  "C_sides": [
+   4,
+   4
+  ],
+  "d": 2,
+  "s_support": 2,
+  "|C|": 16,
+  "B": 1,
+  "|Mid(C)|_incl_diag": 49,
+  "|Mid*(C)|_distinct": 45,
+  "n_U_constraints": 120,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 45,
+  "Y": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    5
+   ]
+  ],
+  "mu_density_Midstar": 1.0,
+  "mu_density_Mid_incl": 0.9183673469387755,
+  "mu_density_x_B": 1.0,
+  "log|C|": 2.772588722239781,
+  "density_x_B_over_log|C|": 0.36067376022224085,
+  "density_over_(log|C|)/B": 0.36067376022224085,
+  "verified_alpha_of_optimal_Y": 1,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 7,
+  "turan_density_lb": 0.15555555555555556
+ },
+ {
+  "C_sides": [
+   4,
+   4
+  ],
+  "d": 2,
+  "s_support": 2,
+  "|C|": 16,
+  "B": 2,
+  "|Mid(C)|_incl_diag": 49,
+  "|Mid*(C)|_distinct": 45,
+  "n_U_constraints": 560,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.03,
+  "mu_count": 21,
+  "Y": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    4
+   ]
+  ],
+  "mu_density_Midstar": 0.4666666666666667,
+  "mu_density_Mid_incl": 0.42857142857142855,
+  "mu_density_x_B": 0.9333333333333333,
+  "log|C|": 2.772588722239781,
+  "density_x_B_over_log|C|": 0.3366288428740915,
+  "density_over_(log|C|)/B": 0.3366288428740915,
+  "verified_alpha_of_optimal_Y": 2,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 3,
+  "turan_density_lb": 0.06666666666666667
+ },
+ {
+  "C_sides": [
+   4,
+   4
+  ],
+  "d": 2,
+  "s_support": 2,
+  "|C|": 16,
+  "B": 3,
+  "|Mid(C)|_incl_diag": 49,
+  "|Mid*(C)|_distinct": 45,
+  "n_U_constraints": 1820,
+  "solver_status": "OPTIMAL",
+  "seconds": 1.19,
+  "mu_count": 15,
+  "Y": [
+   [
+    0,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    6,
+    1
+   ]
+  ],
+  "mu_density_Midstar": 0.3333333333333333,
+  "mu_density_Mid_incl": 0.30612244897959184,
+  "mu_density_x_B": 1.0,
+  "log|C|": 2.772588722239781,
+  "density_x_B_over_log|C|": 0.36067376022224085,
+  "density_over_(log|C|)/B": 0.36067376022224085,
+  "verified_alpha_of_optimal_Y": 3,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 2,
+  "turan_density_lb": 0.037037037037037035
+ },
+ {
+  "C_sides": [
+   8,
+   8
+  ],
+  "d": 2,
+  "s_support": 2,
+  "|C|": 64,
+  "B": 1,
+  "|Mid(C)|_incl_diag": 225,
+  "|Mid*(C)|_distinct": 221,
+  "n_U_constraints": 2016,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.03,
+  "mu_count": 221,
+  "Y": [
+   [
+    0,
+    1
+   ],
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    3
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    5
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    7
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    9
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    11
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    0,
+    13
+   ],
+   [
+    1,
+    0
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    4
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    6
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    8
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    1,
+    10
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    12
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    1,
+    14
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    5
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    7
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    9
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    2,
+    11
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    13
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    3,
+    0
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    2
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    4
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    6
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    8
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    3,
+    10
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    3,
+    12
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    3,
+    14
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    4,
+    1
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    3
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    5
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    7
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    9
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    4,
+    11
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    13
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    5,
+    0
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    2
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    4
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    6
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    8
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    10
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    5,
+    12
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    5,
+    14
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    6,
+    1
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    3
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    5
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    6,
+    7
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    9
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    11
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    13
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    7,
+    0
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    7,
+    2
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    7,
+    4
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    7,
+    6
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    7,
+    8
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    7,
+    10
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    7,
+    12
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    7,
+    14
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    8,
+    1
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    8,
+    3
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    8,
+    5
+   ],
+   [
+    8,
+    6
+   ],
+   [
+    8,
+    7
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    8,
+    9
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    8,
+    11
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    8,
+    13
+   ],
+   [
+    8,
+    14
+   ],
+   [
+    9,
+    0
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    9,
+    2
+   ],
+   [
+    9,
+    3
+   ],
+   [
+    9,
+    4
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    9,
+    6
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    9,
+    8
+   ],
+   [
+    9,
+    9
+   ],
+   [
+    9,
+    10
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    9,
+    12
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    9,
+    14
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    10,
+    1
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    10,
+    3
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    10,
+    5
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    10,
+    7
+   ],
+   [
+    10,
+    8
+   ],
+   [
+    10,
+    9
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    10,
+    11
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    13
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    11,
+    0
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    11,
+    2
+   ],
+   [
+    11,
+    3
+   ],
+   [
+    11,
+    4
+   ],
+   [
+    11,
+    5
+   ],
+   [
+    11,
+    6
+   ],
+   [
+    11,
+    7
+   ],
+   [
+    11,
+    8
+   ],
+   [
+    11,
+    9
+   ],
+   [
+    11,
+    10
+   ],
+   [
+    11,
+    11
+   ],
+   [
+    11,
+    12
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    11,
+    14
+   ],
+   [
+    12,
+    0
+   ],
+   [
+    12,
+    1
+   ],
+   [
+    12,
+    2
+   ],
+   [
+    12,
+    3
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    12,
+    5
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    12,
+    7
+   ],
+   [
+    12,
+    8
+   ],
+   [
+    12,
+    9
+   ],
+   [
+    12,
+    10
+   ],
+   [
+    12,
+    11
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    13
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    13,
+    0
+   ],
+   [
+    13,
+    1
+   ],
+   [
+    13,
+    2
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    13,
+    4
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    13,
+    6
+   ],
+   [
+    13,
+    7
+   ],
+   [
+    13,
+    8
+   ],
+   [
+    13,
+    9
+   ],
+   [
+    13,
+    10
+   ],
+   [
+    13,
+    11
+   ],
+   [
+    13,
+    12
+   ],
+   [
+    13,
+    13
+   ],
+   [
+    13,
+    14
+   ],
+   [
+    14,
+    1
+   ],
+   [
+    14,
+    2
+   ],
+   [
+    14,
+    3
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    14,
+    5
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    14,
+    7
+   ],
+   [
+    14,
+    8
+   ],
+   [
+    14,
+    9
+   ],
+   [
+    14,
+    10
+   ],
+   [
+    14,
+    11
+   ],
+   [
+    14,
+    12
+   ],
+   [
+    14,
+    13
+   ]
+  ],
+  "mu_density_Midstar": 1.0,
+  "mu_density_Mid_incl": 0.9822222222222222,
+  "mu_density_x_B": 1.0,
+  "log|C|": 4.1588830833596715,
+  "density_x_B_over_log|C|": 0.24044917348149392,
+  "density_over_(log|C|)/B": 0.24044917348149392,
+  "verified_alpha_of_optimal_Y": 1,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 31,
+  "turan_density_lb": 0.14027149321266968
+ },
+ {
+  "C_sides": [
+   8,
+   8
+  ],
+  "d": 2,
+  "s_support": 2,
+  "|C|": 64,
+  "B": 2,
+  "|Mid(C)|_incl_diag": 225,
+  "|Mid*(C)|_distinct": 221,
+  "n_U_constraints": 41664,
+  "solver_status": "OPTIMAL",
+  "seconds": 1.99,
+  "mu_count": 109,
+  "Y": [
+   [
+    0,
+    2
+   ],
+   [
+    0,
+    4
+   ],
+   [
+    0,
+    6
+   ],
+   [
+    0,
+    8
+   ],
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    12
+   ],
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    5
+   ],
+   [
+    1,
+    7
+   ],
+   [
+    1,
+    9
+   ],
+   [
+    1,
+    11
+   ],
+   [
+    1,
+    13
+   ],
+   [
+    2,
+    0
+   ],
+   [
+    2,
+    2
+   ],
+   [
+    2,
+    4
+   ],
+   [
+    2,
+    6
+   ],
+   [
+    2,
+    8
+   ],
+   [
+    2,
+    10
+   ],
+   [
+    2,
+    12
+   ],
+   [
+    2,
+    14
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    3,
+    3
+   ],
+   [
+    3,
+    5
+   ],
+   [
+    3,
+    7
+   ],
+   [
+    3,
+    9
+   ],
+   [
+    3,
+    11
+   ],
+   [
+    3,
+    13
+   ],
+   [
+    4,
+    0
+   ],
+   [
+    4,
+    2
+   ],
+   [
+    4,
+    4
+   ],
+   [
+    4,
+    6
+   ],
+   [
+    4,
+    8
+   ],
+   [
+    4,
+    10
+   ],
+   [
+    4,
+    12
+   ],
+   [
+    4,
+    14
+   ],
+   [
+    5,
+    1
+   ],
+   [
+    5,
+    3
+   ],
+   [
+    5,
+    5
+   ],
+   [
+    5,
+    7
+   ],
+   [
+    5,
+    9
+   ],
+   [
+    5,
+    11
+   ],
+   [
+    5,
+    13
+   ],
+   [
+    6,
+    0
+   ],
+   [
+    6,
+    2
+   ],
+   [
+    6,
+    4
+   ],
+   [
+    6,
+    6
+   ],
+   [
+    6,
+    8
+   ],
+   [
+    6,
+    10
+   ],
+   [
+    6,
+    12
+   ],
+   [
+    6,
+    14
+   ],
+   [
+    7,
+    1
+   ],
+   [
+    7,
+    3
+   ],
+   [
+    7,
+    5
+   ],
+   [
+    7,
+    7
+   ],
+   [
+    7,
+    9
+   ],
+   [
+    7,
+    11
+   ],
+   [
+    7,
+    13
+   ],
+   [
+    8,
+    0
+   ],
+   [
+    8,
+    2
+   ],
+   [
+    8,
+    4
+   ],
+   [
+    8,
+    6
+   ],
+   [
+    8,
+    8
+   ],
+   [
+    8,
+    10
+   ],
+   [
+    8,
+    12
+   ],
+   [
+    8,
+    14
+   ],
+   [
+    9,
+    1
+   ],
+   [
+    9,
+    3
+   ],
+   [
+    9,
+    5
+   ],
+   [
+    9,
+    7
+   ],
+   [
+    9,
+    9
+   ],
+   [
+    9,
+    11
+   ],
+   [
+    9,
+    13
+   ],
+   [
+    10,
+    0
+   ],
+   [
+    10,
+    2
+   ],
+   [
+    10,
+    4
+   ],
+   [
+    10,
+    6
+   ],
+   [
+    10,
+    8
+   ],
+   [
+    10,
+    10
+   ],
+   [
+    10,
+    12
+   ],
+   [
+    10,
+    14
+   ],
+   [
+    11,
+    1
+   ],
+   [
+    11,
+    3
+   ],
+   [
+    11,
+    5
+   ],
+   [
+    11,
+    7
+   ],
+   [
+    11,
+    9
+   ],
+   [
+    11,
+    11
+   ],
+   [
+    11,
+    13
+   ],
+   [
+    12,
+    0
+   ],
+   [
+    12,
+    2
+   ],
+   [
+    12,
+    4
+   ],
+   [
+    12,
+    6
+   ],
+   [
+    12,
+    8
+   ],
+   [
+    12,
+    10
+   ],
+   [
+    12,
+    12
+   ],
+   [
+    12,
+    14
+   ],
+   [
+    13,
+    1
+   ],
+   [
+    13,
+    3
+   ],
+   [
+    13,
+    5
+   ],
+   [
+    13,
+    7
+   ],
+   [
+    13,
+    9
+   ],
+   [
+    13,
+    11
+   ],
+   [
+    13,
+    13
+   ],
+   [
+    14,
+    2
+   ],
+   [
+    14,
+    4
+   ],
+   [
+    14,
+    6
+   ],
+   [
+    14,
+    8
+   ],
+   [
+    14,
+    10
+   ],
+   [
+    14,
+    12
+   ]
+  ],
+  "mu_density_Midstar": 0.49321266968325794,
+  "mu_density_Mid_incl": 0.48444444444444446,
+  "mu_density_x_B": 0.9864253393665159,
+  "log|C|": 4.1588830833596715,
+  "density_x_B_over_log|C|": 0.23718515755188088,
+  "density_over_(log|C|)/B": 0.23718515755188088,
+  "verified_alpha_of_optimal_Y": 2,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 15,
+  "turan_density_lb": 0.06787330316742081
+ },
+ {
+  "C_sides": [
+   8,
+   8
+  ],
+  "d": 2,
+  "s_support": 2,
+  "|C|": 64,
+  "B": 3,
+  "|Mid(C)|_incl_diag": 225,
+  "|Mid*(C)|_distinct": 221,
+  "n_U_constraints": 635376,
+  "solver_status": "FEASIBLE",
+  "seconds": 312.87
+ },
+ {
+  "C_sides": [
+   16
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 16,
+  "B": 2,
+  "|Mid(C)|_incl_diag": 31,
+  "|Mid*(C)|_distinct": 29,
+  "n_U_constraints": 560,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 14,
+  "Y": [
+   [
+    2
+   ],
+   [
+    4
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ],
+   [
+    12
+   ],
+   [
+    14
+   ],
+   [
+    16
+   ],
+   [
+    18
+   ],
+   [
+    20
+   ],
+   [
+    22
+   ],
+   [
+    24
+   ],
+   [
+    26
+   ],
+   [
+    28
+   ]
+  ],
+  "mu_density_Midstar": 0.4827586206896552,
+  "mu_density_Mid_incl": 0.45161290322580644,
+  "mu_density_x_B": 0.9655172413793104,
+  "log|C|": 2.772588722239781,
+  "density_x_B_over_log|C|": 0.34823673400768085,
+  "density_over_(log|C|)/B": 0.34823673400768085,
+  "verified_alpha_of_optimal_Y": 2,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 3,
+  "turan_density_lb": 0.10344827586206896
+ },
+ {
+  "C_sides": [
+   16
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 16,
+  "B": 3,
+  "|Mid(C)|_incl_diag": 31,
+  "|Mid*(C)|_distinct": 29,
+  "n_U_constraints": 1820,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.17,
+  "mu_count": 12,
+  "Y": [
+   [
+    5
+   ],
+   [
+    7
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ],
+   [
+    17
+   ],
+   [
+    19
+   ],
+   [
+    20
+   ],
+   [
+    23
+   ],
+   [
+    25
+   ]
+  ],
+  "mu_density_Midstar": 0.41379310344827586,
+  "mu_density_Mid_incl": 0.3870967741935484,
+  "mu_density_x_B": 1.2413793103448276,
+  "log|C|": 2.772588722239781,
+  "density_x_B_over_log|C|": 0.44773294372416106,
+  "density_over_(log|C|)/B": 0.44773294372416106,
+  "verified_alpha_of_optimal_Y": 3,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 2,
+  "turan_density_lb": 0.057471264367816084
+ },
+ {
+  "C_sides": [
+   32
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 32,
+  "B": 2,
+  "|Mid(C)|_incl_diag": 63,
+  "|Mid*(C)|_distinct": 61,
+  "n_U_constraints": 4960,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.19,
+  "mu_count": 30,
+  "Y": [
+   [
+    2
+   ],
+   [
+    4
+   ],
+   [
+    6
+   ],
+   [
+    8
+   ],
+   [
+    10
+   ],
+   [
+    12
+   ],
+   [
+    14
+   ],
+   [
+    16
+   ],
+   [
+    18
+   ],
+   [
+    20
+   ],
+   [
+    22
+   ],
+   [
+    24
+   ],
+   [
+    26
+   ],
+   [
+    28
+   ],
+   [
+    30
+   ],
+   [
+    32
+   ],
+   [
+    34
+   ],
+   [
+    36
+   ],
+   [
+    38
+   ],
+   [
+    40
+   ],
+   [
+    42
+   ],
+   [
+    44
+   ],
+   [
+    46
+   ],
+   [
+    48
+   ],
+   [
+    50
+   ],
+   [
+    52
+   ],
+   [
+    54
+   ],
+   [
+    56
+   ],
+   [
+    58
+   ],
+   [
+    60
+   ]
+  ],
+  "mu_density_Midstar": 0.4918032786885246,
+  "mu_density_Mid_incl": 0.47619047619047616,
+  "mu_density_x_B": 0.9836065573770492,
+  "log|C|": 3.4657359027997265,
+  "density_x_B_over_log|C|": 0.2838088605027469,
+  "density_over_(log|C|)/B": 0.2838088605027469,
+  "verified_alpha_of_optimal_Y": 2,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 7,
+  "turan_density_lb": 0.11475409836065574
+ },
+ {
+  "C_sides": [
+   32
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 32,
+  "B": 3,
+  "|Mid(C)|_incl_diag": 63,
+  "|Mid*(C)|_distinct": 61,
+  "n_U_constraints": 35960,
+  "solver_status": "OPTIMAL",
+  "seconds": 293.46,
+  "mu_count": 29,
+  "Y": [
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    12
+   ],
+   [
+    14
+   ],
+   [
+    16
+   ],
+   [
+    18
+   ],
+   [
+    20
+   ],
+   [
+    22
+   ],
+   [
+    24
+   ],
+   [
+    26
+   ],
+   [
+    28
+   ],
+   [
+    30
+   ],
+   [
+    32
+   ],
+   [
+    34
+   ],
+   [
+    36
+   ],
+   [
+    38
+   ],
+   [
+    40
+   ],
+   [
+    42
+   ],
+   [
+    44
+   ],
+   [
+    46
+   ],
+   [
+    48
+   ],
+   [
+    50
+   ],
+   [
+    52
+   ],
+   [
+    54
+   ],
+   [
+    56
+   ],
+   [
+    58
+   ],
+   [
+    60
+   ]
+  ],
+  "mu_density_Midstar": 0.47540983606557374,
+  "mu_density_Mid_incl": 0.4603174603174603,
+  "mu_density_x_B": 1.4262295081967213,
+  "log|C|": 3.4657359027997265,
+  "density_x_B_over_log|C|": 0.411522847728983,
+  "density_over_(log|C|)/B": 0.411522847728983,
+  "verified_alpha_of_optimal_Y": 3,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 5,
+  "turan_density_lb": 0.07103825136612021
+ },
+ {
+  "C_sides": [
+   16
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 16,
+  "B": 8,
+  "|Mid(C)|_incl_diag": 31,
+  "|Mid*(C)|_distinct": 29,
+  "n_U_constraints": 11440,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.91,
+  "mu_count": 1,
+  "Y": [
+   [
+    15
+   ]
+  ],
+  "mu_density_Midstar": 0.034482758620689655,
+  "mu_density_Mid_incl": 0.03225806451612903,
+  "mu_density_x_B": 0.27586206896551724,
+  "log|C|": 2.772588722239781,
+  "density_x_B_over_log|C|": 0.09949620971648024,
+  "density_over_(log|C|)/B": 0.09949620971648024,
+  "verified_alpha_of_optimal_Y": 8,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 0,
+  "turan_density_lb": 0.0
+ },
+ {
+  "C_sides": [
+   4,
+   4
+  ],
+  "d": 2,
+  "s_support": 2,
+  "|C|": 16,
+  "B": 8,
+  "|Mid(C)|_incl_diag": 49,
+  "|Mid*(C)|_distinct": 45,
+  "n_U_constraints": 11440,
+  "solver_status": "OPTIMAL",
+  "seconds": 1.03,
+  "mu_count": 1,
+  "Y": [
+   [
+    3,
+    3
+   ]
+  ],
+  "mu_density_Midstar": 0.022222222222222223,
+  "mu_density_Mid_incl": 0.02040816326530612,
+  "mu_density_x_B": 0.17777777777777778,
+  "log|C|": 2.772588722239781,
+  "density_x_B_over_log|C|": 0.06411977959506504,
+  "density_over_(log|C|)/B": 0.06411977959506504,
+  "verified_alpha_of_optimal_Y": 8,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 0,
+  "turan_density_lb": 0.0
+ },
+ {
+  "C_sides": [
+   8
+  ],
+  "d": 1,
+  "s_support": 1,
+  "|C|": 8,
+  "B": 4,
+  "|Mid(C)|_incl_diag": 15,
+  "|Mid*(C)|_distinct": 13,
+  "n_U_constraints": 56,
+  "solver_status": "OPTIMAL",
+  "seconds": 0.02,
+  "mu_count": 1,
+  "Y": [
+   [
+    7
+   ]
+  ],
+  "mu_density_Midstar": 0.07692307692307693,
+  "mu_density_Mid_incl": 0.06666666666666667,
+  "mu_density_x_B": 0.3076923076923077,
+  "log|C|": 2.0794415416798357,
+  "density_x_B_over_log|C|": 0.14796872214245782,
+  "density_over_(log|C|)/B": 0.14796872214245782,
+  "verified_alpha_of_optimal_Y": 4,
+  "verify_status": "OPTIMAL",
+  "turan_count_lb": 0,
+  "turan_density_lb": 0.0
+ }
+]

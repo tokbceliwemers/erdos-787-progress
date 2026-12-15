@@ -1,0 +1,13 @@
+[
+ {
+  "C_sides": [
+   8,
+   8
+  ],
+  "B": 3,
+  "exact": false,
+  "rounds": 2,
+  "error": "master status 1 Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "seconds": 73.7
+ }
+]

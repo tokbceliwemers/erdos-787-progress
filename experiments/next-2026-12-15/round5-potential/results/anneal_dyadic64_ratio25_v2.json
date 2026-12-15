@@ -1,0 +1,23 @@
+{
+ "tag": "dyadic64_ratio25_v2",
+ "objective": "ratio",
+ "seed_host": "dyadic:64,5",
+ "rng_seed": 51,
+ "seconds": 25.0,
+ "Umax": 12000,
+ "iters": 77118,
+ "accepted": 75741,
+ "best_score": 0.4775608695652174,
+ "best_info": {
+  "k": 23,
+  "n": 225,
+  "max_excess_ge2": -7,
+  "argmax_excess": 3,
+  "max_ratio_ge2": 0.4782608695652174,
+  "argmax_ratio": 23,
+  "P_final": 484,
+  "sumU": 322,
+  "excess_at_target": null
+ },
+ "best_instance": "instances/anneal_best_dyadic64_ratio25_v2.json"
+}

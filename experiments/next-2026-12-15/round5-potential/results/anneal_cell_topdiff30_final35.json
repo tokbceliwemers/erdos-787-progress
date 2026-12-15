@@ -1,0 +1,21 @@
+{
+ "tag": "topdiff30_final35",
+ "objective": "final",
+ "seed_host": "topdiff:30,50000,3",
+ "rng_seed": 33,
+ "seconds": 35.0,
+ "iters": 526356,
+ "accepted": 11779,
+ "best_score": -1.0001,
+ "best_info": {
+  "k": 30,
+  "n": 464,
+  "max_sumc_excess_C": 0,
+  "arg": 2,
+  "max_cell_excess_2i": -1,
+  "argc": 2,
+  "sumc": 434,
+  "final_excess_C": -1
+ },
+ "best_instance": "instances/anneal_cell_best_topdiff30_final35.json"
+}

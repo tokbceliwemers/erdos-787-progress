@@ -70,7 +70,7 @@ def main():
     for a in [4, 6, 8, 10, 12, 16, 17, 18, 20, 24, 30, 40]:
         row, A, p = check_claims(a)
         rows.append(row)
-        if a in (17, 18, 20):
+        if a in (16, 17, 18, 20):
             saved[f"a{a}"] = A
     # s=2a variant at a=12,20
     for a, s in [(12, 24), (20, 40), (20, 10)]:
@@ -81,7 +81,7 @@ def main():
         a = int(lab[1:])
         json.dump({"A": A, "family": "star-refuting two-cluster difference family", "a": a, "s": a, "M": 10 * a * a},
                   open(os.path.join(ROOT, "instances", f"star_refuting_a{a}.json"), "w"), indent=1)
-    print("saved results/counterexample_family.json and instances/star_refuting_a{17,18,20}.json")
+    print("saved results/counterexample_family.json and instances/star_refuting_a{16,17,18,20}.json")
 
 if __name__ == "__main__":
     main()

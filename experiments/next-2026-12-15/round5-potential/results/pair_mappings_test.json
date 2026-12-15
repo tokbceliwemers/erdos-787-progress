@@ -1,0 +1,252 @@
+{
+ "dyadic64,5": [
+  {
+   "pair": [
+    "f0",
+    "f2"
+   ],
+   "maxmult": 16,
+   "distinct": 112
+  },
+  {
+   "pair": [
+    "f2",
+    "f0"
+   ],
+   "maxmult": 16,
+   "distinct": 112
+  },
+  {
+   "pair": [
+    "f0",
+    "fin"
+   ],
+   "maxmult": 16,
+   "distinct": 109
+  },
+  {
+   "pair": [
+    "fin",
+    "f0"
+   ],
+   "maxmult": 16,
+   "distinct": 109
+  },
+  {
+   "pair": [
+    "f1",
+    "fin"
+   ],
+   "maxmult": 16,
+   "distinct": 107
+  },
+  {
+   "pair": [
+    "fin",
+    "f1"
+   ],
+   "maxmult": 16,
+   "distinct": 107
+  }
+ ],
+ "cex16": [
+  {
+   "pair": [
+    "f0",
+    "f1"
+   ],
+   "maxmult": 1,
+   "distinct": 256
+  },
+  {
+   "pair": [
+    "f0",
+    "f2"
+   ],
+   "maxmult": 1,
+   "distinct": 256
+  },
+  {
+   "pair": [
+    "f0",
+    "fin"
+   ],
+   "maxmult": 1,
+   "distinct": 256
+  },
+  {
+   "pair": [
+    "f0",
+    "pred1"
+   ],
+   "maxmult": 1,
+   "distinct": 256
+  },
+  {
+   "pair": [
+    "f1",
+    "f0"
+   ],
+   "maxmult": 1,
+   "distinct": 256
+  },
+  {
+   "pair": [
+    "f2",
+    "f0"
+   ],
+   "maxmult": 1,
+   "distinct": 256
+  }
+ ],
+ "interval200": [
+  {
+   "pair": [
+    "f0",
+    "f1"
+   ],
+   "maxmult": 1,
+   "distinct": 99
+  },
+  {
+   "pair": [
+    "f0",
+    "f2"
+   ],
+   "maxmult": 1,
+   "distinct": 99
+  },
+  {
+   "pair": [
+    "f0",
+    "fin"
+   ],
+   "maxmult": 1,
+   "distinct": 99
+  },
+  {
+   "pair": [
+    "f0",
+    "pred1"
+   ],
+   "maxmult": 1,
+   "distinct": 99
+  },
+  {
+   "pair": [
+    "f0",
+    "pred_a"
+   ],
+   "maxmult": 1,
+   "distinct": 99
+  },
+  {
+   "pair": [
+    "f0",
+    "succ_a"
+   ],
+   "maxmult": 1,
+   "distinct": 99
+  }
+ ],
+ "hillU": [
+  {
+   "pair": [
+    "f0",
+    "f1"
+   ],
+   "maxmult": 2,
+   "distinct": 162
+  },
+  {
+   "pair": [
+    "f0",
+    "f2"
+   ],
+   "maxmult": 2,
+   "distinct": 162
+  },
+  {
+   "pair": [
+    "f0",
+    "fin"
+   ],
+   "maxmult": 2,
+   "distinct": 162
+  },
+  {
+   "pair": [
+    "f1",
+    "f0"
+   ],
+   "maxmult": 2,
+   "distinct": 162
+  },
+  {
+   "pair": [
+    "f2",
+    "f0"
+   ],
+   "maxmult": 2,
+   "distinct": 162
+  },
+  {
+   "pair": [
+    "fin",
+    "f0"
+   ],
+   "maxmult": 2,
+   "distinct": 162
+  }
+ ],
+ "topdiff30": [
+  {
+   "pair": [
+    "f0",
+    "f1"
+   ],
+   "maxmult": 1,
+   "distinct": 435
+  },
+  {
+   "pair": [
+    "f0",
+    "f2"
+   ],
+   "maxmult": 1,
+   "distinct": 435
+  },
+  {
+   "pair": [
+    "f0",
+    "fin"
+   ],
+   "maxmult": 1,
+   "distinct": 435
+  },
+  {
+   "pair": [
+    "f0",
+    "pred1"
+   ],
+   "maxmult": 1,
+   "distinct": 435
+  },
+  {
+   "pair": [
+    "f1",
+    "f0"
+   ],
+   "maxmult": 1,
+   "distinct": 435
+  },
+  {
+   "pair": [
+    "f2",
+    "f0"
+   ],
+   "maxmult": 1,
+   "distinct": 435
+  }
+ ]
+}
