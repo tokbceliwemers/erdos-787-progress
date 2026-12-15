@@ -115,3 +115,13 @@ terminal-cost milestone CON-10) was met by any tested family.**
 | OV-09 | W2/W3 formalize | Capacity ceiling + certificate in Lean | **Lean-proved zero-sorry** (Sub572W2W3 integrated) | round4-w2w3/FORMALIZE-W2W3.md | Retention formalization chunk |
 | OV-10 | Lemma TOP | G1'' top-density | Literal **false**; TOP-weak **proved**; TOP-log open at Freiman counting | round4-top/TOP.md | mu(C,B) counting / AP-hitting dual |
 | OV-11 | POS lower | Omega(sqrt(n)) for positive hosts? | Dyadic exact formula proved; reduced to potential (*); no o(sqrt(n)) family | round4-pos-lower/POS-LOWER.md | Prove (*) slack-carryover |
+
+## Round 5 2026-12-15 (experiments/next-2026-12-15/round5-*/)
+
+| ID | Track | Question | Verdict | Evidence | Next step |
+|---|---|---|---|---|---|
+| OV-12 | ML3-mix-extract | Tight mixed cover exists? | **Refuted statically** (AP+random blocks; ML3 two-AP factor-2 corrected) | round5-mixextract/MIXEXTRACT.md | Reachability form of ML3-min |
+| OV-13 | Pinned ratio M'' | Per-insertion ratio bound? | **Refuted d<k** (quotient collision); open d>=k; E-infimum corrected 9->11 | round5-pinned/PINNED.md | Transfer+resummation for d>=k |
+| OV-14 | TOP-log | Freiman counting mu(C,B) | As stated **false** (singleton); repaired open at APH/FD; union-bound route dead | round5-toplog/TOPLOG.md | APH growing-k hitting; FD GAP large deviation |
+| OV-15 | Potential (*) | S_i+R_i quadratic potential? | **Refuted** (explicit family); corrected (**) cell potential conjectured+tested | round5-potential/POTENTIAL.md | Charging step \|N_{i+1}\|<=q+E |
+| OV-16 | Retention formalize | Low-D retention in Lean | **Stage1+3 proved zero-sorry** (Sub573Retention integrated); Stage2 interfaces remain | round5-lowd-formalize/FORMALIZE-RETENTION.md | Branch midpoint construction G2a-d; Fourier G1 |

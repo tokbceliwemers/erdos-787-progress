@@ -54,8 +54,9 @@ def scores(A, objective):
         if im >= 2:
             bound = 2 * im * im - 2 * im
             exc = P - bound; ratio = P / bound
-            if exc > best_exc: best_exc = exc; arg_exc = im
-            if ratio > best_ratio: best_ratio = ratio; arg_ratio = im
+            if im >= 3:  # i=2 is degenerate (ratio<=1/2, excess<=-2 always); exclude from max
+                if exc > best_exc: best_exc = exc; arg_exc = im
+                if ratio > best_ratio: best_ratio = ratio; arg_ratio = im
             if target == im: exc_target = exc; ratio_target = ratio
     if objective == "maxexcess":
         sc = best_exc + 0.01 * best_ratio + 0.0001 * (Ps[-1] / max(1, (2 * k * k - 2 * k)))

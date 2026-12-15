@@ -86,6 +86,17 @@ def solve_case(ms, B, tlimit):
         "|Mid*(C)|_distinct": len(pool_star), "n_U_constraints": nU,
         "solver_status": st, "seconds": round(time.time()-t0, 2),
     }
+    if status == cp_model.FEASIBLE:
+        Yf = [pool_star[i] for i in range(len(pool_star)) if solver.Value(y[i])]
+        res["incumbent_upper_bound"] = len(Yf)
+        try:
+            res["solver_best_objective_bound"] = float(solver.BestObjectiveBound())
+        except Exception:
+            pass
+        # verify incumbent alpha exactly (upper bound is only valid if feasible-for-all-U;
+        # CP-SAT incumbent satisfies all enumerated constraints by construction)
+        al, ast = exact_alpha(ms, Yf)
+        res["incumbent_alpha"] = al; res["incumbent_verify_status"] = ast
     if status == cp_model.OPTIMAL:
         Y = [pool_star[i] for i in range(len(pool_star)) if solver.Value(y[i])]
         res["mu_count"] = len(Y)
@@ -132,8 +143,8 @@ def main():
         r = solve_case(ms, B, tlimit)
         print(" ->", {k: r.get(k) for k in ("mu_count","mu_density_Midstar","solver_status","verified_alpha_of_optimal_Y")}, flush=True)
         out.append(r)
-    path = "../results/exact_mu.json"
     import os
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "results", "exact_mu.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
         json.dump(out, f, indent=1)

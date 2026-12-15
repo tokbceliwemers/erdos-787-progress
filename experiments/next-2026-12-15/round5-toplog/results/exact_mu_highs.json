@@ -1,0 +1,18 @@
+[
+ {
+  "C_sides": [
+   8,
+   8
+  ],
+  "d": 2,
+  "|C|": 64,
+  "B": 3,
+  "|Mid*(C)|_distinct": 221,
+  "n_U_constraints": 635376,
+  "highs_status": 1,
+  "highs_message": "Time limit reached. (HiGHS Status 13: Time limit reached)",
+  "mip_gap": 0.7899543378995434,
+  "mip_dual_bound": 46.0,
+  "seconds": 605.2
+ }
+]

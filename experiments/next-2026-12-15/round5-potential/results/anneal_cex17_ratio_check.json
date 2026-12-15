@@ -1,0 +1,23 @@
+{
+ "tag": "cex17_ratio_check",
+ "objective": "ratio",
+ "seed_host": "file:instances\\star_refuting_a17.json",
+ "rng_seed": 52,
+ "seconds": 5.0,
+ "Umax": 12000,
+ "iters": 5,
+ "accepted": 2,
+ "best_score": 1.3520150829562596,
+ "best_info": {
+  "k": 53,
+  "n": 340,
+  "max_excess_ge2": 1220,
+  "argmax_excess": 52,
+  "max_ratio_ge2": 1.2300150829562595,
+  "argmax_ratio": 52,
+  "P_final": 6525,
+  "sumU": 6186,
+  "excess_at_target": null
+ },
+ "best_instance": "instances/anneal_best_cex17_ratio_check.json"
+}

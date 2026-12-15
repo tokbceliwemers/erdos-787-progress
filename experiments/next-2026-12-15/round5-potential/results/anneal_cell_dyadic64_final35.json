@@ -1,0 +1,21 @@
+{
+ "tag": "dyadic64_final35",
+ "objective": "final",
+ "seed_host": "dyadic:64,5",
+ "rng_seed": 32,
+ "seconds": 35.0,
+ "iters": 716506,
+ "accepted": 21403,
+ "best_score": -7.0001,
+ "best_info": {
+  "k": 7,
+  "n": 21,
+  "max_sumc_excess_C": 0,
+  "arg": 2,
+  "max_cell_excess_2i": -1,
+  "argc": 2,
+  "sumc": 14,
+  "final_excess_C": -7
+ },
+ "best_instance": "instances/anneal_cell_best_dyadic64_final35.json"
+}

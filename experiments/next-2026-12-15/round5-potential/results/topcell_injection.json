@@ -1,0 +1,200 @@
+[
+ {
+  "label": "dyadic64,5",
+  "t1": 17,
+  "sum_top_c": 31,
+  "C_t1_2": 136
+ },
+ {
+  "label": "cex20",
+  "t1": 40,
+  "sum_top_c": 400,
+  "C_t1_2": 780
+ },
+ {
+  "label": "topdiff20",
+  "t1": 20,
+  "sum_top_c": 190,
+  "C_t1_2": 190
+ },
+ {
+  "label": "rand0",
+  "t1": 16,
+  "sum_top_c": 9,
+  "C_t1_2": 120
+ },
+ {
+  "label": "rand1",
+  "t1": 102,
+  "sum_top_c": 104,
+  "C_t1_2": 5151
+ },
+ {
+  "label": "rand2",
+  "t1": 18,
+  "sum_top_c": 15,
+  "C_t1_2": 153
+ },
+ {
+  "label": "rand3",
+  "t1": 33,
+  "sum_top_c": 36,
+  "C_t1_2": 528
+ },
+ {
+  "label": "rand4",
+  "t1": 51,
+  "sum_top_c": 43,
+  "C_t1_2": 1275
+ },
+ {
+  "label": "rand5",
+  "t1": 53,
+  "sum_top_c": 42,
+  "C_t1_2": 1378
+ },
+ {
+  "label": "rand6",
+  "t1": 105,
+  "sum_top_c": 105,
+  "C_t1_2": 5460
+ },
+ {
+  "label": "rand7",
+  "t1": 20,
+  "sum_top_c": 12,
+  "C_t1_2": 190
+ },
+ {
+  "label": "rand8",
+  "t1": 105,
+  "sum_top_c": 96,
+  "C_t1_2": 5460
+ },
+ {
+  "label": "rand9",
+  "t1": 117,
+  "sum_top_c": 103,
+  "C_t1_2": 6786
+ },
+ {
+  "label": "rand10",
+  "t1": 43,
+  "sum_top_c": 32,
+  "C_t1_2": 903
+ },
+ {
+  "label": "rand11",
+  "t1": 41,
+  "sum_top_c": 37,
+  "C_t1_2": 820
+ },
+ {
+  "label": "rand12",
+  "t1": 112,
+  "sum_top_c": 104,
+  "C_t1_2": 6216
+ },
+ {
+  "label": "rand13",
+  "t1": 40,
+  "sum_top_c": 34,
+  "C_t1_2": 780
+ },
+ {
+  "label": "rand14",
+  "t1": 20,
+  "sum_top_c": 16,
+  "C_t1_2": 190
+ },
+ {
+  "label": "rand15",
+  "t1": 44,
+  "sum_top_c": 45,
+  "C_t1_2": 946
+ },
+ {
+  "label": "rand16",
+  "t1": 37,
+  "sum_top_c": 35,
+  "C_t1_2": 666
+ },
+ {
+  "label": "rand17",
+  "t1": 33,
+  "sum_top_c": 33,
+  "C_t1_2": 528
+ },
+ {
+  "label": "rand18",
+  "t1": 107,
+  "sum_top_c": 113,
+  "C_t1_2": 5671
+ },
+ {
+  "label": "rand19",
+  "t1": 17,
+  "sum_top_c": 11,
+  "C_t1_2": 136
+ },
+ {
+  "label": "rand20",
+  "t1": 31,
+  "sum_top_c": 27,
+  "C_t1_2": 465
+ },
+ {
+  "label": "rand21",
+  "t1": 37,
+  "sum_top_c": 30,
+  "C_t1_2": 666
+ },
+ {
+  "label": "rand22",
+  "t1": 14,
+  "sum_top_c": 15,
+  "C_t1_2": 91
+ },
+ {
+  "label": "rand23",
+  "t1": 37,
+  "sum_top_c": 37,
+  "C_t1_2": 666
+ },
+ {
+  "label": "rand24",
+  "t1": 41,
+  "sum_top_c": 26,
+  "C_t1_2": 820
+ },
+ {
+  "label": "rand25",
+  "t1": 34,
+  "sum_top_c": 33,
+  "C_t1_2": 561
+ },
+ {
+  "label": "rand26",
+  "t1": 50,
+  "sum_top_c": 44,
+  "C_t1_2": 1225
+ },
+ {
+  "label": "rand27",
+  "t1": 35,
+  "sum_top_c": 36,
+  "C_t1_2": 595
+ },
+ {
+  "label": "rand28",
+  "t1": 47,
+  "sum_top_c": 40,
+  "C_t1_2": 1081
+ },
+ {
+  "label": "rand29",
+  "t1": 57,
+  "sum_top_c": 47,
+  "C_t1_2": 1596
+ }
+]
