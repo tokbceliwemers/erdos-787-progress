@@ -1,0 +1,73 @@
+{
+  "N": 384,
+  "s": 8,
+  "x0": 196,
+  "nY": 49,
+  "nX": 384,
+  "Y_rho_mod8": [
+    48,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0
+  ],
+  "alpha_exact_CPSAT": 159,
+  "alpha_status": "OPTIMAL",
+  "n_edges": 4771,
+  "combined_residues123_size_verified_independent": 144,
+  "single_mod16_class_size": 24,
+  "perclass_B8_threshold_A0(alpha>=A0+1 forced)": 24,
+  "B8_at_A0": 388.0,
+  "combined_partition_threshold_Ac(alpha>=Ac+1 forced)": 142,
+  "Bcomb_at_Ac": 384.0,
+  "combined_groups_at_Ac": {
+    "res123": {
+      "classes": [
+        1,
+        2,
+        3,
+        9,
+        10,
+        11
+      ],
+      "D": 0,
+      "term": 142.0
+    },
+    "res567": {
+      "classes": [
+        5,
+        6,
+        7,
+        13,
+        14,
+        15
+      ],
+      "D": 0,
+      "term": 142.0
+    },
+    "res04": {
+      "classes": [
+        0,
+        4,
+        8,
+        12
+      ],
+      "D": 49,
+      "term": 100.0
+    }
+  },
+  "indep_set_residues_mod16_of_CPSAT_optimum": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    8,
+    9,
+    10,
+    13
+  ]
+}

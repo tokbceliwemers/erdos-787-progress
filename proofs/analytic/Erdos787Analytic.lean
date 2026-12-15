@@ -35,6 +35,8 @@ import Erdos787Analytic.FiniteEntropy
 import Erdos787Analytic.CoordinateFibers
 import Erdos787Analytic.ChangEntropyIncrement
 import Erdos787Analytic.BernsteinChang
+import Erdos787Analytic.Sub570ChangGeneral
+import Erdos787Analytic.Sub571W1
 import Erdos787Analytic.TuranConflict
 import Erdos787Analytic.MidpointCount
 import Erdos787Analytic.Sub148DyadicChain

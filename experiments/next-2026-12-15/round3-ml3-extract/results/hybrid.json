@@ -1,0 +1,26 @@
+{
+  "N": 20000,
+  "q": 0.03,
+  "seed": 20261215,
+  "A_cap(toy)": 10.0,
+  "n": 2537,
+  "n_backbone_only": 602,
+  "budget": 63.425,
+  "min_Bs_exact": 20004.0,
+  "argmin_s": 2,
+  "min_Bs/(2n)": 3.942451714623571,
+  "energy_stats_exactFFT": {
+    "n": 2537,
+    "span_grid": 19931,
+    "maxgap_diff": 254,
+    "E_uniform_exactFFT": 0.00010775752089182394,
+    "D_uniform": 3.657900951437213,
+    "W_lower_from_uniform(=1/E_unif)": 9280.09471379621,
+    "Rmax_ordered": 2014,
+    "sumset_size": 38085,
+    "fft_round_err": 4.547473508864641e-13
+  },
+  "thr_toy": 25.0,
+  "Wlb_uniform/thr_toy": 371.2037885518484,
+  "note": "backbone spread => B_s inconclusive AND W_lb>>thr_toy (SparseCl fires); premises of EXT fail as in ML3 S5"
+}

@@ -1,0 +1,118 @@
+[
+  {
+    "case": "GAP2",
+    "ks": [
+      12,
+      48
+    ],
+    "Ps": [
+      24,
+      1200
+    ],
+    "ell": 4,
+    "nX": 2304,
+    "D_unif_X": 3.2606953407283137,
+    "modes": [
+      {
+        "mode": "blockhit+top+col",
+        "info": {
+          "mode": "blockhit+top+col",
+          "p_col": 0.019184652278177457,
+          "p_base": 0.0
+        },
+        "nY": 811,
+        "D_unif_Y": 17.92674076200819,
+        "W_bracket_uniform": [
+          14538.586757988642,
+          39390.0
+        ],
+        "gap_alpha_lb": 6,
+        "columns": [
+          {
+            "dir": 0,
+            "alpha_lb": 8,
+            "turan_lb": 6.0,
+            "f_col": 1,
+            "col_len": 12,
+            "n_labels": 23,
+            "how": "col_dir0_pat(11, 47)_r2_greedy"
+          },
+          {
+            "dir": 1,
+            "alpha_lb": 20,
+            "turan_lb": 5.333333333333333,
+            "f_col": 8,
+            "col_len": 48,
+            "n_labels": 95,
+            "how": "col_dir1_pat(11, 47)_r0_greedy"
+          }
+        ],
+        "tile": {
+          "alpha_lb": 61,
+          "how": "tile_side8_org(0, 0)",
+          "tile": [
+            8,
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        "parity_alpha_lb": 4,
+        "alpha_lb": 61,
+        "alpha_lb_over_ell": 15.25,
+        "seconds": 0.2
+      },
+      {
+        "mode": "blockhit+col+rand",
+        "info": {
+          "mode": "blockhit+col+rand",
+          "p_col": 0.019184652278177457,
+          "p_base": 0.030947775628626693
+        },
+        "nY": 760,
+        "D_unif_Y": 20.207175845368997,
+        "W_bracket_uniform": [
+          15357.453642480437,
+          44494.0
+        ],
+        "gap_alpha_lb": 6,
+        "columns": [
+          {
+            "dir": 0,
+            "alpha_lb": 10,
+            "turan_lb": 6.0,
+            "f_col": 1,
+            "col_len": 12,
+            "n_labels": 23,
+            "how": "col_dir0_pat(6, 24)_r1_greedy"
+          },
+          {
+            "dir": 1,
+            "alpha_lb": 24,
+            "turan_lb": 5.333333333333333,
+            "f_col": 8,
+            "col_len": 48,
+            "n_labels": 95,
+            "how": "col_dir1_pat(0, 0)_r1_greedy"
+          }
+        ],
+        "tile": {
+          "alpha_lb": 52,
+          "how": "tile_side8_org(6, 24)",
+          "tile": [
+            8,
+            [
+              6,
+              24
+            ]
+          ]
+        },
+        "parity_alpha_lb": 4,
+        "alpha_lb": 52,
+        "alpha_lb_over_ell": 13.0,
+        "seconds": 0.2
+      }
+    ]
+  }
+]

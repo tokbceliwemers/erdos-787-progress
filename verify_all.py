@@ -471,6 +471,8 @@ MATHLIB_LEAN_MODULES = {
     "analytic/Erdos787Analytic/CoordinateFibers.lean": "Erdos787Analytic.CoordinateFibers",
     "analytic/Erdos787Analytic/ChangEntropyIncrement.lean": "Erdos787Analytic.ChangEntropyIncrement",
     "analytic/Erdos787Analytic/BernsteinChang.lean": "Erdos787Analytic.BernsteinChang",
+    "analytic/Erdos787Analytic/Sub570ChangGeneral.lean": "Erdos787Analytic.Sub570ChangGeneral",
+    "analytic/Erdos787Analytic/Sub571W1.lean": "Erdos787Analytic.Sub571W1",
     "analytic/Erdos787Analytic/OneThirteenthCumulative.lean": "Erdos787Analytic.OneThirteenthCumulative",
 }
 LEAN_MODULES = PURE_LEAN_MODULES + list(MATHLIB_LEAN_MODULES)
@@ -2639,6 +2641,18 @@ LEAN_AXIOM_PROBES = {
         "Erdos787Analytic.chiSq_add_one_le",
         "Erdos787Analytic.sum_norm_sq_half_le_log_add_chiSq_half",
         "Erdos787Analytic.sum_sq_quotient_eq_chiSq_add_one",
+    ],
+    "analytic/Erdos787Analytic/Sub570ChangGeneral.lean": [
+        "Erdos787Analytic.sum_norm_sq_fourierCoeff_measure_le_two_mul_log_general",
+        "Erdos787Analytic.card_mul_sq_le_two_mul_log_measure_general",
+        "Erdos787Analytic.sum_norm_sq_fourierCoeff_measure_le_two_mul_log_two_add_general",
+        "Erdos787Analytic.sum_norm_sq_fourierCoeff_measure_zmod_le_two_mul_log_general",
+    ],
+    "analytic/Erdos787Analytic/Sub571W1.lean": [
+        "Erdos787Analytic.W1Formalize.motzkin_straus_ordered",
+        "Erdos787Analytic.W1Formalize.w1_bound_target",
+        "Erdos787Analytic.W1Formalize.w1_bound",
+        "Erdos787Analytic.W1Formalize.w1_bound_of_alpha_le_real",
     ],
     "analytic/Erdos787Analytic/BernsteinChang.lean": [
         "Erdos787Analytic.exp_mul_le_cosh_add_sinh_mul",
