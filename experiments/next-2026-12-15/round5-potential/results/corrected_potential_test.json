@@ -1,0 +1,118 @@
+{
+ "rows": [
+  {
+   "label": "cex_family a=8",
+   "n": 88,
+   "k": 24,
+   "sum_c": 64,
+   "sumU": 724,
+   "max_excess_T_ge2": -3,
+   "argmax_T": 3,
+   "max_ratio_T_ge2": 0.2647058823529412,
+   "T_final": 151,
+   "bound_final": 1104
+  },
+  {
+   "label": "cex_family a=16",
+   "n": 304,
+   "k": 48,
+   "sum_c": 256,
+   "sumU": 4968,
+   "max_excess_T_ge2": -3,
+   "argmax_T": 3,
+   "max_ratio_T_ge2": 0.25757575757575757,
+   "T_final": 559,
+   "bound_final": 4512
+  },
+  {
+   "label": "cex_family a=20",
+   "n": 460,
+   "k": 60,
+   "sum_c": 400,
+   "sumU": 9370,
+   "max_excess_T_ge2": -3,
+   "argmax_T": 3,
+   "max_ratio_T_ge2": 0.25609756097560976,
+   "T_final": 859,
+   "bound_final": 7080
+  },
+  {
+   "label": "cex_family a=30",
+   "n": 990,
+   "k": 90,
+   "sum_c": 900,
+   "sumU": 30105,
+   "max_excess_T_ge2": -3,
+   "argmax_T": 3,
+   "max_ratio_T_ge2": 0.2540983606557377,
+   "T_final": 1889,
+   "bound_final": 16020
+  },
+  {
+   "label": "dyadic64,5",
+   "n": 225,
+   "k": 23,
+   "sum_c": 202,
+   "sumU": 322,
+   "max_excess_T_ge2": -2,
+   "argmax_T": 3,
+   "max_ratio_T_ge2": 0.5,
+   "T_final": 364,
+   "bound_final": 1012
+  },
+  {
+   "label": "dyadic40,3",
+   "n": 101,
+   "k": 15,
+   "sum_c": 86,
+   "sumU": 131,
+   "max_excess_T_ge2": -2,
+   "argmax_T": 3,
+   "max_ratio_T_ge2": 0.5,
+   "T_final": 148,
+   "bound_final": 420
+  },
+  {
+   "label": "dyadic24,5",
+   "n": 85,
+   "k": 13,
+   "sum_c": 72,
+   "sumU": 87,
+   "max_excess_T_ge2": -2,
+   "argmax_T": 3,
+   "max_ratio_T_ge2": 0.5,
+   "T_final": 134,
+   "bound_final": 312
+  },
+  {
+   "label": "interval200",
+   "n": 200,
+   "k": 101,
+   "sum_c": 99,
+   "sumU": 5049,
+   "max_excess_T_ge2": -2,
+   "argmax_T": 3,
+   "max_ratio_T_ge2": 0.5,
+   "T_final": 199,
+   "bound_final": 20200
+  },
+  {
+   "label": "hillU_R4",
+   "n": 225,
+   "k": 60,
+   "sum_c": 165,
+   "sumU": 4211,
+   "max_excess_T_ge2": -3,
+   "argmax_T": 3,
+   "max_ratio_T_ge2": 0.25,
+   "T_final": 341,
+   "bound_final": 7080
+  }
+ ],
+ "random200_max_T_excess_incl_i1": 0,
+ "random200_worst": [
+  0,
+  400,
+  0.5
+ ]
+}

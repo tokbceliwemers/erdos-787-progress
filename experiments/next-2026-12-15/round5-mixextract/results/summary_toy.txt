@@ -1,0 +1,79 @@
+--- b=10 L=32 mode=random n=9334 D_unif=16.52 W_lb=154172 heur_min_rho=23.46503999632144
+  natural_group1             cov=True K=4 r=10 U=9334 rho=23.46503999632144
+  natural_group2             cov=True K=4 r=5 U=108401 rho=None
+  natural_group4             cov=True K=4 r=3 U=157610 rho=None
+  natural_group8             cov=True K=4 r=2 U=189339 rho=None
+  orig_APs_only_invalid      cov=False K=4 r=0 U=9022 rho=None
+  greedy_AP_completion       cov=True K=38 r=0 U=187163 rho=None
+  greedy_mixed_eff           cov=True K=4 r=10 U=9334 rho=23.46503999632144
+  greedy_mixed_abs           cov=True K=7 r=10 U=134545 rho=None
+--- b=30 L=32 mode=random n=9948 D_unif=17.87 W_lb=177749 heur_min_rho=94.58135656752097
+  natural_group1             cov=True K=4 r=30 U=9948 rho=94.58135656752097
+  natural_group2             cov=True K=4 r=15 U=122739 rho=None
+  natural_group4             cov=True K=4 r=8 U=175388 rho=None
+  natural_group8             cov=True K=4 r=4 U=212271 rho=None
+  natural_group16            cov=True K=4 r=2 U=227524 rho=None
+  orig_APs_only_invalid      cov=False K=4 r=0 U=9022 rho=None
+  greedy_AP_completion       cov=True K=74 r=0 U=194700 rho=None
+  greedy_mixed_eff           cov=True K=4 r=30 U=9948 rho=94.58135656752097
+  greedy_mixed_abs           cov=True K=16 r=30 U=172777 rho=None
+--- b=60 L=32 mode=random n=10876 D_unif=19.36 W_lb=210582 heur_min_rho=258.0661564362255
+  natural_group1             cov=True K=4 r=60 U=10876 rho=258.0661564362255
+  natural_group2             cov=True K=4 r=30 U=119192 rho=None
+  natural_group4             cov=True K=4 r=15 U=176326 rho=None
+  natural_group8             cov=True K=4 r=8 U=206884 rho=None
+  natural_group16            cov=True K=4 r=4 U=224032 rho=None
+  orig_APs_only_invalid      cov=False K=4 r=0 U=9022 rho=None
+  greedy_AP_completion       cov=True K=120 r=0 U=198819 rho=None
+  greedy_mixed_eff           cov=True K=4 r=60 U=10876 rho=258.0661564362255
+  greedy_mixed_abs           cov=True K=42 r=56 U=188679 rho=None
+--- b=120 L=32 mode=random n=12722 D_unif=20.58 W_lb=261843 heur_min_rho=735.5192122567576
+  natural_group1             cov=True K=4 r=120 U=12722 rho=735.5192122567576
+  natural_group2             cov=True K=4 r=60 U=120360 rho=None
+  natural_group4             cov=True K=4 r=30 U=177966 rho=None
+  natural_group8             cov=True K=4 r=15 U=209508 rho=None
+  natural_group16            cov=True K=4 r=8 U=224459 rho=None
+  orig_APs_only_invalid      cov=False K=4 r=0 U=9022 rho=None
+  greedy_AP_completion       cov=False K=167 r=0 U=201295 rho=None
+  greedy_mixed_eff           cov=True K=4 r=120 U=12722 rho=735.5192122567576
+  greedy_mixed_abs           cov=True K=81 r=89 U=195426 rho=None
+--- b=240 L=32 mode=random n=16423 D_unif=19.01 W_lb=312249 heur_min_rho=2054.0647485707505
+  natural_group1             cov=True K=4 r=240 U=16423 rho=2054.0647485707505
+  natural_group2             cov=True K=4 r=120 U=124948 rho=None
+  natural_group4             cov=True K=4 r=60 U=179928 rho=None
+  natural_group8             cov=True K=4 r=30 U=210750 rho=None
+  natural_group16            cov=True K=4 r=15 U=225142 rho=None
+  orig_APs_only_invalid      cov=False K=4 r=0 U=9022 rho=None
+  greedy_AP_completion       cov=False K=167 r=0 U=201266 rho=None
+  greedy_mixed_eff           cov=True K=4 r=240 U=16423 rho=2054.0647485707505
+  greedy_mixed_abs           cov=True K=165 r=167 U=201670 rho=None
+--- b=120 L=8 mode=random n=9951 D_unif=17.88 W_lb=177923 heur_min_rho=806.8060449466176
+  natural_group1             cov=True K=4 r=120 U=9951 rho=806.8060449466176
+  natural_group2             cov=True K=4 r=60 U=118818 rho=None
+  natural_group4             cov=True K=4 r=30 U=177135 rho=None
+  natural_group8             cov=True K=4 r=15 U=209106 rho=None
+  natural_group16            cov=True K=4 r=8 U=224264 rho=None
+  orig_APs_only_invalid      cov=False K=4 r=0 U=9022 rho=None
+  greedy_AP_completion       cov=True K=71 r=0 U=194258 rho=None
+  greedy_mixed_eff           cov=True K=4 r=120 U=9951 rho=806.8060449466176
+  greedy_mixed_abs           cov=True K=59 r=12 U=192264 rho=None
+--- b=120 L=128 mode=random n=23813 D_unif=13.36 W_lb=318028 heur_min_rho=616.1453524796198
+  natural_group1             cov=True K=4 r=120 U=23813 rho=616.1453524796198
+  natural_group2             cov=True K=4 r=60 U=126493 rho=None
+  natural_group4             cov=True K=4 r=30 U=181251 rho=None
+  natural_group8             cov=True K=4 r=15 U=211101 rho=None
+  natural_group16            cov=True K=4 r=8 U=225232 rho=None
+  orig_APs_only_invalid      cov=False K=4 r=0 U=9022 rho=None
+  greedy_AP_completion       cov=False K=167 r=0 U=201526 rho=None
+  greedy_mixed_eff           cov=True K=4 r=120 U=23813 rho=616.1453524796198
+  greedy_mixed_abs           cov=True K=36 r=120 U=190594 rho=None
+--- b=120 L=32 mode=periodic n=12715 D_unif=17.10 W_lb=217371 heur_min_rho=735.924138287886
+  natural_group1             cov=True K=4 r=120 U=12715 rho=735.924138287886
+  natural_group2             cov=True K=4 r=60 U=126360 rho=None
+  natural_group4             cov=True K=4 r=30 U=183175 rho=None
+  natural_group8             cov=True K=4 r=15 U=211588 rho=None
+  natural_group16            cov=True K=4 r=8 U=224848 rho=None
+  orig_APs_only_invalid      cov=False K=4 r=0 U=9022 rho=None
+  greedy_AP_completion       cov=False K=167 r=0 U=201352 rho=None
+  greedy_mixed_eff           cov=True K=4 r=120 U=12715 rho=735.924138287886
+  greedy_mixed_abs           cov=True K=54 r=115 U=191993 rho=None
