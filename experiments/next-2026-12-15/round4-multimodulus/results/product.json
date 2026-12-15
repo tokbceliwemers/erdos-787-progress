@@ -1,0 +1,48 @@
+[
+  {
+    "case": "crossover_k4",
+    "N": 30000,
+    "primes": [
+      31,
+      37,
+      41,
+      43
+    ],
+    "n": 3081,
+    "A_cap": 6.0,
+    "budget": 128.375,
+    "S_product": 2022161,
+    "B_S_closed_form": 4074321.9999999995,
+    "B_S_over_2n": 661.2012333657902,
+    "min_Bs_over_budget": 26685.74193548387,
+    "B_at_pairwise_products_over_2n": {
+      "31x37": 4.48059131154272,
+      "31x41": 4.683033316811165,
+      "31x43": 4.80017131838948,
+      "37x41": 4.900843346968694,
+      "37x43": 4.925033930921479,
+      "41x43": 4.976190962742943
+    },
+    "note": "pairwise products p_i p_j ~1200-1771 exceed budget 128 here (toy crossover); B_S closed form uses S>N singleton residues"
+  },
+  {
+    "case": "fixed_density_k4",
+    "N": 2000000,
+    "primes": [
+      401,
+      409,
+      419,
+      421
+    ],
+    "n": 19333,
+    "A_cap": 2.154434690031884,
+    "budget": 2243.3959230058963,
+    "S_product": 28931023591,
+    "B_S_closed_form": 57864047182.0,
+    "B_S_over_2n": 1496509.780737599,
+    "min_Bs_over_budget": 68523.81018111008,
+    "argmin_s": 401,
+    "min_Bs_over_2n": 1.7721980598228437,
+    "note": "S >> N, closed form exact for singleton residues mod S"
+  }
+]

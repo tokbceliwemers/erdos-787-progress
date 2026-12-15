@@ -1,0 +1,11 @@
+# Erdős #787 experiment record
+
+- **ID / date / investigator / track:** 2026-12-15-round4-multimodulus-01 / 2026-12-15 / R4-A subagent / `experiments/next-2026-12-15/round4-multimodulus/`
+- **Exact claim, quantifiers and hypotheses:** Recheck of ML3-EXTRACT §5 family (k=⌈A^{2/5}⌉ distinct primes p_i∈[X0,2X0], X0=⌈kA^6⌉, F=∪{x∈[1,N]:x≡1 mod p_i}, A=C·log(2N)^3, t_R=⌈4log2(2A)⌉): (i) span≥N−2(A+1)^{t_R}, (ii) maxgap≤(A+1)^{t_R}, (iii) N4^{−t_R}≤n≤N2^{−t_R}, (iv) W(F)≤N/(8A²), (v) D_low(F)>D0 for every fixed D0 (large N), yet B_s(F,A)≥2n and B^comb_s(F,A)≥2n for all 2≤s≤n/(4A). Plus union-W formula: disjoint partition C_a, W(F)≤(ΣW(C_a)^{1/3})³ (general), and for interleaved APs W(F)=Θ((ΣW_i^{1/3})³)=Θ(k²n) via cross inner products O(1/N).
+- **Method and reason for testing:** Independent line-by-line recheck of ML3-EXTRACT §5.2–5.6; component self-energy/cross-energy expansion (ordered pair convolutions, max/mass bounds via CRT); exact-rational W brackets via copied capacity.py for interleaved vs far-apart unions.
+- **Reproduce:** MULTIMODULUS.md §§1–2 (paper). Numerics: `python scripts/run_union_w.py`, `python scripts/run_mixed_big.py` from this folder (Python 3.11.9, NumPy 2.4.6, SciPy 1.16.3). No Lean. Quoted input: PNT only.
+- **Verdict:** §5 conditions (i)–(v) and B_s/B^comb lower bounds verified (minor constant-factor slip in §5.2 overlap exponent noted, non-load-bearing; §5.4 constant crude, reproved cleanly in §2.3). Union-W: general formula is an upper bound, exact up to absolute constants for interleaved APs (cross negligible), strict for far-apart intervals (numerics: far 3×40 bound ≈1863 vs true W≈302).
+- **Evidence:** MULTIMODULUS.md §§1–2; results/union_w.json, results/mixed_big.json, results/summary.md. SHA-256: SHA256SUMS.txt.
+- **What failed, and why:** Prompt far-apart identity W_union=k³w as equality fails when cross sumsets are short intervals (far blocks): cross inner products Θ(1/L) dominate. Interleaving (CRT spread over Θ(N) sums) is essential for negligibility.
+- **Retention:** MULTIMODULUS.md is the unique proof record; scripts/results are supporting scaling evidence (Toy A_cap).
+- **Next experiment or stopping reason:** Simultaneous capacity for this family (record -02); do not repeat single-modulus/product/summed-B_s routes (refuted, records -02/-03).

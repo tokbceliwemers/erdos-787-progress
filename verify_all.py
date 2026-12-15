@@ -473,6 +473,7 @@ MATHLIB_LEAN_MODULES = {
     "analytic/Erdos787Analytic/BernsteinChang.lean": "Erdos787Analytic.BernsteinChang",
     "analytic/Erdos787Analytic/Sub570ChangGeneral.lean": "Erdos787Analytic.Sub570ChangGeneral",
     "analytic/Erdos787Analytic/Sub571W1.lean": "Erdos787Analytic.Sub571W1",
+    "analytic/Erdos787Analytic/Sub572W2W3.lean": "Erdos787Analytic.Sub572W2W3",
     "analytic/Erdos787Analytic/OneThirteenthCumulative.lean": "Erdos787Analytic.OneThirteenthCumulative",
 }
 LEAN_MODULES = PURE_LEAN_MODULES + list(MATHLIB_LEAN_MODULES)
@@ -2647,6 +2648,12 @@ LEAN_AXIOM_PROBES = {
         "Erdos787Analytic.card_mul_sq_le_two_mul_log_measure_general",
         "Erdos787Analytic.sum_norm_sq_fourierCoeff_measure_le_two_mul_log_two_add_general",
         "Erdos787Analytic.sum_norm_sq_fourierCoeff_measure_zmod_le_two_mul_log_general",
+    ],
+    "analytic/Erdos787Analytic/Sub572W2W3.lean": [
+        "Erdos787Analytic.W2W3Formalize.capacityW_le_of_alphaMid_le",
+        "Erdos787Analytic.W2W3Formalize.capacityW_le_four_mul",
+        "Erdos787Analytic.W2W3Formalize.card_le_capacityW_le_card_sumFinset",
+        "Erdos787Analytic.W2W3Formalize.w3_certificate",
     ],
     "analytic/Erdos787Analytic/Sub571W1.lean": [
         "Erdos787Analytic.W1Formalize.motzkin_straus_ordered",

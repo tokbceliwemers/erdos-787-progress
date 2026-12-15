@@ -1,0 +1,468 @@
+{
+  "N": 120000,
+  "primes": [
+    997,
+    1009,
+    1013,
+    1019
+  ],
+  "n_F": 474,
+  "cases": [
+    {
+      "label": "X_random_2n",
+      "m": 948,
+      "m_over_n": 2.0,
+      "by_A": [
+        {
+          "A_cap": 4,
+          "B_thresholds": [
+            16.71,
+            16.71,
+            16.7,
+            16.7
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 943,
+          "dbar_pool_exact": 1.7179215270413575,
+          "maxdeg_pool_exact": 7,
+          "turan_lb_alpha": 346.95630120952006,
+          "greedy_alpha_lb": 564,
+          "proof_pool_condition": true
+        },
+        {
+          "A_cap": 6,
+          "B_thresholds": [
+            25.07,
+            25.06,
+            25.06,
+            25.05
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 943,
+          "dbar_pool_exact": 1.7179215270413575,
+          "maxdeg_pool_exact": 7,
+          "turan_lb_alpha": 346.95630120952006,
+          "greedy_alpha_lb": 564,
+          "proof_pool_condition": true
+        },
+        {
+          "A_cap": 10,
+          "B_thresholds": [
+            41.78,
+            41.77,
+            41.76,
+            41.76
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 943,
+          "dbar_pool_exact": 1.7179215270413575,
+          "maxdeg_pool_exact": 7,
+          "turan_lb_alpha": 346.95630120952006,
+          "greedy_alpha_lb": 564,
+          "proof_pool_condition": false
+        },
+        {
+          "A_cap": 20,
+          "B_thresholds": [
+            83.56,
+            83.53,
+            83.52,
+            83.51
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 943,
+          "dbar_pool_exact": 1.7179215270413575,
+          "maxdeg_pool_exact": 7,
+          "turan_lb_alpha": 346.95630120952006,
+          "greedy_alpha_lb": 564,
+          "proof_pool_condition": false
+        }
+      ]
+    },
+    {
+      "label": "X_interval_2n",
+      "m": 948,
+      "m_over_n": 2.0,
+      "by_A": [
+        {
+          "A_cap": 4,
+          "B_thresholds": [
+            16.71,
+            16.71,
+            16.7,
+            16.7
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 947,
+          "dbar_pool_exact": 0.0,
+          "maxdeg_pool_exact": 0,
+          "turan_lb_alpha": 947.0,
+          "greedy_alpha_lb": 947,
+          "proof_pool_condition": true
+        },
+        {
+          "A_cap": 6,
+          "B_thresholds": [
+            25.07,
+            25.06,
+            25.06,
+            25.05
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 947,
+          "dbar_pool_exact": 0.0,
+          "maxdeg_pool_exact": 0,
+          "turan_lb_alpha": 947.0,
+          "greedy_alpha_lb": 947,
+          "proof_pool_condition": true
+        },
+        {
+          "A_cap": 10,
+          "B_thresholds": [
+            41.78,
+            41.77,
+            41.76,
+            41.76
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 947,
+          "dbar_pool_exact": 0.0,
+          "maxdeg_pool_exact": 0,
+          "turan_lb_alpha": 947.0,
+          "greedy_alpha_lb": 947,
+          "proof_pool_condition": false
+        },
+        {
+          "A_cap": 20,
+          "B_thresholds": [
+            83.56,
+            83.53,
+            83.52,
+            83.51
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 947,
+          "dbar_pool_exact": 0.0,
+          "maxdeg_pool_exact": 0,
+          "turan_lb_alpha": 947.0,
+          "greedy_alpha_lb": 947,
+          "proof_pool_condition": false
+        }
+      ]
+    },
+    {
+      "label": "X_concentrated_mod_p1_pairs",
+      "m": 968,
+      "m_over_n": 2.042194092827004,
+      "by_A": [
+        {
+          "A_cap": 4,
+          "B_thresholds": [
+            16.71,
+            16.71,
+            16.7,
+            16.7
+          ],
+          "case": "heavy",
+          "heavy_index": 0,
+          "heavy_prime": 997,
+          "heavy_class_mod2p": 2,
+          "heavy_count": 61,
+          "pool_size": 61,
+          "dbar_pool_exact": 0.0,
+          "maxdeg_pool_exact": 0,
+          "turan_lb_alpha": 61.0,
+          "greedy_alpha_lb": 61,
+          "proof_pool_condition": null
+        },
+        {
+          "A_cap": 6,
+          "B_thresholds": [
+            25.07,
+            25.06,
+            25.06,
+            25.05
+          ],
+          "case": "heavy",
+          "heavy_index": 0,
+          "heavy_prime": 997,
+          "heavy_class_mod2p": 2,
+          "heavy_count": 61,
+          "pool_size": 61,
+          "dbar_pool_exact": 0.0,
+          "maxdeg_pool_exact": 0,
+          "turan_lb_alpha": 61.0,
+          "greedy_alpha_lb": 61,
+          "proof_pool_condition": null
+        },
+        {
+          "A_cap": 10,
+          "B_thresholds": [
+            41.78,
+            41.77,
+            41.76,
+            41.76
+          ],
+          "case": "heavy",
+          "heavy_index": 0,
+          "heavy_prime": 997,
+          "heavy_class_mod2p": 2,
+          "heavy_count": 61,
+          "pool_size": 61,
+          "dbar_pool_exact": 0.0,
+          "maxdeg_pool_exact": 0,
+          "turan_lb_alpha": 61.0,
+          "greedy_alpha_lb": 61,
+          "proof_pool_condition": null
+        },
+        {
+          "A_cap": 20,
+          "B_thresholds": [
+            83.56,
+            83.53,
+            83.52,
+            83.51
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 966,
+          "dbar_pool_exact": 61.45134575569358,
+          "maxdeg_pool_exact": 64,
+          "turan_lb_alpha": 15.4680413738231,
+          "greedy_alpha_lb": 256,
+          "proof_pool_condition": false
+        }
+      ],
+      "pairs_used_first": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          1993
+        ]
+      ]
+    },
+    {
+      "label": "X_F_union_Fplus1",
+      "m": 946,
+      "m_over_n": 1.9957805907172996,
+      "by_A": [
+        {
+          "A_cap": 4,
+          "B_thresholds": [
+            16.71,
+            16.71,
+            16.7,
+            16.7
+          ],
+          "case": "heavy",
+          "heavy_index": 0,
+          "heavy_prime": 997,
+          "heavy_class_mod2p": 2,
+          "heavy_count": 61,
+          "pool_size": 61,
+          "dbar_pool_exact": 0.0,
+          "maxdeg_pool_exact": 0,
+          "turan_lb_alpha": 61.0,
+          "greedy_alpha_lb": 61,
+          "proof_pool_condition": null
+        },
+        {
+          "A_cap": 6,
+          "B_thresholds": [
+            25.07,
+            25.06,
+            25.06,
+            25.05
+          ],
+          "case": "heavy",
+          "heavy_index": 0,
+          "heavy_prime": 997,
+          "heavy_class_mod2p": 2,
+          "heavy_count": 61,
+          "pool_size": 61,
+          "dbar_pool_exact": 0.0,
+          "maxdeg_pool_exact": 0,
+          "turan_lb_alpha": 61.0,
+          "greedy_alpha_lb": 61,
+          "proof_pool_condition": null
+        },
+        {
+          "A_cap": 10,
+          "B_thresholds": [
+            41.78,
+            41.77,
+            41.76,
+            41.76
+          ],
+          "case": "heavy",
+          "heavy_index": 0,
+          "heavy_prime": 997,
+          "heavy_class_mod2p": 2,
+          "heavy_count": 61,
+          "pool_size": 61,
+          "dbar_pool_exact": 0.0,
+          "maxdeg_pool_exact": 0,
+          "turan_lb_alpha": 61.0,
+          "greedy_alpha_lb": 61,
+          "proof_pool_condition": null
+        },
+        {
+          "A_cap": 20,
+          "B_thresholds": [
+            83.56,
+            83.53,
+            83.52,
+            83.51
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 472,
+          "dbar_pool_exact": 0.597457627118644,
+          "maxdeg_pool_exact": 4,
+          "turan_lb_alpha": 295.46949602122015,
+          "greedy_alpha_lb": 372,
+          "proof_pool_condition": false
+        }
+      ]
+    },
+    {
+      "label": "X_interval_20000",
+      "m": 20000,
+      "m_over_n": 42.19409282700422,
+      "by_A": [
+        {
+          "A_cap": 4,
+          "B_thresholds": [
+            16.71,
+            16.71,
+            16.7,
+            16.7
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 19922,
+          "dbar_pool_exact": 39.50587290432687,
+          "maxdeg_pool_exact": 41,
+          "turan_lb_alpha": 491.8299143202001,
+          "greedy_alpha_lb": 2528,
+          "proof_pool_condition": true
+        },
+        {
+          "A_cap": 6,
+          "B_thresholds": [
+            25.07,
+            25.06,
+            25.06,
+            25.05
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 19922,
+          "dbar_pool_exact": 39.50587290432687,
+          "maxdeg_pool_exact": 41,
+          "turan_lb_alpha": 491.8299143202001,
+          "greedy_alpha_lb": 2528,
+          "proof_pool_condition": true
+        },
+        {
+          "A_cap": 10,
+          "B_thresholds": [
+            41.78,
+            41.77,
+            41.76,
+            41.76
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 19922,
+          "dbar_pool_exact": 39.50587290432687,
+          "maxdeg_pool_exact": 41,
+          "turan_lb_alpha": 491.8299143202001,
+          "greedy_alpha_lb": 2528,
+          "proof_pool_condition": true
+        },
+        {
+          "A_cap": 20,
+          "B_thresholds": [
+            83.56,
+            83.53,
+            83.52,
+            83.51
+          ],
+          "case": "spread",
+          "heavy_index": null,
+          "heavy_prime": null,
+          "heavy_class_mod2p": null,
+          "heavy_count": null,
+          "pool_size": 19922,
+          "dbar_pool_exact": 39.50587290432687,
+          "maxdeg_pool_exact": 41,
+          "turan_lb_alpha": 491.8299143202001,
+          "greedy_alpha_lb": 2528,
+          "proof_pool_condition": true
+        }
+      ]
+    }
+  ],
+  "heavy_zero_edge_via_p1_check": {
+    "prime": 997,
+    "class": 0,
+    "pool_size": 60,
+    "edges_via_p1_inside_pool": 0,
+    "note": "midpoints in pool are = class mod p != 1, so 0 by residue; verified by enumeration"
+  }
+}

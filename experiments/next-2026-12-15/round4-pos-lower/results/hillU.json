@@ -1,0 +1,8 @@
+{
+ "label": "hillU dyadic64,5 seed, 70s, objective sumU/k^2 only (NOT alpha minimisation)",
+ "ratio": 1.1697222222222223,
+ "k": 60,
+ "sumU": 4211,
+ "maxU": 140,
+ "n": 225
+}

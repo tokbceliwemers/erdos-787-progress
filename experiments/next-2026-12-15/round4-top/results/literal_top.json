@@ -1,0 +1,89 @@
+{
+  "family": "m_i=2 for all i (s=d), |T|=2^s, A=|T|",
+  "rows": [
+    {
+      "s": 2,
+      "ms": [
+        2,
+        2
+      ],
+      "|T|": 4,
+      "A_set_|T|": 4,
+      "|Top|_our_def": 1,
+      "|Mid|": 9,
+      "Y_empty": {
+        "status": "OPTIMAL",
+        "alpha": 4,
+        "U_size": 4,
+        "U_verified": true
+      },
+      "Y_full": {
+        "status": "OPTIMAL",
+        "alpha": 1,
+        "U_size": 1,
+        "U_verified": true
+      },
+      "rhs_count_c=0.01_ln": 0.055451774444795626,
+      "rhs_count_c=1_ln": 5.545177444479562
+    },
+    {
+      "s": 3,
+      "ms": [
+        2,
+        2,
+        2
+      ],
+      "|T|": 8,
+      "A_set_|T|": 8,
+      "|Top|_our_def": 1,
+      "|Mid|": 27,
+      "Y_empty": {
+        "status": "OPTIMAL",
+        "alpha": 8,
+        "U_size": 8,
+        "U_verified": true
+      },
+      "Y_full": {
+        "status": "OPTIMAL",
+        "alpha": 1,
+        "U_size": 1,
+        "U_verified": true
+      },
+      "rhs_count_c=0.01_ln": 0.16635532333438685,
+      "rhs_count_c=1_ln": 16.635532333438686
+    },
+    {
+      "s": 4,
+      "ms": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "|T|": 16,
+      "A_set_|T|": 16,
+      "|Top|_our_def": 1,
+      "|Mid|": 81,
+      "Y_empty": {
+        "status": "OPTIMAL",
+        "alpha": 16,
+        "U_size": 16,
+        "U_verified": true
+      },
+      "Y_full": {
+        "status": "OPTIMAL",
+        "alpha": 1,
+        "U_size": 1,
+        "U_verified": true
+      },
+      "rhs_count_c=0.01_ln": 0.443614195558365,
+      "rhs_count_c=1_ln": 44.3614195558365
+    }
+  ],
+  "density_cap_min_s": {
+    "1.0": 2,
+    "0.1": 15,
+    "0.01": 145,
+    "0.001": 1443
+  }
+}
