@@ -1,0 +1,95 @@
+# Next-round status — Erdős #787, 15 December 2026 (Rounds 1–2)
+
+Two rounds of parallel research (10 + 5 tracks) on top of the overnight
+capacity program. Frozen 1/13 releases untouched; nothing published.
+New Lean result: general-p Chang Theorem A formalized (`round2-chang-formalize/`).
+Everything else is paper proofs / labelled numerics. **No unrestricted bound
+improved; the main problem (asymptotic order of g) remains open.**
+
+## Strongest new results
+
+1. **Theorem A (general-p Chang), proved on paper and in Lean.**
+   For arbitrary probability p on ℤ_M, every dissociated σ satisfies
+   Σ_{γ∈σ}|p̂(γ)|² ≤ 2·log(MP₂), hence dimension ≤ C_Ch·ρ^{-2}log(2+MP₂)
+   with **C_Ch = 2** (Track 1; Bernstein + Jensen + L² Cauchy transfer).
+   Atom-mixture counterexample kills |S_τ| control but not the dissociated
+   bound (worst ratio 1/(2ln 2) ≈ 0.72). Formalized zero-sorry in
+   `round2-chang-formalize/ChangGeneral.lean` (standard axioms only);
+   integration into the canonical tree is the remaining step.
+2. **Low-D retention closed modulo W1–W3 + Theorem A** (Track 4):
+   D_low ≤ D₀ + dense-hull hypothesis ⇒ W(F_t) ≥ 5N/16 > N/(8A²) at t_R,
+   c₀=5/8 unchanged; losses Λ = L^d·Σ(2^dA)^k with d ≤ 128D₀²Δ.
+   Dense-hull hypothesis does not follow from cheap steps (AP counterexample) —
+   explicit hypothesis, weakened to Δ=o(λ/log λ).
+3. **Lemma M refuted** (overnight Phase 1, confirmed Track 3 post-mortem);
+   successor **ML3-min** isolated: retention for D_low>D₀ chains.
+   Track 3's M′_cap dichotomy: proved for pure families; conditional
+   theorem ML2+M′_cap+W1–W3 ⇒ T=O(log log N) for [N]-prefixes.
+4. **New Cap-PR residue lemma** (R2-C): |X| ≤ Σ_ρ 2·min(N/(2s)+1, A(Y_ρ+1))
+   excludes periodic/AP families reaching the gap regime, unconditionally.
+5. **H_gap impossibility** (Track 2): block+homogeneous-backbone chains with
+   a long block-free gap obey q_i ≥ 1/(32A), T ≤ 3log₂λ+O(1), T/t_R ≤ 1/4
+   (modulo quoted §C lemma). Sidon/mesoscopic/AP routes to D*≈A³ closed
+   except top-heavy GAP_d candidate G1′′ (α bound heuristic only).
+6. **Transfer barrier** (Track 9): 14/13 is forced by the transfer shape
+   given Config threshold exponent 13; all transfer losses constant-level.
+   **E=13 intrinsic to frozen architecture** (R2-B): d₀=9216k² forced solely
+   by gram-pivot (1/√d sharp); Row reroute via increment569 gives k⁶H⁶ fresh
+   (E unchanged, C2/G2k saturate). Named next problem: collective pivot lemma.
+7. **Exact computation** (Tracks 7 + R2-E): unrestricted g thresholds
+   reproduced to n=64 (3@8, 4@14, 5@22, 6@32, 7@44, 8@60, 9@78, 10@98);
+   SYM/POS optima are interval core+shell+endpoint, low-D (1.57–1.92),
+   anti-Sidon; POS128 staircase M ≈ 2.87+n/6 (best-found, optimality
+   inconclusive — all CEGIS k−1 decisions timeout). No host below g(n);
+   chains from extremal hosts no better than intervals.
+
+## What remains open (smallest inputs)
+
+- **ML3-extract′** (= ML4 in whole-set residue form): W≤thr ∧ D_low>D₀ ∧
+  metric conditions ⇒ ∃s ≤ n/(4A) with B_s(F,A) < 2n. Equivalent to
+  retention modulo low-D theorem. Cap-PR is the first step; combined-class
+  strengthening needed (two-AP shape borderline).
+- **Intermediate-D\* realizability** outside H_gap: G1′′ top-heavy GAP_d
+  (D≈A³, W≈N/A⁵ candidate; α upper bound missing — Sidon union bound gives
+  only λ^{5.1} ≫ A), ℓ≪A extractions, G3 D* vs D_unif for arbitrary layers.
+- **Collective pivot lemma** with weakened Z-target (collision margin
+  tolerates log(1/Z) ~ 2Lk²): the only identified route to E<13.
+- **Theorem A integration**: move ChangGeneral.lean into the canonical tree
+  as a registered module; then low-D retention becomes Lean-formalizable
+  (W1–W3 formalization is the next chunk).
+- **Literature corrections E1–E8** (Track 10) pending application to the
+  frozen candidate paper by decision of the author (candidate untouched):
+  Beker now IMRN 2026(20) rnag235; "+o(1)" sign error in inherited text;
+  Sanders log₃ base; Ruzsa precise form ∀c>√(8log2); **no primary source
+  states an exp(Θ(√log n)) lower conjecture** — square-root scale is this
+  project's hypothesis, not literature.
+
+## Verdicts by track
+
+| Track | Verdict | Key file |
+|---|---|---|
+| 1 Chang | Bound TRUE, C_Ch=2 (paper) | track1-chang/CHANG.md |
+| R2-A Chang formalize | **Lean-proved, zero sorry** | round2-chang-formalize/ChangGeneral.lean |
+| 2 Intermediate-D | No refutation; H_gap impossibility (mod RB) | track2-intermediate-D/INTERMEDIATE-D.md |
+| R2-D Mesoscopic | G1/G2/G3 closed except G1′′ open | round2-mesoscopic/MESOSCOPIC.md |
+| 3 Lemma M successor | M′_cap open; ML3-min ≡ retention | track3-lemmaM-successor/LEMMA-M2.md |
+| R2-C ML3 | Cap-PR proved; exact gap ML3-extract′ | round2-ml3/ML3.md |
+| 4 Low-D close | Closed modulo W1–W3 + Theorem A | track4-lowD-close/LOWD-CLOSE.md |
+| 5 Upper constructions | None earned; barriers T1/T2/T3 proved | track5-upper/UPPER.md |
+| R2-B Threshold | E=13 intrinsic; Row k⁶ reroute (E unchanged) | round2-threshold/THRESHOLD.md |
+| 6 Conditional implication | Blocked at extraction E3 (EXT false in general) | track6-conditional-implication/IMPLICATION.md |
+| 7 Computational | Exact g to n=24 (SYM); POS64 inconclusive | track7-computational/COMPUTATIONAL.md |
+| R2-E Larger-n | Exact thresholds to n=64; POS staircase; no sub-g host | round2-computational/COMPUTATIONAL2.md |
+| 8 Beker audit | 181 not the loss; s=13 intrinsic; Eq.(3) unformalized bulk | track8-beker-audit/BEKER-AUDIT.md |
+| 9 Transfer | 14/13 forced by shape given E=13 | track9-transfer/TRANSFER.md |
+| 10 Literature | Primary-verified; E1–E8 corrections; no successor bounds | track10-literature/LITERATURE.md |
+
+## Recommended next directions (ranked)
+
+1. Integrate ChangGeneral into canonical tree (registered module) — unblocks
+   formal low-D retention once W1–W3 are formalized.
+2. ML3-extract′: combined-residue-class strengthening of Cap-PR.
+3. Collective pivot lemma (weakened Z-target) — only identified E<13 route.
+4. G1′′ α upper bound or impossibility (multiscale tile proof).
+5. Larger-n computation only with new solver ideas (CEGIS at k−1 timed out
+   uniformly; POS staircase theory check via Track 5 barriers).

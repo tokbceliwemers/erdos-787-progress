@@ -1,0 +1,466 @@
+{
+ "degree_checks": [
+  {
+   "trial": 0,
+   "rho": 0,
+   "r2": 0,
+   "maxdeg": 8,
+   "Y_rho": 20,
+   "class_size": 9,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 0,
+   "r2": 8,
+   "maxdeg": 4,
+   "Y_rho": 20,
+   "class_size": 5,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 1,
+   "r2": 1,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 10,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 1,
+   "r2": 9,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 8,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 2,
+   "r2": 2,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 10,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 2,
+   "r2": 10,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 9,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 3,
+   "r2": 3,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 5,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 3,
+   "r2": 11,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 6,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 4,
+   "r2": 4,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 6,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 4,
+   "r2": 12,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 7,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 5,
+   "r2": 5,
+   "maxdeg": 0,
+   "Y_rho": 2,
+   "class_size": 7,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 5,
+   "r2": 13,
+   "maxdeg": 0,
+   "Y_rho": 2,
+   "class_size": 6,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 6,
+   "r2": 6,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 10,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 6,
+   "r2": 14,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 10,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 7,
+   "r2": 7,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 5,
+   "ok": true
+  },
+  {
+   "trial": 0,
+   "rho": 7,
+   "r2": 15,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 7,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 0,
+   "r2": 0,
+   "maxdeg": 4,
+   "Y_rho": 20,
+   "class_size": 5,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 0,
+   "r2": 8,
+   "maxdeg": 4,
+   "Y_rho": 20,
+   "class_size": 5,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 1,
+   "r2": 1,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 6,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 1,
+   "r2": 9,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 10,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 2,
+   "r2": 2,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 11,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 2,
+   "r2": 10,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 6,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 3,
+   "r2": 3,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 10,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 3,
+   "r2": 11,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 7,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 4,
+   "r2": 4,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 9,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 4,
+   "r2": 12,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 7,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 5,
+   "r2": 5,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 9,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 5,
+   "r2": 13,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 10,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 6,
+   "r2": 6,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 5,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 6,
+   "r2": 14,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 6,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 7,
+   "r2": 7,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 8,
+   "ok": true
+  },
+  {
+   "trial": 1,
+   "rho": 7,
+   "r2": 15,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 6,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 0,
+   "r2": 0,
+   "maxdeg": 2,
+   "Y_rho": 20,
+   "class_size": 4,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 0,
+   "r2": 8,
+   "maxdeg": 7,
+   "Y_rho": 20,
+   "class_size": 8,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 1,
+   "r2": 1,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 6,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 1,
+   "r2": 9,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 10,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 2,
+   "r2": 2,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 7,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 2,
+   "r2": 10,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 6,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 3,
+   "r2": 3,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 6,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 3,
+   "r2": 11,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 8,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 4,
+   "r2": 4,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 7,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 4,
+   "r2": 12,
+   "maxdeg": 0,
+   "Y_rho": 1,
+   "class_size": 10,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 5,
+   "r2": 5,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 7,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 5,
+   "r2": 13,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 9,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 6,
+   "r2": 6,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 9,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 6,
+   "r2": 14,
+   "maxdeg": 0,
+   "Y_rho": 0,
+   "class_size": 7,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 7,
+   "r2": 7,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 8,
+   "ok": true
+  },
+  {
+   "trial": 2,
+   "rho": 7,
+   "r2": 15,
+   "maxdeg": 1,
+   "Y_rho": 1,
+   "class_size": 8,
+   "ok": true
+  }
+ ],
+ "capacity_checks": [
+  {
+   "trial": 0,
+   "nX": 120,
+   "nY": 26,
+   "alpha_exact": 57,
+   "capclass": 15,
+   "bound_B": 240,
+   "holds": true
+  },
+  {
+   "trial": 1,
+   "nX": 120,
+   "nY": 26,
+   "alpha_exact": 55,
+   "capclass": 15,
+   "bound_B": 240,
+   "holds": true
+  },
+  {
+   "trial": 2,
+   "nX": 120,
+   "nY": 24,
+   "alpha_exact": 59,
+   "capclass": 15,
+   "bound_B": 240,
+   "holds": true
+  }
+ ],
+ "all_degree_ok": true
+}

@@ -1,0 +1,73 @@
+{
+  "x_top": 0.23196095298653444,
+  "rows": [
+    {
+      "lambda": 160,
+      "A": 4096000,
+      "t_R": 92,
+      "log10N": 69.49,
+      "log10_n_tR_min": 14.1,
+      "log10_n_tR_max": 41.79,
+      "log10_A^3": 19.84,
+      "log10_Gmax=A^tR": 608.34,
+      "log10_k_min(nmin/A)": 7.49,
+      "d_energy(3/2)^d=A^2": 75.1,
+      "d_top(I=ln2)": 65.64,
+      "exp_DY_4^d_top (log10)": 39.52,
+      "exp_DY_5^d_energy (log10)": 52.49,
+      "s_needed_regime2_A^9/Bmin_log10": 45.41,
+      "Bmin_over_A6_log10": -25.58
+    },
+    {
+      "lambda": 320,
+      "A": 32768000,
+      "t_R": 104,
+      "log10N": 138.97,
+      "log10_n_tR_min": 76.36,
+      "log10_n_tR_max": 107.67,
+      "log10_A^3": 22.55,
+      "log10_Gmax=A^tR": 781.61,
+      "log10_k_min(nmin/A)": 68.84,
+      "d_energy(3/2)^d=A^2": 85.36,
+      "d_top(I=ln2)": 74.6,
+      "exp_DY_4^d_top (log10)": 44.92,
+      "exp_DY_5^d_energy (log10)": 59.66,
+      "s_needed_regime2_A^9/Bmin_log10": -8.72,
+      "Bmin_over_A6_log10": 31.27
+    },
+    {
+      "lambda": 1280,
+      "A": 2097152000,
+      "t_R": 128,
+      "log10N": 555.9,
+      "log10_n_tR_min": 478.83,
+      "log10_n_tR_max": 517.37,
+      "log10_A^3": 27.96,
+      "log10_Gmax=A^tR": 1193.17,
+      "log10_k_min(nmin/A)": 469.51,
+      "d_energy(3/2)^d=A^2": 105.87,
+      "d_top(I=ln2)": 92.53,
+      "exp_DY_4^d_top (log10)": 55.71,
+      "exp_DY_5^d_energy (log10)": 74.0,
+      "s_needed_regime2_A^9/Bmin_log10": -394.94,
+      "Bmin_over_A6_log10": 422.9
+    },
+    {
+      "lambda": 5120,
+      "A": 134217728000,
+      "t_R": 152,
+      "log10N": 2223.59,
+      "log10_n_tR_min": 2132.07,
+      "log10_n_tR_max": 2177.83,
+      "log10_A^3": 33.38,
+      "log10_Gmax=A^tR": 1691.43,
+      "log10_k_min(nmin/A)": 2120.95,
+      "d_energy(3/2)^d=A^2": 126.39,
+      "d_top(I=ln2)": 110.46,
+      "exp_DY_4^d_top (log10)": 66.5,
+      "exp_DY_5^d_energy (log10)": 88.34,
+      "s_needed_regime2_A^9/Bmin_log10": -2031.92,
+      "Bmin_over_A6_log10": 2065.31
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Erdős #787 experiment record
+
+- **ID / date / investigator / track:** `2026-12-15-track5upper-product-01` / 2026-12-15 / Track 5 subagent / adversarial upper-bound constructions (`track5-upper`, Attack A).
+- **Exact claim, quantifiers and hypotheses:** For carry-free product hosts `A={Σ_j x_jB^{j-1}:x_j∈A_j}`, `A_j⊆ℕ` finite, `B>2max_jmax A_j`, with at least two nontrivial factors (`|A_j|≥2`): `k(A)≥n/m≥√n` where `n=|A|`, `m=min_{|A_j|≥2}|A_j|`; hence `log n/log²(2k(A))→0`. Host milestone (not chain): no product host in this class achieves `log|A|/log²(2k)→∞`. Carry-coupled bases (`B≤2max`) and non-product subsets excluded.
+- **Method and reason for testing:** Diagonal slice `{x:x_{j_0}=a*}`, `a*=max A_{j_0}`, `2a*∉A_{j_0}` — independent in product. Distinct from CON-09 (product *target* sets in chains; slice there was for `Y`, here for the host, using distinct-pair diagonal `2a`). Small exact numerics by CP-SAT.
+- **Reproduce:** workdir `experiments/next-2026-12-15/track5-upper/`; Python 3.11.9, OR-Tools 9.15.6755; `python scripts\explore.py` (product section; cyclic seed 20261215 irrelevant here); output `results/explore.txt`. Runtime <2 min for product section.
+- **Verdict:** proved on paper (Theorem T1, `UPPER.md` §2); numerics exact at tested sizes (CP-SAT OPTIMAL).
+- **Evidence:** proof in `UPPER.md` §2; script `scripts/explore.py` SHA-256 `c66545d19824cfeee5125f79259906b5ae51a4b87672af330d08a85d02f8403d`; output `results/explore.txt` SHA-256 `8ed4781174c9abca4553112d9a051eb3d30e65df27f0d6e0531ab6e20f9b4c33` (intervals `m=4,6,8`: `n=16,36,64`, exact `k=12,24,40`; `{1,2,4,8}×{1,3,5,7,9}`: `n=20,k=20` edgeless). Independent check: CP-SAT optimality status printed OPTIMAL; slice bound re-derived in proof.
+- **What failed, and why:** product-host upper-bound construction fails at the diagonal slice: pair sums in the slice have coordinate `2a*∉A_{j_0}` regardless of other coordinates, so the slice (size `n/m≥√n`) is always independent. No timeout involved.
+- **Retention:** `UPPER.md` §2 and this record are the unique notes; scripts/results deterministic regenerations (commands above); `SHA256SUMS.txt` at track root lists all files.
+- **Next experiment or stopping reason:** STOP for carry-free products (closed). Carry-coupled products are mixed-radix hosts — see overlap record / historical guarded mixed-radix results.

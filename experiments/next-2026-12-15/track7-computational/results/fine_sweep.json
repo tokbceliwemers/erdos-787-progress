@@ -1,0 +1,280 @@
+{
+  "improvements": [
+    {
+      "universe": "POS64",
+      "n": 13,
+      "old_alpha": 5,
+      "old_edges": 30,
+      "new": {
+        "host": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          19
+        ],
+        "alpha": 5,
+        "witness": [
+          6,
+          10,
+          11,
+          12,
+          19
+        ],
+        "edges": 33,
+        "method": "fine-sweep-core+outer+endpoint"
+      }
+    },
+    {
+      "universe": "POS64",
+      "n": 22,
+      "old_alpha": 7,
+      "old_edges": 89,
+      "new": {
+        "host": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          33
+        ],
+        "alpha": 7,
+        "witness": [
+          11,
+          17,
+          18,
+          19,
+          20,
+          21,
+          33
+        ],
+        "edges": 105,
+        "method": "fine-sweep-core+outer+endpoint"
+      }
+    },
+    {
+      "universe": "POS64",
+      "n": 15,
+      "old_alpha": 6,
+      "old_edges": 47,
+      "new": {
+        "host": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          16,
+          18,
+          30
+        ],
+        "alpha": 5,
+        "witness": [
+          1,
+          10,
+          12,
+          14,
+          30
+        ],
+        "edges": 38,
+        "method": "fine-sweep-core+outer+endpoint"
+      }
+    },
+    {
+      "universe": "POS64",
+      "n": 19,
+      "old_alpha": 7,
+      "old_edges": 77,
+      "new": {
+        "host": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          42
+        ],
+        "alpha": 6,
+        "witness": [
+          1,
+          10,
+          18,
+          20,
+          26,
+          42
+        ],
+        "edges": 59,
+        "method": "fine-sweep-core+outer+endpoint"
+      }
+    },
+    {
+      "universe": "POS64",
+      "n": 19,
+      "old_alpha": 6,
+      "old_edges": 59,
+      "new": {
+        "host": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          38
+        ],
+        "alpha": 6,
+        "witness": [
+          1,
+          12,
+          14,
+          16,
+          18,
+          38
+        ],
+        "edges": 63,
+        "method": "fine-sweep-core+outer+endpoint"
+      }
+    },
+    {
+      "universe": "POS64",
+      "n": 20,
+      "old_alpha": 7,
+      "old_edges": 86,
+      "new": {
+        "host": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          26,
+          42
+        ],
+        "alpha": 6,
+        "witness": [
+          1,
+          12,
+          16,
+          18,
+          20,
+          42
+        ],
+        "edges": 69,
+        "method": "fine-sweep-core+outer+endpoint"
+      }
+    },
+    {
+      "universe": "POS64",
+      "n": 20,
+      "old_alpha": 6,
+      "old_edges": 69,
+      "new": {
+        "host": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          16,
+          18,
+          20,
+          22,
+          24,
+          38
+        ],
+        "alpha": 6,
+        "witness": [
+          12,
+          13,
+          20,
+          22,
+          24,
+          38
+        ],
+        "edges": 75,
+        "method": "fine-sweep-core+outer+endpoint"
+      }
+    }
+  ],
+  "evals": 22924,
+  "elapsed_sec": 2.598996877670288
+}

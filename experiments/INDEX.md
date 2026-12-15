@@ -80,3 +80,28 @@ terminal-cost milestone CON-10) was met by any tested family.**
 | OV-04 | Fourier/Bohr propagation | Backward recurrence + ψ constancy → retention (R) | Recurrence/tail **proved** (τ=1/(8D) exact); low-D* retention **conditional** on general-measure Chang (quoted, unverified) | `phase4-fourier/FOURIER.md` | Verify Chang bound w/ explicit constants |
 | OV-05 | Adversarial constructions | Defeat capacity retention with genuine chains | **Not defeated** by any family (backbone-floor tension T/t_R ≤ 1/4 for hybrid mechanism) | `phase5-constructions/CONSTRUCTIONS.md` | New mechanism breaking density tension |
 | OV-06 | Retention (R) itself | W(F_t) > N/(8A²) at t=⌈4log₂(2A)⌉ | **Open in general**; proved low-D* dense case (conditional); untested at t_R by hybrid (h/t_R→0.013) | `overnight-2026-12-15/STATUS.md`, `RETENTION-NOTES.md` | Intermediate-D* realizability (smallest unresolved input) |
+
+## Track 10 literature 2026-12-15 (`experiments/next-2026-12-15/track10-literature/`)
+
+| ID | Track | Question | Verdict | Evidence | Next step |
+|---|---|---|---|---|---|
+| 2026-12-15-track10-literature-01 | literature | Strongest verified #787 bounds as of Dec 2026; priority of 14/13; citation errors in REVIEW/paper? | proved on paper (bounds verified vs primaries); priority search-limited | `next-2026-12-15/track10-literature/LITERATURE.md` (SHA-256 `05887213…03A`) + `2026-12-15-track10-literature-01.md` | Paper §§1/3/16 adopt LITERATURE §5 wording + §7 corrections E1–E8 (Beker IMRN 2026(20) rnag235 published; $+o(1)$ sign error; Sanders base-3; Zhi v1-only) |
+
+## Next rounds 2026-12-15 (experiments/next-2026-12-15/, see its STATUS.md)
+
+| ID | Track | Question | Verdict | Evidence | Next step |
+|---|---|---|---|---|---|
+| NX-01 | Chang | General-p dimension bound C_Ch=2? | **True (paper)**; atom mixture kills \|S\| control not dissociated bound | track1-chang/CHANG.md | Formalize (done NX-11) |
+| NX-11 | Chang formalize | Theorem A in Lean | **Lean-proved, zero sorry** | round2-chang-formalize/ChangGeneral.lean | Integrate as registered module |
+| NX-02 | Intermediate-D | Reach D*~A^3 with W collapse? | H_gap impossibility (mod RB); no refutation of retention | track2-intermediate-D/INTERMEDIATE-D.md | G1'' top-heavy GAP_d |
+| NX-03 | Mesoscopic | G1/G2/G3 gaps | Closed except G1'' (alpha heuristic only) | round2-mesoscopic/MESOSCOPIC.md | G1'' alpha upper bound or impossibility |
+| NX-04 | Lemma M successor | M'_cap dichotomy | Open; conditional T=O(loglogN) theorem | track3-lemmaM-successor/LEMMA-M2.md | ML3-extract' |
+| NX-05 | ML3 | Gap-structure lemma | Cap-PR proved; ML3-min equiv retention; exact gap ML3-extract' | round2-ml3/ML3.md | Combined-class Cap-PR strengthening |
+| NX-06 | Low-D close | Retention unconditional? | **Closed modulo W1-W3 + Theorem A** (both paper; Theorem A now Lean) | track4-lowD-close/LOWD-CLOSE.md | Formalize W1-W3 |
+| NX-07 | Upper constructions | Beat exp(c sqrt(log n))? | None of 4 achievements; barriers T1/T2/T3 proved | track5-upper/UPPER.md | New collective pivot / non-layered hosts |
+| NX-08 | Threshold exponent | E<13 achievable? | **E=13 intrinsic** (frozen arch.); Row k^6 reroute (E unchanged) | round2-threshold/THRESHOLD.md | Collective pivot lemma |
+| NX-09 | Conditional implication | (R) -> unrestricted bound? | Blocked at extraction E3 (EXT false in general) | track6-conditional-implication/IMPLICATION.md | Direct chain (not subsequence) retention |
+| NX-10 | Computational | Extremal hosts n<=64 | Exact g thresholds reproduced; POS staircase M~2.87+n/6; no sub-g host | track7-computational/, round2-computational/ | Theory for POS staircase; solver for CEGIS k-1 |
+| NX-11b | Beker audit | Eq.(4) losses | 181 not the loss; s=13 intrinsic; Eq.(3) unformalized | track8-beker-audit/BEKER-AUDIT.md | - |
+| NX-12 | Transfer | Beat 14/13 via transfer? | **Forced** given E=13 (all transfer losses constant-level) | track9-transfer/TRANSFER.md | Upstream E reduction only |
+| NX-13 | Literature | Prior bounds + priority | Primary-verified; Beker IMRN published; no sqrt-lower conjecture in lit.; E1-E8 corrections pending | track10-literature/LITERATURE.md | Author decision on paper errata |

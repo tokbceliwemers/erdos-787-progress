@@ -1,0 +1,2028 @@
+{
+  "chains": [
+    {
+      "label": "SYM32-n13",
+      "F0": [
+        -7,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        7
+      ],
+      "ratio_den": 3,
+      "steps": [
+        {
+          "i": 0,
+          "F_size": 13,
+          "F_scaled_x2^i": [
+            -7,
+            -5,
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            7
+          ],
+          "F": [
+            "-7",
+            "-5",
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "7"
+          ],
+          "pool_size": 25,
+          "m_next": 5,
+          "a_i_exact_for_chosen_Y": 5,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 4,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 1287,
+              "sec": 0.12575507164001465
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 6,
+            "topm_Y": [
+              "-3/2",
+              "-1",
+              "-1/2",
+              "0",
+              "1/2"
+            ],
+            "best_Y": [
+              "-3",
+              "-3/2",
+              "1/2",
+              "3/2",
+              "4"
+            ],
+            "best_alpha": 5,
+            "random_alpha_min": 5,
+            "random_alpha_median": 6,
+            "random_alpha_max": 9,
+            "random_trials": 20
+          },
+          "F_next": [
+            "-3",
+            "-3/2",
+            "1/2",
+            "3/2",
+            "4"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            -6,
+            -3,
+            1,
+            3,
+            8
+          ]
+        },
+        {
+          "i": 1,
+          "F_size": 5,
+          "F_scaled_x2^i": [
+            -6,
+            -3,
+            1,
+            3,
+            8
+          ],
+          "F": [
+            "-3",
+            "-3/2",
+            "1/2",
+            "3/2",
+            "4"
+          ],
+          "pool_size": 10,
+          "m_next": 2,
+          "a_i_exact_for_chosen_Y": 3,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 2,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 10,
+              "sec": 0.012375354766845703
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 4,
+            "topm_Y": [
+              "-9/4",
+              "-5/4"
+            ],
+            "best_Y": [
+              "0",
+              "9/4"
+            ],
+            "best_alpha": 3,
+            "random_alpha_min": 3,
+            "random_alpha_median": 4,
+            "random_alpha_max": 4,
+            "random_trials": 20
+          },
+          "F_next": [
+            "0",
+            "9/4"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            0,
+            9
+          ]
+        },
+        {
+          "i": 2,
+          "F_size": 2,
+          "F_scaled_x2^i": [
+            0,
+            9
+          ],
+          "F": [
+            "0",
+            "9/4"
+          ],
+          "pool_size": 1,
+          "m_next": 1,
+          "a_i_exact_for_chosen_Y": 1,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [],
+          "baselines": {
+            "topm_alpha": 1,
+            "topm_Y": [
+              "9/8"
+            ],
+            "best_Y": [
+              "9/8"
+            ],
+            "best_alpha": 1,
+            "random_alpha_min": 1,
+            "random_alpha_median": 1,
+            "random_alpha_max": 1,
+            "random_trials": 20
+          },
+          "F_next": [
+            "9/8"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            9
+          ]
+        },
+        {
+          "i": 3,
+          "F_size": 1,
+          "F_scaled_x2^i": [
+            9
+          ],
+          "F": [
+            "9/8"
+          ],
+          "terminal_cost": 1,
+          "note": "target empty; a_last=|F| per sec.1"
+        }
+      ],
+      "K_including_terminal": 10,
+      "elapsed_sec": 0.15575790405273438,
+      "diameter_F0": 14.0,
+      "log2D": 3.807354922057604,
+      "log_squared_scale_proxy": 11.10358689763197,
+      "ratio_logD_over_log2K_squared": 0.294064655412481,
+      "note": "per-step optimal Y given m=ceil(n/3); NOT globally optimal chain; tiny-n sanity only, log^2 comparison meaningless asymptotically"
+    },
+    {
+      "label": "SYM32-n21",
+      "F0": [
+        -15,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15
+      ],
+      "ratio_den": 3,
+      "steps": [
+        {
+          "i": 0,
+          "F_size": 21,
+          "F_scaled_x2^i": [
+            -15,
+            -9,
+            -8,
+            -7,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            15
+          ],
+          "F": [
+            "-15",
+            "-9",
+            "-8",
+            "-7",
+            "-6",
+            "-5",
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "15"
+          ],
+          "pool_size": 49,
+          "m_next": 7,
+          "a_i_exact_for_chosen_Y": 6,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 7,
+              "result": "SAT",
+              "method": "all-clause",
+              "clauses": 203490,
+              "sec": 14.965173482894897
+            },
+            {
+              "k_tried": 6,
+              "result": "SAT",
+              "method": "all-clause",
+              "clauses": 116280,
+              "sec": 10.984509468078613
+            },
+            {
+              "k_tried": 5,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 54264,
+              "sec": 6.396058559417725
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 9,
+            "topm_Y": [
+              "-3/2",
+              "-1",
+              "-1/2",
+              "0",
+              "1/2",
+              "1",
+              "3/2"
+            ],
+            "best_Y": [
+              "-13/2",
+              "-6",
+              "-3",
+              "-1/2",
+              "3/2",
+              "5/2",
+              "15/2"
+            ],
+            "best_alpha": 8,
+            "random_alpha_min": 8,
+            "random_alpha_median": 10,
+            "random_alpha_max": 12,
+            "random_trials": 20
+          },
+          "F_next": [
+            "-9/2",
+            "-3",
+            "-1/2",
+            "0",
+            "1/2",
+            "3",
+            "9/2"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            -9,
+            -6,
+            -1,
+            0,
+            1,
+            6,
+            9
+          ]
+        },
+        {
+          "i": 1,
+          "F_size": 7,
+          "F_scaled_x2^i": [
+            -9,
+            -6,
+            -1,
+            0,
+            1,
+            6,
+            9
+          ],
+          "F": [
+            "-9/2",
+            "-3",
+            "-1/2",
+            "0",
+            "1/2",
+            "3",
+            "9/2"
+          ],
+          "pool_size": 19,
+          "m_next": 3,
+          "a_i_exact_for_chosen_Y": 3,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 3,
+              "result": "SAT",
+              "method": "all-clause",
+              "clauses": 35,
+              "sec": 0.011154413223266602
+            },
+            {
+              "k_tried": 2,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 35,
+              "sec": 0.014539003372192383
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 4,
+            "topm_Y": [
+              "-15/4",
+              "-5/2",
+              "0"
+            ],
+            "best_Y": [
+              "-15/4",
+              "-5/2",
+              "0"
+            ],
+            "best_alpha": 4,
+            "random_alpha_min": 4,
+            "random_alpha_median": 5,
+            "random_alpha_max": 6,
+            "random_trials": 20
+          },
+          "F_next": [
+            "-1/4",
+            "0",
+            "1/4"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            -1,
+            0,
+            1
+          ]
+        },
+        {
+          "i": 2,
+          "F_size": 3,
+          "F_scaled_x2^i": [
+            -1,
+            0,
+            1
+          ],
+          "F": [
+            "-1/4",
+            "0",
+            "1/4"
+          ],
+          "pool_size": 3,
+          "m_next": 1,
+          "a_i_exact_for_chosen_Y": 2,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 1,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 3,
+              "sec": 0.0
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 2,
+            "topm_Y": [
+              "-1/8"
+            ],
+            "best_Y": [
+              "-1/8"
+            ],
+            "best_alpha": 2,
+            "random_alpha_min": 2,
+            "random_alpha_median": 2,
+            "random_alpha_max": 2,
+            "random_trials": 20
+          },
+          "F_next": [
+            "-1/8"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            -1
+          ]
+        },
+        {
+          "i": 3,
+          "F_size": 1,
+          "F_scaled_x2^i": [
+            -1
+          ],
+          "F": [
+            "-1/8"
+          ],
+          "terminal_cost": 1,
+          "note": "target empty; a_last=|F| per sec.1"
+        }
+      ],
+      "K_including_terminal": 12,
+      "elapsed_sec": 32.45289635658264,
+      "diameter_F0": 30.0,
+      "log2D": 4.906890595608519,
+      "log_squared_scale_proxy": 16.763657394197683,
+      "ratio_logD_over_log2K_squared": 0.3367513441672849,
+      "note": "per-step optimal Y given m=ceil(n/3); NOT globally optimal chain; tiny-n sanity only, log^2 comparison meaningless asymptotically"
+    },
+    {
+      "label": "SYM32-n24",
+      "F0": [
+        -15,
+        -11,
+        -10,
+        -9,
+        -8,
+        -7,
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13
+      ],
+      "ratio_den": 3,
+      "steps": [
+        {
+          "i": 0,
+          "F_size": 24,
+          "F_scaled_x2^i": [
+            -15,
+            -11,
+            -10,
+            -9,
+            -8,
+            -7,
+            -6,
+            -5,
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            13
+          ],
+          "F": [
+            "-15",
+            "-11",
+            "-10",
+            "-9",
+            "-8",
+            "-7",
+            "-6",
+            "-5",
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "13"
+          ],
+          "pool_size": 50,
+          "m_next": 8,
+          "a_i_exact_for_chosen_Y": 9,
+          "optimality_status": "UNKNOWN_OPTIMALITY_HEURISTIC_Y",
+          "decisions": [
+            {
+              "k_tried": 8,
+              "result": "NOT_SOLVED",
+              "method": "cegis",
+              "clauses": 293930,
+              "iters": 1,
+              "sec": 14.335265398025513
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 10,
+            "topm_Y": [
+              "-5/2",
+              "-3/2",
+              "-1",
+              "-1/2",
+              "0",
+              "1/2",
+              "1",
+              "3/2"
+            ],
+            "best_Y": [
+              "-25/2",
+              "-17/2",
+              "-7",
+              "-6",
+              "-1",
+              "1",
+              "4",
+              "9/2"
+            ],
+            "best_alpha": 9,
+            "random_alpha_min": 9,
+            "random_alpha_median": 10,
+            "random_alpha_max": 12,
+            "random_trials": 20
+          },
+          "F_next": [
+            "-25/2",
+            "-17/2",
+            "-7",
+            "-6",
+            "-1",
+            "1",
+            "4",
+            "9/2"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            -25,
+            -17,
+            -14,
+            -12,
+            -2,
+            2,
+            8,
+            9
+          ]
+        },
+        {
+          "i": 1,
+          "F_size": 8,
+          "F_scaled_x2^i": [
+            -25,
+            -17,
+            -14,
+            -12,
+            -2,
+            2,
+            8,
+            9
+          ],
+          "F": [
+            "-25/2",
+            "-17/2",
+            "-7",
+            "-6",
+            "-1",
+            "1",
+            "4",
+            "9/2"
+          ],
+          "pool_size": 27,
+          "m_next": 3,
+          "a_i_exact_for_chosen_Y": 4,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 4,
+              "result": "SAT",
+              "method": "all-clause",
+              "clauses": 56,
+              "sec": 0.019352197647094727
+            },
+            {
+              "k_tried": 3,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 70,
+              "sec": 0.06256389617919922
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 6,
+            "topm_Y": [
+              "-21/2",
+              "-39/4",
+              "-4"
+            ],
+            "best_Y": [
+              "-17/4",
+              "-4",
+              "5/2"
+            ],
+            "best_alpha": 5,
+            "random_alpha_min": 5,
+            "random_alpha_median": 6,
+            "random_alpha_max": 7,
+            "random_trials": 20
+          },
+          "F_next": [
+            "-4",
+            "-5/2",
+            "-9/4"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            -16,
+            -10,
+            -9
+          ]
+        },
+        {
+          "i": 2,
+          "F_size": 3,
+          "F_scaled_x2^i": [
+            -16,
+            -10,
+            -9
+          ],
+          "F": [
+            "-4",
+            "-5/2",
+            "-9/4"
+          ],
+          "pool_size": 3,
+          "m_next": 1,
+          "a_i_exact_for_chosen_Y": 2,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 1,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 3,
+              "sec": 0.0
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 2,
+            "topm_Y": [
+              "-13/4"
+            ],
+            "best_Y": [
+              "-13/4"
+            ],
+            "best_alpha": 2,
+            "random_alpha_min": 2,
+            "random_alpha_median": 2,
+            "random_alpha_max": 2,
+            "random_trials": 20
+          },
+          "F_next": [
+            "-13/4"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            -26
+          ]
+        },
+        {
+          "i": 3,
+          "F_size": 1,
+          "F_scaled_x2^i": [
+            -26
+          ],
+          "F": [
+            "-13/4"
+          ],
+          "terminal_cost": 1,
+          "note": "target empty; a_last=|F| per sec.1"
+        }
+      ],
+      "K_including_terminal": 16,
+      "elapsed_sec": 14.563343524932861,
+      "diameter_F0": 28.0,
+      "log2D": 4.807354922057604,
+      "log_squared_scale_proxy": 16.203456234104326,
+      "ratio_logD_over_log2K_squared": 0.2774218842338262,
+      "note": "per-step optimal Y given m=ceil(n/3); NOT globally optimal chain; tiny-n sanity only, log^2 comparison meaningless asymptotically"
+    },
+    {
+      "label": "POS64-n13",
+      "F0": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        19
+      ],
+      "ratio_den": 3,
+      "steps": [
+        {
+          "i": 0,
+          "F_size": 13,
+          "F_scaled_x2^i": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            19
+          ],
+          "F": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "19"
+          ],
+          "pool_size": 29,
+          "m_next": 5,
+          "a_i_exact_for_chosen_Y": 5,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 5,
+              "result": "SAT",
+              "method": "all-clause",
+              "clauses": 1716,
+              "sec": 0.052640676498413086
+            },
+            {
+              "k_tried": 4,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 1287,
+              "sec": 0.10791969299316406
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 6,
+            "topm_Y": [
+              "11/2",
+              "6",
+              "13/2",
+              "7",
+              "15/2"
+            ],
+            "best_Y": [
+              "11/2",
+              "6",
+              "13/2",
+              "7",
+              "15/2"
+            ],
+            "best_alpha": 6,
+            "random_alpha_min": 6,
+            "random_alpha_median": 7,
+            "random_alpha_max": 8,
+            "random_trials": 20
+          },
+          "F_next": [
+            "11/2",
+            "6",
+            "13/2",
+            "7",
+            "21/2"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            11,
+            12,
+            13,
+            14,
+            21
+          ]
+        },
+        {
+          "i": 1,
+          "F_size": 5,
+          "F_scaled_x2^i": [
+            11,
+            12,
+            13,
+            14,
+            21
+          ],
+          "F": [
+            "11/2",
+            "6",
+            "13/2",
+            "7",
+            "21/2"
+          ],
+          "pool_size": 9,
+          "m_next": 2,
+          "a_i_exact_for_chosen_Y": 3,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 2,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 10,
+              "sec": 0.009702205657958984
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 3,
+            "topm_Y": [
+              "23/4",
+              "25/4"
+            ],
+            "best_Y": [
+              "23/4",
+              "25/4"
+            ],
+            "best_alpha": 3,
+            "random_alpha_min": 3,
+            "random_alpha_median": 3,
+            "random_alpha_max": 4,
+            "random_trials": 20
+          },
+          "F_next": [
+            "23/4",
+            "25/4"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            23,
+            25
+          ]
+        },
+        {
+          "i": 2,
+          "F_size": 2,
+          "F_scaled_x2^i": [
+            23,
+            25
+          ],
+          "F": [
+            "23/4",
+            "25/4"
+          ],
+          "pool_size": 1,
+          "m_next": 1,
+          "a_i_exact_for_chosen_Y": 1,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [],
+          "baselines": {
+            "topm_alpha": 1,
+            "topm_Y": [
+              "6"
+            ],
+            "best_Y": [
+              "6"
+            ],
+            "best_alpha": 1,
+            "random_alpha_min": 1,
+            "random_alpha_median": 1,
+            "random_alpha_max": 1,
+            "random_trials": 20
+          },
+          "F_next": [
+            "6"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            48
+          ]
+        },
+        {
+          "i": 3,
+          "F_size": 1,
+          "F_scaled_x2^i": [
+            48
+          ],
+          "F": [
+            "6"
+          ],
+          "terminal_cost": 1,
+          "note": "target empty; a_last=|F| per sec.1"
+        }
+      ],
+      "K_including_terminal": 10,
+      "elapsed_sec": 0.19987082481384277,
+      "diameter_F0": 18.0,
+      "log2D": 4.169925001442312,
+      "log_squared_scale_proxy": 12.841607982273604,
+      "ratio_logD_over_log2K_squared": 0.32206809812790826,
+      "note": "per-step optimal Y given m=ceil(n/3); NOT globally optimal chain; tiny-n sanity only, log^2 comparison meaningless asymptotically"
+    },
+    {
+      "label": "POS64-n21",
+      "F0": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        42
+      ],
+      "ratio_den": 3,
+      "steps": [
+        {
+          "i": 0,
+          "F_size": 21,
+          "F_scaled_x2^i": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            42
+          ],
+          "F": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "16",
+            "18",
+            "20",
+            "22",
+            "24",
+            "26",
+            "42"
+          ],
+          "pool_size": 59,
+          "m_next": 7,
+          "a_i_exact_for_chosen_Y": 7,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 8,
+              "result": "SAT",
+              "method": "cegis",
+              "clauses": 24473,
+              "iters": 29,
+              "sec": 45.73076391220093
+            },
+            {
+              "k_tried": 7,
+              "result": "SAT",
+              "method": "all-clause",
+              "clauses": 203490,
+              "sec": 19.055721282958984
+            },
+            {
+              "k_tried": 6,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 116280,
+              "sec": 21.865966320037842
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 14,
+            "topm_Y": [
+              "15/2",
+              "17/2",
+              "19/2",
+              "21/2",
+              "23/2",
+              "25/2",
+              "27/2"
+            ],
+            "best_Y": [
+              "7/2",
+              "21/2",
+              "13",
+              "29/2",
+              "45/2",
+              "25",
+              "26"
+            ],
+            "best_alpha": 9,
+            "random_alpha_min": 9,
+            "random_alpha_median": 11,
+            "random_alpha_max": 12,
+            "random_trials": 20
+          },
+          "F_next": [
+            "15/2",
+            "19/2",
+            "27/2",
+            "14",
+            "16",
+            "22",
+            "51/2"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            15,
+            19,
+            27,
+            28,
+            32,
+            44,
+            51
+          ]
+        },
+        {
+          "i": 1,
+          "F_size": 7,
+          "F_scaled_x2^i": [
+            15,
+            19,
+            27,
+            28,
+            32,
+            44,
+            51
+          ],
+          "F": [
+            "15/2",
+            "19/2",
+            "27/2",
+            "14",
+            "16",
+            "22",
+            "51/2"
+          ],
+          "pool_size": 19,
+          "m_next": 3,
+          "a_i_exact_for_chosen_Y": 4,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 3,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 35,
+              "sec": 0.018253803253173828
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 4,
+            "topm_Y": [
+              "17/2",
+              "47/4",
+              "59/4"
+            ],
+            "best_Y": [
+              "17/2",
+              "47/4",
+              "59/4"
+            ],
+            "best_alpha": 4,
+            "random_alpha_min": 4,
+            "random_alpha_median": 5,
+            "random_alpha_max": 6,
+            "random_trials": 20
+          },
+          "F_next": [
+            "17/2",
+            "47/4",
+            "59/4"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            34,
+            47,
+            59
+          ]
+        },
+        {
+          "i": 2,
+          "F_size": 3,
+          "F_scaled_x2^i": [
+            34,
+            47,
+            59
+          ],
+          "F": [
+            "17/2",
+            "47/4",
+            "59/4"
+          ],
+          "pool_size": 3,
+          "m_next": 1,
+          "a_i_exact_for_chosen_Y": 2,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 1,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 3,
+              "sec": 0.034998178482055664
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 2,
+            "topm_Y": [
+              "81/8"
+            ],
+            "best_Y": [
+              "81/8"
+            ],
+            "best_alpha": 2,
+            "random_alpha_min": 2,
+            "random_alpha_median": 2,
+            "random_alpha_max": 2,
+            "random_trials": 20
+          },
+          "F_next": [
+            "81/8"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            81
+          ]
+        },
+        {
+          "i": 3,
+          "F_size": 1,
+          "F_scaled_x2^i": [
+            81
+          ],
+          "F": [
+            "81/8"
+          ],
+          "terminal_cost": 1,
+          "note": "target empty; a_last=|F| per sec.1"
+        }
+      ],
+      "K_including_terminal": 14,
+      "elapsed_sec": 86.8101875782013,
+      "diameter_F0": 41.0,
+      "log2D": 5.357552004618084,
+      "log_squared_scale_proxy": 19.41917452420923,
+      "ratio_logD_over_log2K_squared": 0.3344479672146566,
+      "note": "per-step optimal Y given m=ceil(n/3); NOT globally optimal chain; tiny-n sanity only, log^2 comparison meaningless asymptotically"
+    },
+    {
+      "label": "POS64-n24",
+      "F0": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30,
+        46
+      ],
+      "ratio_den": 3,
+      "steps": [
+        {
+          "i": 0,
+          "F_size": 24,
+          "F_scaled_x2^i": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            18,
+            20,
+            22,
+            24,
+            26,
+            28,
+            30,
+            46
+          ],
+          "F": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13",
+            "14",
+            "15",
+            "16",
+            "18",
+            "20",
+            "22",
+            "24",
+            "26",
+            "28",
+            "30",
+            "46"
+          ],
+          "pool_size": 67,
+          "m_next": 8,
+          "a_i_exact_for_chosen_Y": 10,
+          "optimality_status": "UNKNOWN_OPTIMALITY_HEURISTIC_Y",
+          "decisions": [
+            {
+              "k_tried": 9,
+              "result": "NOT_SOLVED",
+              "method": "cegis",
+              "clauses": 184756,
+              "iters": 1,
+              "sec": 13.506089210510254
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 16,
+            "topm_Y": [
+              "17/2",
+              "19/2",
+              "21/2",
+              "23/2",
+              "25/2",
+              "27/2",
+              "29/2",
+              "31/2"
+            ],
+            "best_Y": [
+              "13/2",
+              "9",
+              "12",
+              "13",
+              "31/2",
+              "35/2",
+              "21",
+              "23"
+            ],
+            "best_alpha": 10,
+            "random_alpha_min": 10,
+            "random_alpha_median": 12,
+            "random_alpha_max": 15,
+            "random_trials": 20
+          },
+          "F_next": [
+            "13/2",
+            "9",
+            "12",
+            "13",
+            "31/2",
+            "35/2",
+            "21",
+            "23"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            13,
+            18,
+            24,
+            26,
+            31,
+            35,
+            42,
+            46
+          ]
+        },
+        {
+          "i": 1,
+          "F_size": 8,
+          "F_scaled_x2^i": [
+            13,
+            18,
+            24,
+            26,
+            31,
+            35,
+            42,
+            46
+          ],
+          "F": [
+            "13/2",
+            "9",
+            "12",
+            "13",
+            "31/2",
+            "35/2",
+            "21",
+            "23"
+          ],
+          "pool_size": 23,
+          "m_next": 3,
+          "a_i_exact_for_chosen_Y": 4,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 4,
+              "result": "SAT",
+              "method": "all-clause",
+              "clauses": 56,
+              "sec": 0.010542154312133789
+            },
+            {
+              "k_tried": 3,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 70,
+              "sec": 0.04615664482116699
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 5,
+            "topm_Y": [
+              "11",
+              "55/4",
+              "59/4"
+            ],
+            "best_Y": [
+              "11",
+              "55/4",
+              "59/4"
+            ],
+            "best_alpha": 5,
+            "random_alpha_min": 5,
+            "random_alpha_median": 6,
+            "random_alpha_max": 6,
+            "random_trials": 20
+          },
+          "F_next": [
+            "11",
+            "55/4",
+            "81/4"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            44,
+            55,
+            81
+          ]
+        },
+        {
+          "i": 2,
+          "F_size": 3,
+          "F_scaled_x2^i": [
+            44,
+            55,
+            81
+          ],
+          "F": [
+            "11",
+            "55/4",
+            "81/4"
+          ],
+          "pool_size": 3,
+          "m_next": 1,
+          "a_i_exact_for_chosen_Y": 2,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 1,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 3,
+              "sec": 0.0005142688751220703
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 2,
+            "topm_Y": [
+              "99/8"
+            ],
+            "best_Y": [
+              "99/8"
+            ],
+            "best_alpha": 2,
+            "random_alpha_min": 2,
+            "random_alpha_median": 2,
+            "random_alpha_max": 2,
+            "random_trials": 20
+          },
+          "F_next": [
+            "99/8"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            99
+          ]
+        },
+        {
+          "i": 3,
+          "F_size": 1,
+          "F_scaled_x2^i": [
+            99
+          ],
+          "F": [
+            "99/8"
+          ],
+          "terminal_cost": 1,
+          "note": "target empty; a_last=|F| per sec.1"
+        }
+      ],
+      "K_including_terminal": 17,
+      "elapsed_sec": 13.682206869125366,
+      "diameter_F0": 45.0,
+      "log2D": 5.491853096329675,
+      "log_squared_scale_proxy": 20.24828706919777,
+      "ratio_logD_over_log2K_squared": 0.3061194682341625,
+      "note": "per-step optimal Y given m=ceil(n/3); NOT globally optimal chain; tiny-n sanity only, log^2 comparison meaningless asymptotically"
+    },
+    {
+      "label": "POS-interval13",
+      "F0": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "ratio_den": 3,
+      "steps": [
+        {
+          "i": 0,
+          "F_size": 13,
+          "F_scaled_x2^i": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ],
+          "F": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6",
+            "7",
+            "8",
+            "9",
+            "10",
+            "11",
+            "12",
+            "13"
+          ],
+          "pool_size": 23,
+          "m_next": 5,
+          "a_i_exact_for_chosen_Y": 4,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 4,
+              "result": "SAT",
+              "method": "all-clause",
+              "clauses": 1287,
+              "sec": 0.03769564628601074
+            },
+            {
+              "k_tried": 3,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 715,
+              "sec": 0.09156227111816406
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 6,
+            "topm_Y": [
+              "11/2",
+              "6",
+              "13/2",
+              "7",
+              "15/2"
+            ],
+            "best_Y": [
+              "3/2",
+              "9/2",
+              "15/2",
+              "17/2",
+              "10"
+            ],
+            "best_alpha": 5,
+            "random_alpha_min": 5,
+            "random_alpha_median": 6,
+            "random_alpha_max": 7,
+            "random_trials": 20
+          },
+          "F_next": [
+            "9/2",
+            "6",
+            "7",
+            "15/2",
+            "19/2"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            9,
+            12,
+            14,
+            15,
+            19
+          ]
+        },
+        {
+          "i": 1,
+          "F_size": 5,
+          "F_scaled_x2^i": [
+            9,
+            12,
+            14,
+            15,
+            19
+          ],
+          "F": [
+            "9/2",
+            "6",
+            "7",
+            "15/2",
+            "19/2"
+          ],
+          "pool_size": 10,
+          "m_next": 2,
+          "a_i_exact_for_chosen_Y": 3,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 2,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 10,
+              "sec": 0.01032710075378418
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 4,
+            "topm_Y": [
+              "21/4",
+              "23/4"
+            ],
+            "best_Y": [
+              "27/4",
+              "33/4"
+            ],
+            "best_alpha": 3,
+            "random_alpha_min": 3,
+            "random_alpha_median": 4,
+            "random_alpha_max": 4,
+            "random_trials": 20
+          },
+          "F_next": [
+            "27/4",
+            "33/4"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            27,
+            33
+          ]
+        },
+        {
+          "i": 2,
+          "F_size": 2,
+          "F_scaled_x2^i": [
+            27,
+            33
+          ],
+          "F": [
+            "27/4",
+            "33/4"
+          ],
+          "pool_size": 1,
+          "m_next": 1,
+          "a_i_exact_for_chosen_Y": 1,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [],
+          "baselines": {
+            "topm_alpha": 1,
+            "topm_Y": [
+              "15/2"
+            ],
+            "best_Y": [
+              "15/2"
+            ],
+            "best_alpha": 1,
+            "random_alpha_min": 1,
+            "random_alpha_median": 1,
+            "random_alpha_max": 1,
+            "random_trials": 20
+          },
+          "F_next": [
+            "15/2"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            60
+          ]
+        },
+        {
+          "i": 3,
+          "F_size": 1,
+          "F_scaled_x2^i": [
+            60
+          ],
+          "F": [
+            "15/2"
+          ],
+          "terminal_cost": 1,
+          "note": "target empty; a_last=|F| per sec.1"
+        }
+      ],
+      "K_including_terminal": 9,
+      "elapsed_sec": 0.16913723945617676,
+      "diameter_F0": 12.0,
+      "log2D": 3.584962500721156,
+      "log_squared_scale_proxy": 10.100026148589249,
+      "ratio_logD_over_log2K_squared": 0.297442257212604,
+      "note": "per-step optimal Y given m=ceil(n/3); NOT globally optimal chain; tiny-n sanity only, log^2 comparison meaningless asymptotically"
+    },
+    {
+      "label": "SYM-interval13",
+      "F0": [
+        -6,
+        -5,
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "ratio_den": 3,
+      "steps": [
+        {
+          "i": 0,
+          "F_size": 13,
+          "F_scaled_x2^i": [
+            -6,
+            -5,
+            -4,
+            -3,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6
+          ],
+          "F": [
+            "-6",
+            "-5",
+            "-4",
+            "-3",
+            "-2",
+            "-1",
+            "0",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "pool_size": 23,
+          "m_next": 5,
+          "a_i_exact_for_chosen_Y": 4,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 4,
+              "result": "SAT",
+              "method": "all-clause",
+              "clauses": 1287,
+              "sec": 0.03949403762817383
+            },
+            {
+              "k_tried": 3,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 715,
+              "sec": 0.09118103981018066
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 6,
+            "topm_Y": [
+              "-3/2",
+              "-1",
+              "-1/2",
+              "0",
+              "1/2"
+            ],
+            "best_Y": [
+              "-11/2",
+              "-5/2",
+              "1/2",
+              "3/2",
+              "3"
+            ],
+            "best_alpha": 5,
+            "random_alpha_min": 5,
+            "random_alpha_median": 6,
+            "random_alpha_max": 7,
+            "random_trials": 20
+          },
+          "F_next": [
+            "-5/2",
+            "-1",
+            "0",
+            "1/2",
+            "5/2"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            -5,
+            -2,
+            0,
+            1,
+            5
+          ]
+        },
+        {
+          "i": 1,
+          "F_size": 5,
+          "F_scaled_x2^i": [
+            -5,
+            -2,
+            0,
+            1,
+            5
+          ],
+          "F": [
+            "-5/2",
+            "-1",
+            "0",
+            "1/2",
+            "5/2"
+          ],
+          "pool_size": 10,
+          "m_next": 2,
+          "a_i_exact_for_chosen_Y": 3,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [
+            {
+              "k_tried": 2,
+              "result": "INFEASIBLE",
+              "method": "all-clause",
+              "clauses": 10,
+              "sec": 0.010057449340820312
+            }
+          ],
+          "baselines": {
+            "topm_alpha": 4,
+            "topm_Y": [
+              "-7/4",
+              "-5/4"
+            ],
+            "best_Y": [
+              "-1/4",
+              "5/4"
+            ],
+            "best_alpha": 3,
+            "random_alpha_min": 3,
+            "random_alpha_median": 4,
+            "random_alpha_max": 4,
+            "random_trials": 20
+          },
+          "F_next": [
+            "-1/4",
+            "5/4"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            -1,
+            5
+          ]
+        },
+        {
+          "i": 2,
+          "F_size": 2,
+          "F_scaled_x2^i": [
+            -1,
+            5
+          ],
+          "F": [
+            "-1/4",
+            "5/4"
+          ],
+          "pool_size": 1,
+          "m_next": 1,
+          "a_i_exact_for_chosen_Y": 1,
+          "optimality_status": "OPTIMAL_PER_STEP",
+          "decisions": [],
+          "baselines": {
+            "topm_alpha": 1,
+            "topm_Y": [
+              "1/2"
+            ],
+            "best_Y": [
+              "1/2"
+            ],
+            "best_alpha": 1,
+            "random_alpha_min": 1,
+            "random_alpha_median": 1,
+            "random_alpha_max": 1,
+            "random_trials": 20
+          },
+          "F_next": [
+            "1/2"
+          ],
+          "F_next_scaled_x2^(i+1)": [
+            4
+          ]
+        },
+        {
+          "i": 3,
+          "F_size": 1,
+          "F_scaled_x2^i": [
+            4
+          ],
+          "F": [
+            "1/2"
+          ],
+          "terminal_cost": 1,
+          "note": "target empty; a_last=|F| per sec.1"
+        }
+      ],
+      "K_including_terminal": 9,
+      "elapsed_sec": 0.17088890075683594,
+      "diameter_F0": 12.0,
+      "log2D": 3.584962500721156,
+      "log_squared_scale_proxy": 10.100026148589249,
+      "ratio_logD_over_log2K_squared": 0.297442257212604,
+      "note": "per-step optimal Y given m=ceil(n/3); NOT globally optimal chain; tiny-n sanity only, log^2 comparison meaningless asymptotically"
+    }
+  ],
+  "protocol": "m=ceil(|F|/3), per-step Y chosen by baselines + CP-SAT decide_k(UB-1) (all-clause or CEGIS); optimality_status recorded per step, terminal |F_last| included"
+}

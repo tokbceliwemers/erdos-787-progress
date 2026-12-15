@@ -1,0 +1,42 @@
+{
+  "universe": "POS64",
+  "U_min": 1,
+  "U_max": 64,
+  "n": 10,
+  "A": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    15
+  ],
+  "M_alpha_exact_BB": 4,
+  "witness_B": [
+    5,
+    8,
+    9,
+    15
+  ],
+  "edges": 18,
+  "method": "anneal-structured-seed",
+  "sha256": "be75abfd24d623ccbd4df8ddbb65bbf4a3d131ce4f8a9269d4c0436c1acccd39",
+  "scale_factor_d": 1,
+  "primitive_A": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    15
+  ],
+  "primitive_alpha_verified": 4
+}

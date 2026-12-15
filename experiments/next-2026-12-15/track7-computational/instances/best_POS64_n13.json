@@ -1,0 +1,49 @@
+{
+  "universe": "POS64",
+  "U_min": 1,
+  "U_max": 64,
+  "n": 13,
+  "A": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    19
+  ],
+  "M_alpha_exact_BB": 5,
+  "witness_B": [
+    6,
+    10,
+    11,
+    12,
+    19
+  ],
+  "edges": 33,
+  "method": "fine-sweep-core+outer+endpoint",
+  "sha256": "0475c3ae9f6a6d7b653cc8e8c0d73ff0696a5a6a15c626e60bed0cee84520da5",
+  "scale_factor_d": 1,
+  "primitive_A": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    19
+  ],
+  "primitive_alpha_verified": 5
+}
