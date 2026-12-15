@@ -1,0 +1,352 @@
+[
+ {
+  "N0": 120,
+  "mode": "uniform",
+  "seed": 20261215,
+  "K_lb_recorded": 42,
+  "ratio_lb_upperbound_on_true": 0.24385993331516653,
+  "terminal_note": "recorded steps only until n<10 or pool<m; remaining true cost >=0, so true K>=K_lb and true ratio <= ratio_lb",
+  "history": [
+   {
+    "step": 0,
+    "n": 120,
+    "m": 40,
+    "pool": 3540,
+    "alpha_lb": 18,
+    "alpha_exact_or_feasible": 22,
+    "alpha_status": "OPTIMAL"
+   },
+   {
+    "step": 1,
+    "n": 34,
+    "m": 11,
+    "pool": 272,
+    "alpha_lb": 17,
+    "alpha_exact_or_feasible": 18,
+    "alpha_status": "OPTIMAL"
+   },
+   {
+    "step": 2,
+    "n": 10,
+    "m": 3,
+    "pool": 21,
+    "alpha_lb": 7,
+    "alpha_exact_or_feasible": 7,
+    "alpha_status": "OPTIMAL"
+   }
+  ]
+ },
+ {
+  "N0": 120,
+  "mode": "greedy",
+  "seed": 20261215,
+  "K_lb_recorded": 62,
+  "ratio_lb_upperbound_on_true": 0.20604554237145112,
+  "terminal_note": "recorded steps only until n<10 or pool<m; remaining true cost >=0, so true K>=K_lb and true ratio <= ratio_lb",
+  "history": [
+   {
+    "step": 0,
+    "n": 120,
+    "m": 40,
+    "pool": 3540,
+    "alpha_lb": 41,
+    "alpha_exact_or_feasible": 42,
+    "alpha_status": "OPTIMAL"
+   },
+   {
+    "step": 1,
+    "n": 40,
+    "m": 13,
+    "pool": 380,
+    "alpha_lb": 15,
+    "alpha_exact_or_feasible": 15,
+    "alpha_status": "OPTIMAL"
+   },
+   {
+    "step": 2,
+    "n": 13,
+    "m": 4,
+    "pool": 36,
+    "alpha_lb": 6,
+    "alpha_exact_or_feasible": 6,
+    "alpha_status": "OPTIMAL"
+   }
+  ]
+ },
+ {
+  "N0": 200,
+  "mode": "uniform",
+  "seed": 20261215,
+  "K_lb_recorded": 60,
+  "ratio_lb_upperbound_on_true": 0.23116490067954473,
+  "terminal_note": "recorded steps only until n<10 or pool<m; remaining true cost >=0, so true K>=K_lb and true ratio <= ratio_lb",
+  "history": [
+   {
+    "step": 0,
+    "n": 200,
+    "m": 67,
+    "pool": 9900,
+    "alpha_lb": 29,
+    "alpha_exact_or_feasible": 35,
+    "alpha_status": "OPTIMAL"
+   },
+   {
+    "step": 1,
+    "n": 52,
+    "m": 17,
+    "pool": 659,
+    "alpha_lb": 19,
+    "alpha_exact_or_feasible": 20,
+    "alpha_status": "OPTIMAL"
+   },
+   {
+    "step": 2,
+    "n": 17,
+    "m": 6,
+    "pool": 64,
+    "alpha_lb": 12,
+    "alpha_exact_or_feasible": 12,
+    "alpha_status": "OPTIMAL"
+   }
+  ]
+ },
+ {
+  "N0": 200,
+  "mode": "greedy",
+  "seed": 20261215,
+  "K_lb_recorded": 100,
+  "ratio_lb_upperbound_on_true": 0.18873916581775485,
+  "terminal_note": "recorded steps only until n<10 or pool<m; remaining true cost >=0, so true K>=K_lb and true ratio <= ratio_lb",
+  "history": [
+   {
+    "step": 0,
+    "n": 200,
+    "m": 67,
+    "pool": 9900,
+    "alpha_lb": 67,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 1,
+    "n": 67,
+    "m": 22,
+    "pool": 1089,
+    "alpha_lb": 24,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 2,
+    "n": 22,
+    "m": 7,
+    "pool": 110,
+    "alpha_lb": 9,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   }
+  ]
+ },
+ {
+  "N0": 500,
+  "mode": "uniform",
+  "seed": 20261215,
+  "K_lb_recorded": 98,
+  "ratio_lb_upperbound_on_true": 0.22307767315096402,
+  "terminal_note": "recorded steps only until n<10 or pool<m; remaining true cost >=0, so true K>=K_lb and true ratio <= ratio_lb",
+  "history": [
+   {
+    "step": 0,
+    "n": 500,
+    "m": 167,
+    "pool": 62250,
+    "alpha_lb": 30,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 1,
+    "n": 133,
+    "m": 44,
+    "pool": 4362,
+    "alpha_lb": 34,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 2,
+    "n": 40,
+    "m": 13,
+    "pool": 380,
+    "alpha_lb": 24,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 3,
+    "n": 12,
+    "m": 4,
+    "pool": 31,
+    "alpha_lb": 10,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   }
+  ]
+ },
+ {
+  "N0": 500,
+  "mode": "greedy",
+  "seed": 20261215,
+  "K_lb_recorded": 257,
+  "ratio_lb_upperbound_on_true": 0.1594906215844559,
+  "terminal_note": "recorded steps only until n<10 or pool<m; remaining true cost >=0, so true K>=K_lb and true ratio <= ratio_lb",
+  "history": [
+   {
+    "step": 0,
+    "n": 500,
+    "m": 167,
+    "pool": 62250,
+    "alpha_lb": 171,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 1,
+    "n": 167,
+    "m": 56,
+    "pool": 6889,
+    "alpha_lb": 58,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 2,
+    "n": 56,
+    "m": 19,
+    "pool": 756,
+    "alpha_lb": 20,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 3,
+    "n": 19,
+    "m": 6,
+    "pool": 81,
+    "alpha_lb": 8,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   }
+  ]
+ },
+ {
+  "N0": 2000,
+  "mode": "uniform",
+  "seed": 20261215,
+  "K_lb_recorded": 212,
+  "ratio_lb_upperbound_on_true": 0.20767904513403548,
+  "terminal_note": "recorded steps only until n<10 or pool<m; remaining true cost >=0, so true K>=K_lb and true ratio <= ratio_lb",
+  "history": [
+   {
+    "step": 0,
+    "n": 2000,
+    "m": 667,
+    "pool": 999000,
+    "alpha_lb": 44,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 1,
+    "n": 549,
+    "m": 183,
+    "pool": 75258,
+    "alpha_lb": 61,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 2,
+    "n": 168,
+    "m": 56,
+    "pool": 6997,
+    "alpha_lb": 57,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 3,
+    "n": 55,
+    "m": 18,
+    "pool": 735,
+    "alpha_lb": 36,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 4,
+    "n": 18,
+    "m": 6,
+    "pool": 76,
+    "alpha_lb": 14,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   }
+  ]
+ },
+ {
+  "N0": 2000,
+  "mode": "greedy",
+  "seed": 20261215,
+  "K_lb_recorded": 996,
+  "ratio_lb_upperbound_on_true": 0.13170218369743128,
+  "terminal_note": "recorded steps only until n<10 or pool<m; remaining true cost >=0, so true K>=K_lb and true ratio <= ratio_lb",
+  "history": [
+   {
+    "step": 0,
+    "n": 2000,
+    "m": 667,
+    "pool": 999000,
+    "alpha_lb": 662,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 1,
+    "n": 667,
+    "m": 222,
+    "pool": 110889,
+    "alpha_lb": 219,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 2,
+    "n": 222,
+    "m": 74,
+    "pool": 12210,
+    "alpha_lb": 79,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 3,
+    "n": 74,
+    "m": 25,
+    "pool": 1333,
+    "alpha_lb": 26,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   },
+   {
+    "step": 4,
+    "n": 25,
+    "m": 8,
+    "pool": 144,
+    "alpha_lb": 10,
+    "alpha_exact_or_feasible": null,
+    "alpha_status": null
+   }
+  ]
+ }
+]

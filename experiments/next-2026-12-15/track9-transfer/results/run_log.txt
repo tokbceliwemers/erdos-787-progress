@@ -1,0 +1,55 @@
+== constant identities (Lean) ==
+1382400 == 2*691200 : True
+691200 == 115200*6   : True
+115200 == 400*144*2  : True
+1600   == 2*800      : True
+1024   == 2*512, 512==2^9 : True True
+(1/1024)*512 == 1/2  : True
+a0 = 2^36*(3/2)^13   = 13374150672384.0
+loss = 1382400*a0^2  = 2.4726699354142688e+32  log10(loss)= 32.39316614838918
+Big threshold 115200*a0^2 = 2.0605582795118907e+31
+
+== exponent algebra ==
+1/13+1 = 1.0769230769230769  == 14/13 = 1.0769230769230769
+-9/13-1 = -1.6923076923076923  == -22/13 = -1.6923076923076923
+seed 10 + radius 3 = 13 ; steps k^2 * fresh-rank k^8 = k^10 (seeds);
+per-step radius k^1 * steps k^2 = k^3; seeds H^7 * log(3M) H^2 = H^9
+
+== asymptotic coefficients at Lean scale K=(1/2)x^(1/13)(logx)^(-9/13) ==
+      20  logK/logx=-0.0614  hK/logx=0.0232  logQ63/logx=-0.7737  logPhi_1/1024/x=2.343e-22
+      50  logK/logx=0.0089  hK/logx=0.0428  logQ63/logx=1.2945  logPhi_1/1024/x=5.693e-20
+     100  logK/logx=0.0381  hK/logx=0.0550  logQ63/logx=2.1572  logPhi_1/1024/x=5.527e-19
+     200  logK/logx=0.0551  hK/logx=0.0636  logQ63/logx=2.6604  logPhi_1/1024/x=2.025e-18
+     400  logK/logx=0.0648  hK/logx=0.0691  logQ63/logx=2.9481  logPhi_1/1024/x=4.256e-18
+limits: logK/logx->1/13=0.0769 ; logQ63/logx -> 29/13+14/13=43/13=3.3077 (Lean bound 100)
+logPhi_{1/1024}(K)/x -> (1/1024)*(1/8192)*13^-9 = 1.124e-17
+
+== alpha optimisation f(a)=a^(1/13)*(1-a), logD63=a*x ==
+numeric max f=0.757969 at a=0.0714 ; 1/14=0.0714 f(1/14)=0.757969 f(1/2)=0.474039 ratio=1.599
+(alpha only rescales constants: exponent 14/13 unchanged for any fixed a in (0,1))
+
+== f_ratio233: F(log m)/F(log n), m=n/3, as logn grows ==
+logn=   10  ratio=0.9631  (Lean uses crude 1/4; (1/2)^(14/13)=0.4740)
+logn=   20  ratio=0.9718  (Lean uses crude 1/4; (1/2)^(14/13)=0.4740)
+logn=   50  ratio=0.9858  (Lean uses crude 1/4; (1/2)^(14/13)=0.4740)
+logn=  100  ratio=0.9922  (Lean uses crude 1/4; (1/2)^(14/13)=0.4740)
+logn=  400  ratio=0.9978  (Lean uses crude 1/4; (1/2)^(14/13)=0.4740)
+logn= 2000  ratio=0.9995  (Lean uses crude 1/4; (1/2)^(14/13)=0.4740)
+
+== compare slack: needed b vs Lean b ==
+C'~1e32: b_min=(1024C')^(1/13)=4.933e+02 ; Lean b>1024C'=1.024e+35 ; ratio=2.076e+32 (= (1024C')^(12/13))
+C'~1e110: b_min=(1024C')^(1/13)=4.933e+08 ; Lean b>1024C'=1.024e+113 ; ratio=2.076e+104 (= (1024C')^(12/13))
+logPhi_C'(k)/logPhi_{1/1024}(K) ~ 1024C'/b^13 < (1024C')^-12 when b>1024C'
+
+== threshold exponent E table: exponent = 1+1/E, loglog power = -(1+9/E) ==
+E=13  1+1/E=1.0769  -(1+9/E)=-1.6923
+E=12  1+1/E=1.0833  -(1+9/E)=-1.7500
+E=11  1+1/E=1.0909  -(1+9/E)=-1.8182
+E=10  1+1/E=1.1000  -(1+9/E)=-1.9000
+E= 6  1+1/E=1.1667  -(1+9/E)=-2.5000
+E= 3  1+1/E=1.3333  -(1+9/E)=-4.0000
+(4/3 would need E=3; 15/13=1+2/13 is not of form 1+1/E for integer E)
+
+== variable q ==
+q=(logK)^beta: k=K/q, x-exponent stays 14/13, loglog power worsens by -beta (extra).
+q=x^gamma: main exponent becomes 14/13-gamma. q constant: no exponent change.

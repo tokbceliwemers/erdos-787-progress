@@ -1,0 +1,47 @@
+{
+  "universe": "SYM32",
+  "U_min": -32,
+  "U_max": 32,
+  "n": 13,
+  "A": [
+    -14,
+    -10,
+    -8,
+    -6,
+    -4,
+    -2,
+    0,
+    2,
+    4,
+    6,
+    8,
+    10,
+    14
+  ],
+  "M_alpha_exact_BB": 3,
+  "witness_B": [
+    -14,
+    -10,
+    -8
+  ],
+  "edges": 58,
+  "method": "structured",
+  "sha256": "87e3cb9899e4343fca79e94e28feb208c5fbc1eb13490099b534ae13c6ab7c13",
+  "scale_factor_d": 2,
+  "primitive_A": [
+    -7,
+    -5,
+    -4,
+    -3,
+    -2,
+    -1,
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
+  "primitive_alpha_verified": 3
+}

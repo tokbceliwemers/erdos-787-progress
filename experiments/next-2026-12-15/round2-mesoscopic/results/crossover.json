@@ -1,0 +1,35 @@
+[
+  {
+    "name": "S3x-block800+Sidon25",
+    "n": 825,
+    "span": 119474,
+    "D_unif": 1.6442,
+    "Rmax_over_n": 0.9697,
+    "D_cand_core": 31.0903,
+    "how": "projected-gradient from uniform",
+    "eff_support_cand": 160.49,
+    "D_cand_over_D_unif": 18.909
+  },
+  {
+    "name": "S3x-block120+Sidon60",
+    "n": 180,
+    "span": 119942,
+    "D_unif": 4.8695,
+    "Rmax_over_n": 0.6667,
+    "D_cand_core": 42.6375,
+    "how": "projected-gradient from uniform",
+    "eff_support_cand": 113.6,
+    "D_cand_over_D_unif": 8.756
+  },
+  {
+    "name": "S3x-block800+Sidon60",
+    "n": 860,
+    "span": 119851,
+    "D_unif": 1.8598,
+    "Rmax_over_n": 0.9302,
+    "D_cand_core": 50.7967,
+    "how": "projected-gradient from uniform",
+    "eff_support_cand": 201.82,
+    "D_cand_over_D_unif": 27.313
+  }
+]

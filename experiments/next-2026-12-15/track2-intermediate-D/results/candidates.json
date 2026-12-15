@@ -1,0 +1,339 @@
+{
+ "random_density": [
+  {
+   "label": "bern0.5",
+   "n": 4027,
+   "span": 8000,
+   "sumset": 15996,
+   "sumset_over_n": 3.972187732803576,
+   "D_uniform": 2.9831819567694073,
+   "Wlb_uniform": 12013.273739910403,
+   "Wlb_over_span": 1.5016592174888004,
+   "Rmax_ordered": 2101,
+   "Rmax_over_n": 0.5217283337472064,
+   "span_density_n/L": 0.503375,
+   "delta": 0.5
+  },
+  {
+   "label": "bern0.25",
+   "n": 2007,
+   "span": 7986,
+   "sumset": 15956,
+   "sumset_over_n": 7.950174389636273,
+   "D_uniform": 5.942008692479113,
+   "Wlb_uniform": 11925.61144580558,
+   "Wlb_over_span": 1.4933147315058326,
+   "Rmax_ordered": 568,
+   "Rmax_over_n": 0.2830094668659691,
+   "span_density_n/L": 0.25131480090157776,
+   "delta": 0.25
+  },
+  {
+   "label": "bern0.1",
+   "n": 872,
+   "span": 7997,
+   "sumset": 15641,
+   "sumset_over_n": 17.93692660550459,
+   "D_uniform": 13.34845781092771,
+   "Wlb_uniform": 11639.855211128963,
+   "Wlb_over_span": 1.4555277242877283,
+   "Rmax_ordered": 137,
+   "Rmax_over_n": 0.15711009174311927,
+   "span_density_n/L": 0.1090408903338752,
+   "delta": 0.1
+  },
+  {
+   "label": "bern0.03",
+   "n": 221,
+   "span": 7998,
+   "sumset": 11052,
+   "sumset_over_n": 50.009049773755656,
+   "D_uniform": 36.732179014677406,
+   "Wlb_uniform": 8117.811562243706,
+   "Wlb_over_span": 1.0149801903280453,
+   "Rmax_ordered": 18,
+   "Rmax_over_n": 0.08144796380090498,
+   "span_density_n/L": 0.02763190797699425,
+   "delta": 0.03
+  },
+  {
+   "label": "bern0.01",
+   "n": 73,
+   "span": 7831,
+   "sumset": 2450,
+   "sumset_over_n": 33.56164383561644,
+   "D_uniform": 30.638497282822712,
+   "Wlb_uniform": 2236.6103016460584,
+   "Wlb_over_span": 0.28560979461704233,
+   "Rmax_ordered": 6,
+   "Rmax_over_n": 0.0821917808219178,
+   "span_density_n/L": 0.009321925679989785,
+   "delta": 0.01
+  }
+ ],
+ "inhomogeneous": [
+  {
+   "label": "homogeneous q=0.0545",
+   "n": 442,
+   "span": 7985,
+   "sumset": 14846,
+   "sumset_over_n": 33.588235294117645,
+   "D_uniform": 24.60398617518086,
+   "Wlb_uniform": 10874.96188942994,
+   "Wlb_over_span": 1.3619238433850895,
+   "Rmax_ordered": 44,
+   "Rmax_over_n": 0.09954751131221719,
+   "span_density_n/L": 0.05535378835316218
+  },
+  {
+   "label": "inhomogeneous q=0.5 on 10% + 0.005 else",
+   "n": 470,
+   "span": 7985,
+   "sumset": 8792,
+   "sumset_over_n": 18.706382978723404,
+   "D_uniform": 3.631302052434319,
+   "Wlb_uniform": 1706.7119646441297,
+   "Wlb_over_span": 0.2137397576260651,
+   "Rmax_ordered": 248,
+   "Rmax_over_n": 0.5276595744680851,
+   "span_density_n/L": 0.058860363180964305
+  },
+  {
+   "label": "inhomogeneous q=0.2/0.02 halves",
+   "n": 877,
+   "span": 7979,
+   "sumset": 13027,
+   "sumset_over_n": 14.854047890535918,
+   "D_uniform": 8.589147471705713,
+   "Wlb_uniform": 7532.682332685911,
+   "Wlb_over_span": 0.9440634581634179,
+   "Rmax_ordered": 206,
+   "Rmax_over_n": 0.2348916761687571,
+   "span_density_n/L": 0.10991352299786941
+  }
+ ],
+ "mesoscopic": [
+  {
+   "label": "periodic ell=16 P=64",
+   "n": 2000,
+   "span": 7952,
+   "sumset": 7719,
+   "sumset_over_n": 3.8595,
+   "D_uniform": 2.2455421777380318,
+   "Wlb_uniform": 4491.084355476063,
+   "Wlb_over_span": 0.5647741895719395,
+   "Rmax_ordered": 2000,
+   "Rmax_over_n": 1.0,
+   "span_density_n/L": 0.2515090543259557
+  },
+  {
+   "label": "randompos ell=16 P~64",
+   "n": 2000,
+   "span": 7948,
+   "sumset": 15769,
+   "sumset_over_n": 7.8845,
+   "D_uniform": 5.858498994207034,
+   "Wlb_uniform": 11716.997988414068,
+   "Wlb_over_span": 1.4742070946670947,
+   "Rmax_ordered": 650,
+   "Rmax_over_n": 0.325,
+   "span_density_n/L": 0.25163563160543534
+  },
+  {
+   "label": "periodic ell=4 P=64",
+   "n": 500,
+   "span": 7940,
+   "sumset": 1743,
+   "sumset_over_n": 3.486,
+   "D_uniform": 2.1817483658704737,
+   "Wlb_uniform": 1090.8741829352368,
+   "Wlb_over_span": 0.13738969558378297,
+   "Rmax_ordered": 500,
+   "Rmax_over_n": 1.0,
+   "span_density_n/L": 0.06297229219143577
+  },
+  {
+   "label": "randompos ell=4 P~64",
+   "n": 500,
+   "span": 7854,
+   "sumset": 13856,
+   "sumset_over_n": 27.712,
+   "D_uniform": 19.678320850456096,
+   "Wlb_uniform": 9839.160425228049,
+   "Wlb_over_span": 1.2527578845464793,
+   "Rmax_ordered": 68,
+   "Rmax_over_n": 0.136,
+   "span_density_n/L": 0.06366182836771073
+  },
+  {
+   "label": "periodic ell=1 P=64",
+   "n": 125,
+   "span": 7937,
+   "sumset": 249,
+   "sumset_over_n": 1.992,
+   "D_uniform": 1.4999520015359509,
+   "Wlb_uniform": 187.49400019199385,
+   "Wlb_over_span": 0.02362277941186769,
+   "Rmax_ordered": 125,
+   "Rmax_over_n": 1.0,
+   "span_density_n/L": 0.015749023560539248
+  },
+  {
+   "label": "randompos ell=1 P~64",
+   "n": 125,
+   "span": 7640,
+   "sumset": 5848,
+   "sumset_over_n": 46.784,
+   "D_uniform": 38.110499717067654,
+   "Wlb_uniform": 4763.812464633456,
+   "Wlb_over_span": 0.6235356629101383,
+   "Rmax_ordered": 10,
+   "Rmax_over_n": 0.08,
+   "span_density_n/L": 0.016361256544502618
+  }
+ ],
+ "few_blocks": [
+  {
+   "label": "2 blocks len300",
+   "n": 600,
+   "span": 1300,
+   "sumset": 1797,
+   "sumset_over_n": 2.995,
+   "D_uniform": 1.9999888889506172,
+   "Wlb_uniform": 1199.9933333703702,
+   "Wlb_over_span": 0.9230717949002848,
+   "Rmax_ordered": 600,
+   "Rmax_over_n": 1.0,
+   "span_density_n/L": 0.46153846153846156
+  },
+  {
+   "label": "4 blocks len300",
+   "n": 1200,
+   "span": 3300,
+   "sumset": 4193,
+   "sumset_over_n": 3.4941666666666666,
+   "D_uniform": 2.1818060606734004,
+   "Wlb_uniform": 2618.1672728080803,
+   "Wlb_over_span": 0.7933840220630546,
+   "Rmax_ordered": 1200,
+   "Rmax_over_n": 1.0,
+   "span_density_n/L": 0.36363636363636365
+  },
+  {
+   "label": "8 blocks len300",
+   "n": 2400,
+   "span": 7300,
+   "sumset": 8985,
+   "sumset_over_n": 3.74375,
+   "D_uniform": 2.232545736503014,
+   "Wlb_uniform": 5358.109767607234,
+   "Wlb_over_span": 0.7339876393982513,
+   "Rmax_ordered": 2400,
+   "Rmax_over_n": 1.0,
+   "span_density_n/L": 0.3287671232876712
+  }
+ ],
+ "ap": [
+  {
+   "label": "AP step3 in [0,600)",
+   "n": 200,
+   "span": 598,
+   "sumset": 399,
+   "sumset_over_n": 1.995,
+   "D_uniform": 1.4999812502343721,
+   "Wlb_uniform": 299.9962500468744,
+   "Wlb_over_span": 0.5016659699780509,
+   "Rmax_ordered": 200,
+   "Rmax_over_n": 1.0,
+   "span_density_n/L": 0.33444816053511706
+  },
+  {
+   "label": "AP step8 in [0,8000)",
+   "n": 1000,
+   "span": 7993,
+   "sumset": 1999,
+   "sumset_over_n": 1.999,
+   "D_uniform": 1.499999250000375,
+   "Wlb_uniform": 1499.999250000375,
+   "Wlb_over_span": 0.18766411234835167,
+   "Rmax_ordered": 1000,
+   "Rmax_over_n": 1.0,
+   "span_density_n/L": 0.12510947078693857
+  },
+  {
+   "label": "periodic residues mod15<3",
+   "n": 1602,
+   "span": 7998,
+   "sumset": 5335,
+   "sumset_over_n": 3.3302122347066168,
+   "D_uniform": 2.131575209808612,
+   "Wlb_uniform": 3414.7834861133965,
+   "Wlb_over_span": 0.4269546744327828,
+   "Rmax_ordered": 1602,
+   "Rmax_over_n": 1.0,
+   "span_density_n/L": 0.2003000750187547
+  }
+ ],
+ "mesoscopic_transitions": {
+  "nested blocks only": {
+   "|X|": 4000,
+   "|Y|": 1250,
+   "alpha_lb": 694,
+   "how": "window_frac0.5_start0.25",
+   "n_blocks_k": 125
+  },
+  "nested + Bernoulli(0.08) backbone (in pool)": {
+   "|X|": 4000,
+   "|Y|": 1800,
+   "alpha_lb": 85,
+   "how": "window_frac0.5_start0.25",
+   "n_blocks_k": 125
+  }
+ },
+ "sidon": {
+  "greedy_in_[0,4000]": {
+   "label": "greedy Sidon in [0,4000]",
+   "n": 46,
+   "span": 3998,
+   "sumset": 1081,
+   "sumset_over_n": 23.5,
+   "D_uniform": 23.252747252747252,
+   "Wlb_uniform": 1069.6263736263736,
+   "Wlb_over_span": 0.2675403635883876,
+   "Rmax_ordered": 2,
+   "Rmax_over_n": 0.043478260869565216,
+   "span_density_n/L": 0.01150575287643822
+  },
+  "source_to_sparse_target": {
+   "|S|": 46,
+   "|Y|": 15,
+   "alpha_lb": 21,
+   "how": "window_frac0.5_start0.25"
+  },
+  "block200+Sidon": {
+   "n": 246,
+   "span": 5998,
+   "sumset_size_|F+F|": 4927,
+   "D_uniform": 2.6988516732879795,
+   "W_lower_uniform(=1/E_unif)": 663.9175116288429,
+   "W_lower_best": 3153.974391227583,
+   "D_cand": 28.63468354946787
+  },
+  "block1000+Sidon": {
+   "n": 1046,
+   "span": 5998,
+   "sumset_size_|F+F|": 7347,
+   "D_uniform": 1.7100381638084186,
+   "W_lower_uniform(=1/E_unif)": 1788.6999193436059,
+   "W_lower_best": 5906.26234090285,
+   "D_cand": 27.397922830857016
+  }
+ },
+ "ap_residue_check": {
+  "X": 600,
+  "APstep3_target": 200,
+  "alpha_lb": 200,
+  "how": "residue_mod3_r1",
+  "nonmain_residue_class_size": 200
+ }
+}
