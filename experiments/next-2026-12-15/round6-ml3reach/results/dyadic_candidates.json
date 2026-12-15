@@ -1,0 +1,425 @@
+{
+  "AP_toy": {
+    "n": 4513,
+    "span": 119996,
+    "maxgap": 101,
+    "E_unif": 1.4089332513932406e-05,
+    "W_lb_unif(1/E)": 70975.68312843337,
+    "D_unif": 15.726940644456763,
+    "R": 2300,
+    "residues": {
+      "2": {
+        "min": 2256,
+        "max": 2257,
+        "zeros": 0
+      },
+      "3": {
+        "min": 1502,
+        "max": 1506,
+        "zeros": 0
+      },
+      "4": {
+        "min": 1125,
+        "max": 1132,
+        "zeros": 0
+      },
+      "8": {
+        "min": 561,
+        "max": 567,
+        "zeros": 0
+      },
+      "16": {
+        "min": 280,
+        "max": 285,
+        "zeros": 0
+      },
+      "101": {
+        "min": 31,
+        "max": 1189,
+        "zeros": 0
+      },
+      "256": {
+        "min": 15,
+        "max": 20,
+        "zeros": 0
+      },
+      "257": {
+        "min": 15,
+        "max": 20,
+        "zeros": 0
+      }
+    },
+    "cover": {
+      "rho_gap": 1.8060046900703435,
+      "rho_crude": 1.8060046900703435,
+      "sumB": 814.049916628746,
+      "S1": 0.03812983428221644
+    }
+  },
+  "AP_plus_R5randomblocks": {
+    "n": 8221,
+    "span": 119996,
+    "maxgap": 101,
+    "E_unif": 6.444760703508064e-06,
+    "W_lb_unif(1/E)": 155164.79912988422,
+    "D_unif": 18.874200113110838,
+    "R": 2661,
+    "residues": {
+      "2": {
+        "min": 4109,
+        "max": 4112,
+        "zeros": 0
+      },
+      "3": {
+        "min": 2729,
+        "max": 2753,
+        "zeros": 0
+      },
+      "4": {
+        "min": 2051,
+        "max": 2061,
+        "zeros": 0
+      },
+      "8": {
+        "min": 1017,
+        "max": 1034,
+        "zeros": 0
+      },
+      "16": {
+        "min": 505,
+        "max": 518,
+        "zeros": 0
+      },
+      "101": {
+        "min": 57,
+        "max": 1189,
+        "zeros": 0
+      },
+      "256": {
+        "min": 24,
+        "max": 44,
+        "zeros": 0
+      },
+      "257": {
+        "min": 23,
+        "max": 42,
+        "zeros": 0
+      }
+    },
+    "cover": {
+      "rho_gap": 1041.9504949774587,
+      "rho_crude": 13.282125718362556,
+      "sumB": 7078.235553065857,
+      "S1": 0.03812983428221644
+    }
+  },
+  "AP_plus_periodic257_blocks": {
+    "n": 11701,
+    "span": 119996,
+    "maxgap": 98,
+    "E_unif": 1.3424047156227335e-05,
+    "W_lb_unif(1/E)": 74493.1828950039,
+    "D_unif": 6.3663945726864295,
+    "R": 8610,
+    "residues": {
+      "2": {
+        "min": 5849,
+        "max": 5852,
+        "zeros": 0
+      },
+      "3": {
+        "min": 3888,
+        "max": 3914,
+        "zeros": 0
+      },
+      "4": {
+        "min": 2921,
+        "max": 2928,
+        "zeros": 0
+      },
+      "8": {
+        "min": 1459,
+        "max": 1465,
+        "zeros": 0
+      },
+      "16": {
+        "min": 729,
+        "max": 734,
+        "zeros": 0
+      },
+      "101": {
+        "min": 101,
+        "max": 1189,
+        "zeros": 0
+      },
+      "256": {
+        "min": 30,
+        "max": 52,
+        "zeros": 0
+      },
+      "257": {
+        "min": 15,
+        "max": 467,
+        "zeros": 0
+      }
+    },
+    "cover": {
+      "rho_gap": 8936.88061772815,
+      "rho_crude": 25.48167774907782,
+      "sumB": 22343.11113419596,
+      "S1": 0.03812983428221644
+    }
+  },
+  "AP_plus_dyadic256_blocks": {
+    "n": 11745,
+    "span": 119996,
+    "maxgap": 99,
+    "E_unif": 1.3381132496394928e-05,
+    "W_lb_unif(1/E)": 74732.09014778193,
+    "D_unif": 6.362885495766874,
+    "R": 8220,
+    "residues": {
+      "2": {
+        "min": 5872,
+        "max": 5873,
+        "zeros": 0
+      },
+      "3": {
+        "min": 3913,
+        "max": 3916,
+        "zeros": 0
+      },
+      "4": {
+        "min": 2934,
+        "max": 2938,
+        "zeros": 0
+      },
+      "8": {
+        "min": 1466,
+        "max": 1470,
+        "zeros": 0
+      },
+      "16": {
+        "min": 731,
+        "max": 737,
+        "zeros": 0
+      },
+      "101": {
+        "min": 94,
+        "max": 1189,
+        "zeros": 0
+      },
+      "256": {
+        "min": 15,
+        "max": 469,
+        "zeros": 0
+      },
+      "257": {
+        "min": 31,
+        "max": 51,
+        "zeros": 0
+      }
+    },
+    "cover": {
+      "rho_gap": 8978.345645081436,
+      "rho_crude": 25.491964820064936,
+      "sumB": 22435.312681166266,
+      "S1": 0.03812983428221644
+    }
+  },
+  "AP_plus_twolevel_blocks_list": {
+    "b_c": 29,
+    "Lf": 64
+  },
+  "AP_plus_twolevel": {
+    "n": 6314,
+    "span": 119996,
+    "maxgap": 101,
+    "E_unif": 8.22943216962249e-06,
+    "W_lb_unif(1/E)": 121515.06682214663,
+    "D_unif": 19.2453384260606,
+    "R": 2416,
+    "residues": {
+      "2": {
+        "min": 3156,
+        "max": 3158,
+        "zeros": 0
+      },
+      "3": {
+        "min": 2103,
+        "max": 2106,
+        "zeros": 0
+      },
+      "4": {
+        "min": 1573,
+        "max": 1583,
+        "zeros": 0
+      },
+      "8": {
+        "min": 783,
+        "max": 792,
+        "zeros": 0
+      },
+      "16": {
+        "min": 390,
+        "max": 401,
+        "zeros": 0
+      },
+      "101": {
+        "min": 42,
+        "max": 1189,
+        "zeros": 0
+      },
+      "256": {
+        "min": 15,
+        "max": 31,
+        "zeros": 0
+      },
+      "257": {
+        "min": 17,
+        "max": 34,
+        "zeros": 0
+      }
+    },
+    "cover": {
+      "rho_gap": 127.46624838010848,
+      "rho_crude": 7.188374470868995,
+      "sumB": 2681.7396409066832,
+      "S1": 0.03812983428221644
+    }
+  },
+  "dyadic256_blocks_alone": {
+    "n": 7504,
+    "span": 119824,
+    "maxgap": 241,
+    "E_unif": 5.934348510838333e-05,
+    "W_lb_unif(1/E)": 16851.0494146683,
+    "D_unif": 2.2456089305261595,
+    "R": 7504,
+    "residues": {
+      "2": {
+        "min": 3752,
+        "max": 3752,
+        "zeros": 0
+      },
+      "3": {
+        "min": 2501,
+        "max": 2502,
+        "zeros": 0
+      },
+      "4": {
+        "min": 1876,
+        "max": 1876,
+        "zeros": 0
+      },
+      "8": {
+        "min": 938,
+        "max": 938,
+        "zeros": 0
+      },
+      "16": {
+        "min": 469,
+        "max": 469,
+        "zeros": 0
+      },
+      "101": {
+        "min": 73,
+        "max": 76,
+        "zeros": 0
+      },
+      "256": {
+        "min": 0,
+        "max": 469,
+        "zeros": 240
+      },
+      "257": {
+        "min": 16,
+        "max": 32,
+        "zeros": 0
+      }
+    },
+    "cover": {
+      "rho_gap": 0.6263326226012793,
+      "rho_crude": 10.001332622601279,
+      "sumB": 0.0,
+      "S1": 0.0
+    }
+  },
+  "cantor_base4_s6": {
+    "N": 4096,
+    "n": 64,
+    "E_unif": 0.002780914306640625,
+    "D_unif": 5.618655692729766,
+    "R": 64,
+    "residues": {
+      "2": {
+        "min": 32,
+        "max": 32,
+        "zeros": 0
+      },
+      "4": {
+        "min": 0,
+        "max": 32,
+        "zeros": 2
+      },
+      "8": {
+        "min": 0,
+        "max": 16,
+        "zeros": 4
+      },
+      "16": {
+        "min": 0,
+        "max": 16,
+        "zeros": 12
+      },
+      "64": {
+        "min": 0,
+        "max": 8,
+        "zeros": 56
+      },
+      "256": {
+        "min": 0,
+        "max": 4,
+        "zeros": 240
+      }
+    }
+  },
+  "alpha_lb_toy_Acap10": {
+    "AP_toy": {
+      "X_random_2n_alpha_lb": 708,
+      "X_interval_2n_alpha_lb": 631,
+      "X_equals_F_alpha_lb(ratio1)": 8
+    },
+    "AP_plus_R5randomblocks": {
+      "X_random_2n_alpha_lb": 241,
+      "X_interval_2n_alpha_lb": 314,
+      "X_equals_F_alpha_lb(ratio1)": 112
+    },
+    "AP_plus_periodic257_blocks": {
+      "X_random_2n_alpha_lb": 684,
+      "X_interval_2n_alpha_lb": 616,
+      "X_equals_F_alpha_lb(ratio1)": 12
+    },
+    "AP_plus_dyadic256_blocks": {
+      "X_random_2n_alpha_lb": 694,
+      "X_interval_2n_alpha_lb": 643,
+      "X_equals_F_alpha_lb(ratio1)": 12
+    },
+    "AP_plus_twolevel": {
+      "X_random_2n_alpha_lb": 366,
+      "X_interval_2n_alpha_lb": 476,
+      "X_equals_F_alpha_lb(ratio1)": 34
+    },
+    "dyadic256_blocks_alone": {
+      "X_random_2n_alpha_lb": 6066,
+      "X_interval_2n_alpha_lb": 5690,
+      "X_equals_F_alpha_lb(ratio1)": 4
+    }
+  },
+  "meta": {
+    "N": 120000,
+    "A_cap_toy": 10,
+    "seed": 20261215,
+    "note": "Toy only: literal thr<1 at this N; alpha_lb are lower bounds (greedy verified independent sets), never upper bounds certifying cheapness."
+  }
+}

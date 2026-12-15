@@ -1,0 +1,34 @@
+{
+  "N": 240,
+  "sizes": [
+    240,
+    80,
+    27
+  ],
+  "alpha0": 27,
+  "status0": "OPTIMAL",
+  "edges0": 4838,
+  "alpha1": 32,
+  "status1": "OPTIMAL",
+  "edges1": 213,
+  "per_class_checks": 335,
+  "per_class_violations": 0,
+  "per_class_worst_ratio": [
+    0.09876543209876543,
+    0,
+    17,
+    2,
+    8,
+    81
+  ],
+  "iterated_checks": 151,
+  "iterated_violations": 0,
+  "iterated_worst": [
+    0.0044755244755244755,
+    16,
+    9,
+    16,
+    3575
+  ],
+  "seed": 20261215
+}

@@ -39,6 +39,7 @@ import Erdos787Analytic.Sub570ChangGeneral
 import Erdos787Analytic.Sub571W1
 import Erdos787Analytic.Sub572W2W3
 import Erdos787Analytic.Sub573Retention
+import Erdos787Analytic.Sub574RetentionStage2
 import Erdos787Analytic.TuranConflict
 import Erdos787Analytic.MidpointCount
 import Erdos787Analytic.Sub148DyadicChain
