@@ -1,0 +1,369 @@
+[
+ {
+  "name": "two_fullX_Zstep1",
+  "n": 600,
+  "t_bands": [
+   400,
+   200
+  ],
+  "alpha": 401,
+  "status": "OPTIMAL",
+  "bound": 401.0,
+  "max_t_over_alpha": 0.9975062344139651,
+  "alpha_over_sqrtn": 16.370756447600908
+ },
+ {
+  "name": "two_fullX_Zstep2",
+  "n": 400,
+  "t_bands": [
+   201,
+   199
+  ],
+  "alpha": 300,
+  "status": "OPTIMAL",
+  "bound": 300.0,
+  "max_t_over_alpha": 0.67,
+  "alpha_over_sqrtn": 15.0
+ },
+ {
+  "name": "two_fullX_Zstep3",
+  "n": 334,
+  "t_bands": [
+   134,
+   200
+  ],
+  "alpha": 201,
+  "status": "OPTIMAL",
+  "bound": 201.0,
+  "max_t_over_alpha": 0.9950248756218906,
+  "alpha_over_sqrtn": 10.998230668808112
+ },
+ {
+  "name": "two_fullX_Zstep4",
+  "n": 300,
+  "t_bands": [
+   102,
+   198
+  ],
+  "alpha": 200,
+  "status": "OPTIMAL",
+  "bound": 200.0,
+  "max_t_over_alpha": 0.99,
+  "alpha_over_sqrtn": 11.547005383792515
+ },
+ {
+  "name": "two_fullX_Zstep6",
+  "n": 267,
+  "t_bands": [
+   69,
+   198
+  ],
+  "alpha": 168,
+  "status": "OPTIMAL",
+  "bound": 168.0,
+  "max_t_over_alpha": 1.1785714285714286,
+  "alpha_over_sqrtn": 10.281433030883358
+ },
+ {
+  "name": "two_fullX_Zstep8",
+  "n": 250,
+  "t_bands": [
+   54,
+   196
+  ],
+  "alpha": 150,
+  "status": "OPTIMAL",
+  "bound": 150.0,
+  "max_t_over_alpha": 1.3066666666666666,
+  "alpha_over_sqrtn": 9.486832980505138
+ },
+ {
+  "name": "two_fullX_Zstep12",
+  "n": 234,
+  "t_bands": [
+   36,
+   198
+  ],
+  "alpha": 135,
+  "status": "OPTIMAL",
+  "bound": 135.0,
+  "max_t_over_alpha": 1.4666666666666666,
+  "alpha_over_sqrtn": 8.82522608121828
+ },
+ {
+  "name": "two_fullX_Zstep16",
+  "n": 225,
+  "t_bands": [
+   33,
+   192
+  ],
+  "alpha": 128,
+  "status": "OPTIMAL",
+  "bound": 128.0,
+  "max_t_over_alpha": 1.5,
+  "alpha_over_sqrtn": 8.533333333333333
+ },
+ {
+  "name": "two_fullX_Zstep24",
+  "n": 217,
+  "t_bands": [
+   25,
+   192
+  ],
+  "alpha": 121,
+  "status": "OPTIMAL",
+  "bound": 121.0,
+  "max_t_over_alpha": 1.5867768595041323,
+  "alpha_over_sqrtn": 8.214015222955782
+ },
+ {
+  "name": "two_Xstep2_Zstep3",
+  "n": 234,
+  "t_bands": [
+   134,
+   100
+  ],
+  "alpha": 168,
+  "status": "OPTIMAL",
+  "bound": 168.0,
+  "max_t_over_alpha": 0.7976190476190477,
+  "alpha_over_sqrtn": 10.982503567738306
+ },
+ {
+  "name": "two_Xstep3_Zstep3",
+  "n": 201,
+  "t_bands": [
+   134,
+   67
+  ],
+  "alpha": 134,
+  "status": "OPTIMAL",
+  "bound": 134.0,
+  "max_t_over_alpha": 1.0,
+  "alpha_over_sqrtn": 9.451631252505218
+ },
+ {
+  "name": "two_Xstep4_Zstep3",
+  "n": 184,
+  "t_bands": [
+   134,
+   50
+  ],
+  "alpha": 151,
+  "status": "OPTIMAL",
+  "bound": 151.0,
+  "max_t_over_alpha": 0.8874172185430463,
+  "alpha_over_sqrtn": 11.131867689694733
+ },
+ {
+  "name": "two_Xstep2_Zstep6",
+  "n": 167,
+  "t_bands": [
+   68,
+   99
+  ],
+  "alpha": 167,
+  "status": "OPTIMAL",
+  "bound": 167.0,
+  "max_t_over_alpha": 0.592814371257485,
+  "alpha_over_sqrtn": 12.922847983320086
+ },
+ {
+  "name": "two_Xstep3_Zstep6",
+  "n": 134,
+  "t_bands": [
+   68,
+   66
+  ],
+  "alpha": 101,
+  "status": "OPTIMAL",
+  "bound": 101.0,
+  "max_t_over_alpha": 0.6732673267326733,
+  "alpha_over_sqrtn": 8.725071098371737
+ },
+ {
+  "name": "two_Xstep4_Zstep6",
+  "n": 117,
+  "t_bands": [
+   67,
+   50
+  ],
+  "alpha": 117,
+  "status": "OPTIMAL",
+  "bound": 117.0,
+  "max_t_over_alpha": 0.5726495726495726,
+  "alpha_over_sqrtn": 10.816653826391967
+ },
+ {
+  "name": "two_Xstep2_Zstep12",
+  "n": 134,
+  "t_bands": [
+   35,
+   99
+  ],
+  "alpha": 134,
+  "status": "OPTIMAL",
+  "bound": 134.0,
+  "max_t_over_alpha": 0.7388059701492538,
+  "alpha_over_sqrtn": 11.575836902790225
+ },
+ {
+  "name": "two_Xstep3_Zstep12",
+  "n": 101,
+  "t_bands": [
+   35,
+   66
+  ],
+  "alpha": 84,
+  "status": "OPTIMAL",
+  "bound": 84.0,
+  "max_t_over_alpha": 0.7857142857142857,
+  "alpha_over_sqrtn": 8.358312397763909
+ },
+ {
+  "name": "two_Xstep4_Zstep12",
+  "n": 84,
+  "t_bands": [
+   34,
+   50
+  ],
+  "alpha": 84,
+  "status": "OPTIMAL",
+  "bound": 84.0,
+  "max_t_over_alpha": 0.5952380952380952,
+  "alpha_over_sqrtn": 9.16515138991168
+ },
+ {
+  "name": "two_fullX_Z_extremes",
+  "n": 202,
+  "t_bands": [
+   2,
+   200
+  ],
+  "alpha": 201,
+  "status": "OPTIMAL",
+  "bound": 201.0,
+  "max_t_over_alpha": 0.9950248756218906,
+  "alpha_over_sqrtn": 14.142310649078867
+ },
+ {
+  "name": "two_fullX_Z_midcluster",
+  "n": 250,
+  "t_bands": [
+   126,
+   124
+  ],
+  "alpha": 150,
+  "status": "OPTIMAL",
+  "bound": 150.0,
+  "max_t_over_alpha": 0.84,
+  "alpha_over_sqrtn": 9.486832980505138
+ },
+ {
+  "name": "two_fullX_Z_topcluster",
+  "n": 250,
+  "t_bands": [
+   50,
+   200
+  ],
+  "alpha": 225,
+  "status": "OPTIMAL",
+  "bound": 225.0,
+  "max_t_over_alpha": 0.8888888888888888,
+  "alpha_over_sqrtn": 14.230249470757707
+ },
+ {
+  "name": "two_fullX_Z_botcluster",
+  "n": 250,
+  "t_bands": [
+   225,
+   25
+  ],
+  "alpha": 226,
+  "status": "OPTIMAL",
+  "bound": 226.0,
+  "max_t_over_alpha": 0.995575221238938,
+  "alpha_over_sqrtn": 14.293495023961075
+ },
+ {
+  "name": "two_fullX_Zrand20",
+  "n": 220,
+  "t_bands": [
+   20,
+   200
+  ],
+  "alpha": 72,
+  "status": "FEASIBLE",
+  "bound": 79.0,
+  "max_t_over_alpha": 2.7777777777777777,
+  "alpha_over_sqrtn": 4.854239009735343
+ },
+ {
+  "name": "two_fullX_Zrand50",
+  "n": 250,
+  "t_bands": [
+   51,
+   199
+  ],
+  "alpha": 71,
+  "status": "FEASIBLE",
+  "bound": 83.0,
+  "max_t_over_alpha": 2.8028169014084505,
+  "alpha_over_sqrtn": 4.490434277439099
+ },
+ {
+  "name": "two_fullX_Zrand100",
+  "n": 300,
+  "t_bands": [
+   100,
+   200
+  ],
+  "alpha": 105,
+  "status": "OPTIMAL",
+  "bound": 105.0,
+  "max_t_over_alpha": 1.9047619047619047,
+  "alpha_over_sqrtn": 6.0621778264910695
+ },
+ {
+  "name": "three_full_d2",
+  "n": 500,
+  "t_bands": [
+   201,
+   200,
+   99
+  ],
+  "alpha": 300,
+  "status": "OPTIMAL",
+  "bound": 300.0,
+  "max_t_over_alpha": 0.67,
+  "alpha_over_sqrtn": 13.416407864998737
+ },
+ {
+  "name": "three_full_d4",
+  "n": 400,
+  "t_bands": [
+   102,
+   199,
+   99
+  ],
+  "alpha": 200,
+  "status": "OPTIMAL",
+  "bound": 200.0,
+  "max_t_over_alpha": 0.995,
+  "alpha_over_sqrtn": 10.0
+ },
+ {
+  "name": "three_full_d8",
+  "n": 350,
+  "t_bands": [
+   54,
+   198,
+   98
+  ],
+  "alpha": 150,
+  "status": "OPTIMAL",
+  "bound": 150.0,
+  "max_t_over_alpha": 1.32,
+  "alpha_over_sqrtn": 8.017837257372731
+ }
+]

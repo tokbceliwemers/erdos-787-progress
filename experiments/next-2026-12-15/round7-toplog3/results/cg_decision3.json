@@ -1,0 +1,13 @@
+[
+ {
+  "N": 32,
+  "B": 4,
+  "k": 21,
+  "method": "cg_decision3",
+  "status_note": "TIME_BUDGET_EXCEEDED",
+  "iterations": 283,
+  "n_constraints": 8016,
+  "init_constraints": 3059,
+  "seconds": 120.69
+ }
+]

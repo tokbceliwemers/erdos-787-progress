@@ -1,0 +1,130 @@
+{
+  "meta": {
+    "N": 120000,
+    "A_cap_toy": 10,
+    "seed": 20261215,
+    "n": 6314,
+    "n_AP": 4513,
+    "n_D": 1856,
+    "b_c": 29,
+    "ell_cluster": 217,
+    "note": "Toy only. alpha_lb are rigorous lower bounds (verified greedy independent sets); they never certify cheapness. Residue minima are toy-pattern checks, not the all-m RP proof (HCAP.md S5)."
+  },
+  "gap_D_empty_checks": [
+    {
+      "gap": [
+        1,
+        194
+      ],
+      "len": 194,
+      "D_points_in_gap": 0
+    },
+    {
+      "gap": [
+        259,
+        4288
+      ],
+      "len": 4030,
+      "D_points_in_gap": 0
+    },
+    {
+      "gap": [
+        4353,
+        8417
+      ],
+      "len": 4065,
+      "D_points_in_gap": 0
+    },
+    {
+      "gap": [
+        8482,
+        12435
+      ],
+      "len": 3954,
+      "D_points_in_gap": 0
+    },
+    {
+      "gap": [
+        12500,
+        16675
+      ],
+      "len": 4176,
+      "D_points_in_gap": 0
+    },
+    {
+      "gap": [
+        16740,
+        20737
+      ],
+      "len": 3998,
+      "D_points_in_gap": 0
+    },
+    {
+      "gap": [
+        20802,
+        24851
+      ],
+      "len": 4050,
+      "D_points_in_gap": 0
+    },
+    {
+      "gap": [
+        24916,
+        28814
+      ],
+      "len": 3899,
+      "D_points_in_gap": 0
+    }
+  ],
+  "alpha_lb": {
+    "X_cluster_FAP+centred_slots": {
+      "|X|": 10569,
+      "alpha_lb_greedy": 166,
+      "A_cap": 10,
+      "certified_not_cheap_by_lb": true
+    },
+    "X_random_2n": {
+      "|X|": 12628,
+      "alpha_lb_greedy": 362,
+      "A_cap": 10,
+      "certified_not_cheap_by_lb": true
+    }
+  },
+  "residue_minima_toy": {
+    "2": {
+      "min": 3156,
+      "zeros": 0,
+      "max": 3158
+    },
+    "3": {
+      "min": 2103,
+      "zeros": 0,
+      "max": 2106
+    },
+    "7": {
+      "min": 897,
+      "zeros": 0,
+      "max": 908
+    },
+    "16": {
+      "min": 390,
+      "zeros": 0,
+      "max": 401
+    },
+    "101": {
+      "min": 42,
+      "zeros": 0,
+      "max": 1189
+    },
+    "257": {
+      "min": 17,
+      "zeros": 0,
+      "max": 34
+    },
+    "1000": {
+      "min": 2,
+      "zeros": 0,
+      "max": 12
+    }
+  }
+}

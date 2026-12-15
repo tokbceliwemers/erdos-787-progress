@@ -1,0 +1,222 @@
+{
+  "meta": {
+    "N": 120000,
+    "A_cap_toy": 10,
+    "seed": 20261215,
+    "primes": [
+      101,
+      103,
+      107,
+      109
+    ],
+    "S_coarse": 4096,
+    "Lc": 512,
+    "Lf": 64,
+    "b_c": 29,
+    "n_AP": 4513,
+    "n_D": 1856,
+    "n_F": 6314,
+    "eps_toy_|D|/n": 0.2939499524865379,
+    "note": "Toy distortion: literal N/A_cap^7=0.012; use ratio_avg_over_threshold. Toy primes/gaps do NOT satisfy asymptotic exponent relations (p_i << A^6.4, gap << A^11)."
+  },
+  "degD": [
+    {
+      "name": "P_random_from_Xrand2n",
+      "m": 12135,
+      "sum_degD": 1150010,
+      "avg_degD": 94.76802637000412,
+      "max_degD": 128,
+      "frac_x_with_degD>0": 1.0,
+      "turan_threshold_|P|/A_cap": 1213.5,
+      "ratio_avg_over_threshold": 0.07809478893284229,
+      "ratio_avg_over_|D|": 0.051060359035562566,
+      "literal_|P|*N/A_cap^7": 145.62,
+      "ratio_sum_over_literal_bound": 7897.335530833677
+    },
+    {
+      "name": "P_interval_[1,2n]",
+      "m": 12153,
+      "sum_degD": 1052934,
+      "avg_degD": 86.63984201431745,
+      "max_degD": 127,
+      "frac_x_with_degD>0": 1.0,
+      "turan_threshold_|P|/A_cap": 1215.3,
+      "ratio_avg_over_threshold": 0.07129090925229775,
+      "ratio_avg_over_|D|": 0.04668094936116242,
+      "literal_|P|*N/A_cap^7": 145.836,
+      "ratio_sum_over_literal_bound": 7219.986834526454
+    },
+    {
+      "name": "P_equals_F_AP_backbone",
+      "m": 4513,
+      "sum_degD": 146638,
+      "avg_degD": 32.49235541768225,
+      "max_degD": 45,
+      "frac_x_with_degD>0": 1.0,
+      "turan_threshold_|P|/A_cap": 451.3,
+      "ratio_avg_over_threshold": 0.0719972422284118,
+      "ratio_avg_over_|D|": 0.01750665701383742,
+      "literal_|P|*N/A_cap^7": 54.156,
+      "ratio_sum_over_literal_bound": 2707.6962848068542
+    },
+    {
+      "name": "P_equals_D_minus_AP",
+      "m": 1801,
+      "sum_degD": 299476,
+      "avg_degD": 166.28317601332594,
+      "max_degD": 266,
+      "frac_x_with_degD>0": 1.0,
+      "turan_threshold_|P|/A_cap": 180.1,
+      "ratio_avg_over_threshold": 0.9232824875809326,
+      "ratio_avg_over_|D|": 0.0895922284554558,
+      "literal_|P|*N/A_cap^7": 21.612,
+      "ratio_sum_over_literal_bound": 13856.931334443829
+    },
+    {
+      "name": "P_equals_F",
+      "m": 6314,
+      "sum_degD": 576996,
+      "avg_degD": 91.38359201773837,
+      "max_degD": 304,
+      "frac_x_with_degD>0": 1.0,
+      "turan_threshold_|P|/A_cap": 631.4,
+      "ratio_avg_over_threshold": 0.14473169467491032,
+      "ratio_avg_over_|D|": 0.04923684914748834,
+      "literal_|P|*N/A_cap^7": 75.768,
+      "ratio_sum_over_literal_bound": 7615.29933481153
+    },
+    {
+      "name": "P_slot_clusters_centred_on_blocks_ell=217",
+      "m": 6056,
+      "sum_degD": 2789652,
+      "avg_degD": 460.64266842800527,
+      "max_degD": 652,
+      "frac_x_with_degD>0": 1.0,
+      "turan_threshold_|P|/A_cap": 605.6,
+      "ratio_avg_over_threshold": 0.7606384881572081,
+      "ratio_avg_over_|D|": 0.24819109290302008,
+      "literal_|P|*N/A_cap^7": 72.672,
+      "ratio_sum_over_literal_bound": 38386.88903566711
+    },
+    {
+      "name": "P_slot_clusters_fixed_offset_ell=217",
+      "m": 6057,
+      "sum_degD": 2780500,
+      "avg_degD": 459.05563810467225,
+      "max_degD": 654,
+      "frac_x_with_degD>0": 1.0,
+      "turan_threshold_|P|/A_cap": 605.7,
+      "ratio_avg_over_threshold": 0.7578927490583989,
+      "ratio_avg_over_|D|": 0.24733601190984497,
+      "literal_|P|*N/A_cap^7": 72.684,
+      "ratio_sum_over_literal_bound": 38254.63650872269
+    },
+    {
+      "name": "P_arthmetic_step=19",
+      "m": 6076,
+      "sum_degD": 290674,
+      "avg_degD": 47.83969716919026,
+      "max_degD": 52,
+      "frac_x_with_degD>0": 1.0,
+      "turan_threshold_|P|/A_cap": 607.6,
+      "ratio_avg_over_threshold": 0.0787355121283579,
+      "ratio_avg_over_|D|": 0.02577569890581372,
+      "literal_|P|*N/A_cap^7": 72.912,
+      "ratio_sum_over_literal_bound": 3986.6414307658542
+    }
+  ],
+  "gap_local": {
+    "random": {
+      "n_gaps": 30,
+      "max_gap_length": 5048,
+      "max_pool_in_one_gap": 463,
+      "avg_pool_per_gap": 397.8,
+      "best_gap": [
+        114953,
+        120000
+      ],
+      "best_gap_len": 5048,
+      "local_Ti": [
+        47.054416110733996,
+        46.964548287318664,
+        46.78980529734442,
+        46.7049301307855
+      ],
+      "local_sum_Ti": 187.51369982618257,
+      "local_turan_ratio_pool_over_sumTi": 2.4560549202891098
+    },
+    "interval": {
+      "n_gaps": 30,
+      "max_gap_length": 5048,
+      "max_pool_in_one_gap": 3910,
+      "avg_pool_per_gap": 396.8666666666667,
+      "best_gap": [
+        4353,
+        8417
+      ],
+      "best_gap_len": 4065,
+      "local_Ti": [
+        45.68070552498686,
+        45.608337715521074,
+        45.467622530448715,
+        45.39927515484213
+      ],
+      "local_sum_Ti": 182.1559409257988,
+      "local_turan_ratio_pool_over_sumTi": 21.347928875449593
+    },
+    "cluster_centred": {
+      "n_gaps": 30,
+      "max_gap_length": 5048,
+      "max_pool_in_one_gap": 149,
+      "avg_pool_per_gap": 141.83333333333334,
+      "best_gap": [
+        33057,
+        37064
+      ],
+      "best_gap_len": 4008,
+      "local_Ti": [
+        45.601049875559,
+        45.529696817665055,
+        45.390954760649066,
+        45.32356576152701
+      ],
+      "local_sum_Ti": 181.8452672154001,
+      "local_turan_ratio_pool_over_sumTi": 0.8148966733958237
+    }
+  },
+  "alpha_lb": {
+    "X_random_2n": {
+      "alpha_lb_greedy": 362,
+      "A_cap": 10,
+      "certified_not_cheap_by_lb": true
+    },
+    "X_interval_2n": {
+      "alpha_lb_greedy": 458,
+      "A_cap": 10,
+      "certified_not_cheap_by_lb": true
+    }
+  },
+  "blocks_first_few": [
+    [
+      195,
+      258
+    ],
+    [
+      4289,
+      4352
+    ],
+    [
+      8418,
+      8481
+    ],
+    [
+      12436,
+      12499
+    ],
+    [
+      16676,
+      16739
+    ]
+  ],
+  "gaps_count": 30
+}

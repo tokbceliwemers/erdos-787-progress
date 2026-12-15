@@ -1,0 +1,100 @@
+[
+ {
+  "file": "alpha_witness_layered_depth1multi_t20.json",
+  "n": 1260,
+  "k_desc": 40,
+  "witness_size": 1122,
+  "witness_independent": true,
+  "alpha_claimed": 1122
+ },
+ {
+  "file": "alpha_witness_layered_single_s30.json",
+  "n": 627,
+  "k_desc": 31,
+  "witness_size": 378,
+  "witness_independent": true,
+  "alpha_claimed": 378
+ },
+ {
+  "file": "alpha_witness_layered_single_s40.json",
+  "n": 1102,
+  "k_desc": 41,
+  "witness_size": 684,
+  "witness_independent": true,
+  "alpha_claimed": 684
+ },
+ {
+  "file": "moderate_randS_s12_M010s_d1.json",
+  "n": 69,
+  "k_desc": 13,
+  "witness_size": 22,
+  "witness_independent": true,
+  "alpha_claimed": 22
+ },
+ {
+  "file": "moderate_randS_s12_M04s2_d2_t1.json",
+  "n": 163,
+  "k_desc": 21,
+  "witness_size": 41,
+  "witness_independent": true,
+  "alpha_claimed": 41
+ },
+ {
+  "file": "moderate_randS_s16_M020s_d2.json",
+  "n": 148,
+  "k_desc": 20,
+  "witness_size": 34,
+  "witness_independent": true,
+  "alpha_claimed": 34
+ },
+ {
+  "file": "moderate_randS_s20_M010s_d1.json",
+  "n": 143,
+  "k_desc": 21,
+  "witness_size": 32,
+  "witness_independent": true,
+  "alpha_claimed": 32
+ },
+ {
+  "file": "moderate_randS_s20_M010s_d2.json",
+  "n": 168,
+  "k_desc": 23,
+  "witness_size": 37,
+  "witness_independent": true,
+  "alpha_claimed": 37
+ },
+ {
+  "file": "moderate_randS_s20_M040s_d1.json",
+  "n": 280,
+  "k_desc": 24,
+  "witness_size": 57,
+  "witness_independent": true,
+  "alpha_claimed": 57
+ },
+ {
+  "file": "moderate_randS_s24_M02s2_d1_t1.json",
+  "n": 431,
+  "k_desc": 30,
+  "witness_size": 76,
+  "witness_independent": true,
+  "alpha_claimed": 76
+ },
+ {
+  "file": "moderate_sidonS_s12_M04s2_d2.json",
+  "n": 154,
+  "k_desc": 19,
+  "witness_size": 40,
+  "witness_independent": true,
+  "alpha_claimed": 40
+ },
+ {
+  "file": "twoband_Zrand20_L800.json",
+  "n": 220,
+  "k_desc": 58
+ },
+ {
+  "file": "twoband_Zrand50_L800.json",
+  "n": 250,
+  "k_desc": 61
+ }
+]

@@ -135,3 +135,13 @@ terminal-cost milestone CON-10) was met by any tested family.**
 | OV-19 | TOP-log APH/FD | Repaired TOP-log in R? | APH **false** (digit constr.); FD-spec bounded-D proved modulo quoted; exact mu table filled | round6-toplog2/TOPLOG2.md | (NEC) arbitrary-U; (FD-INT) intermediate D |
 | OV-20 | Cell charging | \|N_{i+1}\|<=q+E_i for (**)? | **Refuted** (layered host n=268 excess +37); no finite-alpha polynomial potential | round6-cellcharge/CELLCHARGE.md | New potential beyond cell counts |
 | OV-21 | Retention Stage2 | Branch construction in Lean? | **G2a-G2d proved** + G1 tail proved (Sub574 integrated); hrep/hbase/G3/G5 interfaces remain | round6-retention2/FORMALIZE-STAGE2.md | Discharge G1/G3/G5 |
+
+## Round 7 2026-12-15 (experiments/next-2026-12-15/round7-*/)
+
+| ID | Track | Question | Verdict | Evidence | Next step |
+|---|---|---|---|---|---|
+| OV-22 | ML3 reachability | ML3-min via chain history? | (RP)+ThmM+ proved; MIXEXTRACT unreachable any source; open at ML3-reach-extract/HCap (off sqrt(A)) | round7-ml3reach/ML3REACH.md | Average-D-degree bound |
+| OV-23 | Pinned coverage | M''_{d>=alpha k}? | Refuted d=k; threshold alpha* exact; transfer-of-coverage open | round7-pinned2/PINNED2.md (round6) + round5-pinned | TC1+TC2 compensated transfer |
+| OV-24 | TOP-log repaired | (NEC)/(FD-INT) in R? | APH false; NEC beta in [0,1] open; FD-INT open; G1'' min-hit DEAD | round7-toplog3/TOPLOG3.md | (APH-log) / (FD-INT') per-GAP rate |
+| OV-25 | Cell potential | Correct potential for Omega(sqrt(n))? | Charging refuted; (**alpha) Sigma c<=C(alpha,2) conjectured; BC2 refuted | round7-potential2/POTENTIAL2.md | Collision charging for maximum independent set |
+| OV-26 | Retention Stage2/3 | Branch construction + interfaces? | **G2a-G2d + G1a + G3 + G5 proved in Lean** (Sub574/Sub575 integrated); hcover/hrec-bridge/hloss remain | round7-retention3/FORMALIZE-STAGE3.md | Discharge hcover/hrec-bridge; instantiate G5 |
