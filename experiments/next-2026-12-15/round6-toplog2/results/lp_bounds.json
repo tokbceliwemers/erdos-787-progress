@@ -1,0 +1,52 @@
+[
+ {
+  "N": 64,
+  "B": 4,
+  "Lmax_interval_subsets": 10,
+  "n_constraints": 7363,
+  "n_AP_constraints": 480,
+  "LP_status": 0,
+  "LP_lower_bound_count": 17.76785714285715,
+  "seconds": 0.22
+ },
+ {
+  "N": 32,
+  "B": 4,
+  "Lmax_interval_subsets": 10,
+  "n_constraints": 3059,
+  "n_AP_constraints": 112,
+  "LP_status": 0,
+  "LP_lower_bound_count": 8.594323873121873,
+  "seconds": 0.08
+ },
+ {
+  "N": 64,
+  "B": 3,
+  "Lmax_interval_subsets": 9,
+  "n_constraints": 3292,
+  "n_AP_constraints": 651,
+  "LP_status": 0,
+  "LP_lower_bound_count": 24.99999999999999,
+  "seconds": 0.07
+ },
+ {
+  "N": 64,
+  "B": 4,
+  "Lmax_interval_subsets": 15,
+  "n_constraints": 52152,
+  "n_AP_constraints": 480,
+  "LP_status": 0,
+  "LP_lower_bound_count": 17.767857142857032,
+  "seconds": 2.28
+ },
+ {
+  "N": 64,
+  "B": 4,
+  "Lmax_interval_subsets": 20,
+  "n_constraints": 186057,
+  "n_AP_constraints": 480,
+  "LP_status": 0,
+  "LP_lower_bound_count": 17.767857142850204,
+  "seconds": 13.1
+ }
+]

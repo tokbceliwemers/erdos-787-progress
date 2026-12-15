@@ -125,3 +125,13 @@ terminal-cost milestone CON-10) was met by any tested family.**
 | OV-14 | TOP-log | Freiman counting mu(C,B) | As stated **false** (singleton); repaired open at APH/FD; union-bound route dead | round5-toplog/TOPLOG.md | APH growing-k hitting; FD GAP large deviation |
 | OV-15 | Potential (*) | S_i+R_i quadratic potential? | **Refuted** (explicit family); corrected (**) cell potential conjectured+tested | round5-potential/POTENTIAL.md | Charging step \|N_{i+1}\|<=q+E |
 | OV-16 | Retention formalize | Low-D retention in Lean | **Stage1+3 proved zero-sorry** (Sub573Retention integrated); Stage2 interfaces remain | round5-lowd-formalize/FORMALIZE-RETENTION.md | Branch midpoint construction G2a-d; Fourier G1 |
+
+## Round 6 2026-12-15 (experiments/next-2026-12-15/round6-*/)
+
+| ID | Track | Question | Verdict | Evidence | Next step |
+|---|---|---|---|---|---|
+| OV-17 | ML3 reachability | ML3-min via chain history? | Pullback invariant (RP) + Thm M+ crude mode proved; MIXEXTRACT unreachable from any source; open at ML3-reach-extract/HCap (off by sqrt(A)) | round6-ml3reach/ML3REACH.md | Average-D-degree bound |
+| OV-18 | Pinned M'' d>=k | Transfer+resummation? | **Refuted at d=k** (column-cover); threshold alpha*=2/(2-ln2); E-inf ~12.06 conditional | round6-pinned2/PINNED2.md | M''_{d>=alpha k} coverage transfer |
+| OV-19 | TOP-log APH/FD | Repaired TOP-log in R? | APH **false** (digit constr.); FD-spec bounded-D proved modulo quoted; exact mu table filled | round6-toplog2/TOPLOG2.md | (NEC) arbitrary-U; (FD-INT) intermediate D |
+| OV-20 | Cell charging | \|N_{i+1}\|<=q+E_i for (**)? | **Refuted** (layered host n=268 excess +37); no finite-alpha polynomial potential | round6-cellcharge/CELLCHARGE.md | New potential beyond cell counts |
+| OV-21 | Retention Stage2 | Branch construction in Lean? | **G2a-G2d proved** + G1 tail proved (Sub574 integrated); hrep/hbase/G3/G5 interfaces remain | round6-retention2/FORMALIZE-STAGE2.md | Discharge G1/G3/G5 |
