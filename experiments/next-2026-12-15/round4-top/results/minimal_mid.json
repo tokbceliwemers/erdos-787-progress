@@ -1,0 +1,61 @@
+[
+  {
+    "C_sides": [
+      16
+    ],
+    "s": 1,
+    "|C|": 16,
+    "B": 8,
+    "|Mid(C)|": 31,
+    "min_|Y|": 1,
+    "density_in_Mid": 0.03225806451612903,
+    "density_x_B": 0.25806451612903225,
+    "log|C|": 2.772588722239781,
+    "rounds": 8,
+    "sep_status": "OPTIMAL",
+    "master_final_status": "OPTIMAL",
+    "exact_minimum": true,
+    "Y": [
+      [
+        15
+      ]
+    ],
+    "seconds": 0.1
+  },
+  {
+    "error": "max_rounds",
+    "C_sides": [
+      32
+    ],
+    "B": 12,
+    "master_last_|Y|_lower_bound_on_min": 3,
+    "|Mid(C)|": 63,
+    "density_lb_x_B": 0.5714285714285714,
+    "seconds": 3.3
+  },
+  {
+    "error": "max_rounds",
+    "C_sides": [
+      8,
+      8
+    ],
+    "B": 12,
+    "master_last_|Y|_lower_bound_on_min": 5,
+    "|Mid(C)|": 225,
+    "density_lb_x_B": 0.26666666666666666,
+    "seconds": 88.3
+  },
+  {
+    "error": "max_rounds",
+    "C_sides": [
+      4,
+      4,
+      4
+    ],
+    "B": 12,
+    "master_last_|Y|_lower_bound_on_min": 6,
+    "|Mid(C)|": 343,
+    "density_lb_x_B": 0.2099125364431487,
+    "seconds": 57.2
+  }
+]

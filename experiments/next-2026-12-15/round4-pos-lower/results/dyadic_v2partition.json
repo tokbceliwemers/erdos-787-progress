@@ -1,0 +1,3665 @@
+[
+ {
+  "c": 4,
+  "J": 1,
+  "n": 7,
+  "blocks": 4,
+  "predicted": 4,
+  "clique_ok": true,
+  "witness_size": 4,
+  "witness_ok": true,
+  "exact_M_proved": 4,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    2
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    2
+   ]
+  ]
+ },
+ {
+  "c": 8,
+  "J": 1,
+  "n": 13,
+  "blocks": 5,
+  "predicted": 5,
+  "clique_ok": true,
+  "witness_size": 5,
+  "witness_ok": true,
+  "exact_M_proved": 5,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    4
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    4
+   ]
+  ]
+ },
+ {
+  "c": 12,
+  "J": 1,
+  "n": 19,
+  "blocks": 6,
+  "predicted": 6,
+  "clique_ok": true,
+  "witness_size": 6,
+  "witness_ok": true,
+  "exact_M_proved": 6,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    6
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    6
+   ]
+  ]
+ },
+ {
+  "c": 16,
+  "J": 1,
+  "n": 25,
+  "blocks": 7,
+  "predicted": 7,
+  "clique_ok": true,
+  "witness_size": 7,
+  "witness_ok": true,
+  "exact_M_proved": 7,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    8
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    8
+   ]
+  ]
+ },
+ {
+  "c": 20,
+  "J": 1,
+  "n": 31,
+  "blocks": 8,
+  "predicted": 8,
+  "clique_ok": true,
+  "witness_size": 8,
+  "witness_ok": true,
+  "exact_M_proved": 8,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    10
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    10
+   ]
+  ]
+ },
+ {
+  "c": 32,
+  "J": 1,
+  "n": 49,
+  "blocks": 11,
+  "predicted": 11,
+  "clique_ok": true,
+  "witness_size": 11,
+  "witness_ok": true,
+  "exact_M_proved": 11,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    16
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    16
+   ]
+  ]
+ },
+ {
+  "c": 48,
+  "J": 1,
+  "n": 73,
+  "blocks": 15,
+  "predicted": 15,
+  "clique_ok": true,
+  "witness_size": 15,
+  "witness_ok": true,
+  "exact_M_proved": 15,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    24
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    24
+   ]
+  ]
+ },
+ {
+  "c": 64,
+  "J": 1,
+  "n": 97,
+  "blocks": 19,
+  "predicted": 19,
+  "clique_ok": true,
+  "witness_size": 19,
+  "witness_ok": true,
+  "exact_M_proved": 19,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    32
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    32
+   ]
+  ]
+ },
+ {
+  "c": 96,
+  "J": 1,
+  "n": 145,
+  "blocks": 27,
+  "predicted": 27,
+  "clique_ok": true,
+  "witness_size": 27,
+  "witness_ok": true,
+  "exact_M_proved": 27,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    48
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    48
+   ]
+  ]
+ },
+ {
+  "c": 128,
+  "J": 1,
+  "n": 193,
+  "blocks": 35,
+  "predicted": 35,
+  "clique_ok": true,
+  "witness_size": 35,
+  "witness_ok": true,
+  "exact_M_proved": 35,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    64
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    64
+   ]
+  ]
+ },
+ {
+  "c": 256,
+  "J": 1,
+  "n": 385,
+  "blocks": 67,
+  "predicted": 67,
+  "clique_ok": true,
+  "witness_size": 67,
+  "witness_ok": true,
+  "exact_M_proved": 67,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    128
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    128
+   ]
+  ]
+ },
+ {
+  "c": 4,
+  "J": 2,
+  "n": 9,
+  "blocks": 5,
+  "predicted": 5,
+  "clique_ok": true,
+  "witness_size": 5,
+  "witness_ok": true,
+  "exact_M_proved": 5,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    2
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    2
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    2
+   ]
+  ]
+ },
+ {
+  "c": 8,
+  "J": 2,
+  "n": 17,
+  "blocks": 6,
+  "predicted": 6,
+  "clique_ok": true,
+  "witness_size": 6,
+  "witness_ok": true,
+  "exact_M_proved": 6,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    4
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    4
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    4
+   ]
+  ]
+ },
+ {
+  "c": 12,
+  "J": 2,
+  "n": 25,
+  "blocks": 7,
+  "predicted": 7,
+  "clique_ok": true,
+  "witness_size": 7,
+  "witness_ok": true,
+  "exact_M_proved": 7,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    6
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    6
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    6
+   ]
+  ]
+ },
+ {
+  "c": 16,
+  "J": 2,
+  "n": 33,
+  "blocks": 8,
+  "predicted": 8,
+  "clique_ok": true,
+  "witness_size": 8,
+  "witness_ok": true,
+  "exact_M_proved": 8,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    8
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    8
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    8
+   ]
+  ]
+ },
+ {
+  "c": 20,
+  "J": 2,
+  "n": 41,
+  "blocks": 9,
+  "predicted": 9,
+  "clique_ok": true,
+  "witness_size": 9,
+  "witness_ok": true,
+  "exact_M_proved": 9,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    10
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    10
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    10
+   ]
+  ]
+ },
+ {
+  "c": 32,
+  "J": 2,
+  "n": 65,
+  "blocks": 12,
+  "predicted": 12,
+  "clique_ok": true,
+  "witness_size": 12,
+  "witness_ok": true,
+  "exact_M_proved": 12,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    16
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    16
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    16
+   ]
+  ]
+ },
+ {
+  "c": 48,
+  "J": 2,
+  "n": 97,
+  "blocks": 16,
+  "predicted": 16,
+  "clique_ok": true,
+  "witness_size": 16,
+  "witness_ok": true,
+  "exact_M_proved": 16,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    24
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    24
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    24
+   ]
+  ]
+ },
+ {
+  "c": 64,
+  "J": 2,
+  "n": 129,
+  "blocks": 20,
+  "predicted": 20,
+  "clique_ok": true,
+  "witness_size": 20,
+  "witness_ok": true,
+  "exact_M_proved": 20,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    32
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    32
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    32
+   ]
+  ]
+ },
+ {
+  "c": 96,
+  "J": 2,
+  "n": 193,
+  "blocks": 28,
+  "predicted": 28,
+  "clique_ok": true,
+  "witness_size": 28,
+  "witness_ok": true,
+  "exact_M_proved": 28,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    48
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    48
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    48
+   ]
+  ]
+ },
+ {
+  "c": 128,
+  "J": 2,
+  "n": 257,
+  "blocks": 36,
+  "predicted": 36,
+  "clique_ok": true,
+  "witness_size": 36,
+  "witness_ok": true,
+  "exact_M_proved": 36,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    64
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    64
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    64
+   ]
+  ]
+ },
+ {
+  "c": 256,
+  "J": 2,
+  "n": 513,
+  "blocks": 68,
+  "predicted": 68,
+  "clique_ok": true,
+  "witness_size": 68,
+  "witness_ok": true,
+  "exact_M_proved": 68,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    128
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    128
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    128
+   ]
+  ]
+ },
+ {
+  "c": 4,
+  "J": 3,
+  "n": 11,
+  "blocks": 6,
+  "predicted": 6,
+  "clique_ok": true,
+  "witness_size": 6,
+  "witness_ok": true,
+  "exact_M_proved": 6,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    2
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    2
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    2
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    2
+   ]
+  ]
+ },
+ {
+  "c": 8,
+  "J": 3,
+  "n": 21,
+  "blocks": 7,
+  "predicted": 7,
+  "clique_ok": true,
+  "witness_size": 7,
+  "witness_ok": true,
+  "exact_M_proved": 7,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    4
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    4
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    4
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    4
+   ]
+  ]
+ },
+ {
+  "c": 12,
+  "J": 3,
+  "n": 31,
+  "blocks": 8,
+  "predicted": 8,
+  "clique_ok": true,
+  "witness_size": 8,
+  "witness_ok": true,
+  "exact_M_proved": 8,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    6
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    6
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    6
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    6
+   ]
+  ]
+ },
+ {
+  "c": 16,
+  "J": 3,
+  "n": 41,
+  "blocks": 9,
+  "predicted": 9,
+  "clique_ok": true,
+  "witness_size": 9,
+  "witness_ok": true,
+  "exact_M_proved": 9,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    8
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    8
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    8
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    8
+   ]
+  ]
+ },
+ {
+  "c": 20,
+  "J": 3,
+  "n": 51,
+  "blocks": 10,
+  "predicted": 10,
+  "clique_ok": true,
+  "witness_size": 10,
+  "witness_ok": true,
+  "exact_M_proved": 10,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    10
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    10
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    10
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    10
+   ]
+  ]
+ },
+ {
+  "c": 32,
+  "J": 3,
+  "n": 81,
+  "blocks": 13,
+  "predicted": 13,
+  "clique_ok": true,
+  "witness_size": 13,
+  "witness_ok": true,
+  "exact_M_proved": 13,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    16
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    16
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    16
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    16
+   ]
+  ]
+ },
+ {
+  "c": 48,
+  "J": 3,
+  "n": 121,
+  "blocks": 17,
+  "predicted": 17,
+  "clique_ok": true,
+  "witness_size": 17,
+  "witness_ok": true,
+  "exact_M_proved": 17,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    24
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    24
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    24
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    24
+   ]
+  ]
+ },
+ {
+  "c": 64,
+  "J": 3,
+  "n": 161,
+  "blocks": 21,
+  "predicted": 21,
+  "clique_ok": true,
+  "witness_size": 21,
+  "witness_ok": true,
+  "exact_M_proved": 21,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    32
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    32
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    32
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    32
+   ]
+  ]
+ },
+ {
+  "c": 96,
+  "J": 3,
+  "n": 241,
+  "blocks": 29,
+  "predicted": 29,
+  "clique_ok": true,
+  "witness_size": 29,
+  "witness_ok": true,
+  "exact_M_proved": 29,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    48
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    48
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    48
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    48
+   ]
+  ]
+ },
+ {
+  "c": 128,
+  "J": 3,
+  "n": 321,
+  "blocks": 37,
+  "predicted": 37,
+  "clique_ok": true,
+  "witness_size": 37,
+  "witness_ok": true,
+  "exact_M_proved": 37,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    64
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    64
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    64
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    64
+   ]
+  ]
+ },
+ {
+  "c": 256,
+  "J": 3,
+  "n": 641,
+  "blocks": 69,
+  "predicted": 69,
+  "clique_ok": true,
+  "witness_size": 69,
+  "witness_ok": true,
+  "exact_M_proved": 69,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    128
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    128
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    128
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    128
+   ]
+  ]
+ },
+ {
+  "c": 4,
+  "J": 4,
+  "n": 13,
+  "blocks": 7,
+  "predicted": 7,
+  "clique_ok": true,
+  "witness_size": 7,
+  "witness_ok": true,
+  "exact_M_proved": 7,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    2
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    2
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    2
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    2
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    2
+   ]
+  ]
+ },
+ {
+  "c": 8,
+  "J": 4,
+  "n": 25,
+  "blocks": 8,
+  "predicted": 8,
+  "clique_ok": true,
+  "witness_size": 8,
+  "witness_ok": true,
+  "exact_M_proved": 8,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    4
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    4
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    4
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    4
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    4
+   ]
+  ]
+ },
+ {
+  "c": 12,
+  "J": 4,
+  "n": 37,
+  "blocks": 9,
+  "predicted": 9,
+  "clique_ok": true,
+  "witness_size": 9,
+  "witness_ok": true,
+  "exact_M_proved": 9,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    6
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    6
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    6
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    6
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    6
+   ]
+  ]
+ },
+ {
+  "c": 16,
+  "J": 4,
+  "n": 49,
+  "blocks": 10,
+  "predicted": 10,
+  "clique_ok": true,
+  "witness_size": 10,
+  "witness_ok": true,
+  "exact_M_proved": 10,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    8
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    8
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    8
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    8
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    8
+   ]
+  ]
+ },
+ {
+  "c": 20,
+  "J": 4,
+  "n": 61,
+  "blocks": 11,
+  "predicted": 11,
+  "clique_ok": true,
+  "witness_size": 11,
+  "witness_ok": true,
+  "exact_M_proved": 11,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    10
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    10
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    10
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    10
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    10
+   ]
+  ]
+ },
+ {
+  "c": 32,
+  "J": 4,
+  "n": 97,
+  "blocks": 14,
+  "predicted": 14,
+  "clique_ok": true,
+  "witness_size": 14,
+  "witness_ok": true,
+  "exact_M_proved": 14,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    16
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    16
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    16
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    16
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    16
+   ]
+  ]
+ },
+ {
+  "c": 48,
+  "J": 4,
+  "n": 145,
+  "blocks": 18,
+  "predicted": 18,
+  "clique_ok": true,
+  "witness_size": 18,
+  "witness_ok": true,
+  "exact_M_proved": 18,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    24
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    24
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    24
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    24
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    24
+   ]
+  ]
+ },
+ {
+  "c": 64,
+  "J": 4,
+  "n": 193,
+  "blocks": 22,
+  "predicted": 22,
+  "clique_ok": true,
+  "witness_size": 22,
+  "witness_ok": true,
+  "exact_M_proved": 22,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    32
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    32
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    32
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    32
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    32
+   ]
+  ]
+ },
+ {
+  "c": 96,
+  "J": 4,
+  "n": 289,
+  "blocks": 30,
+  "predicted": 30,
+  "clique_ok": true,
+  "witness_size": 30,
+  "witness_ok": true,
+  "exact_M_proved": 30,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    48
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    48
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    48
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    48
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    48
+   ]
+  ]
+ },
+ {
+  "c": 128,
+  "J": 4,
+  "n": 385,
+  "blocks": 38,
+  "predicted": 38,
+  "clique_ok": true,
+  "witness_size": 38,
+  "witness_ok": true,
+  "exact_M_proved": 38,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    64
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    64
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    64
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    64
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    64
+   ]
+  ]
+ },
+ {
+  "c": 256,
+  "J": 4,
+  "n": 769,
+  "blocks": 70,
+  "predicted": 70,
+  "clique_ok": true,
+  "witness_size": 70,
+  "witness_ok": true,
+  "exact_M_proved": 70,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    128
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    128
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    128
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    128
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    128
+   ]
+  ]
+ },
+ {
+  "c": 4,
+  "J": 5,
+  "n": 15,
+  "blocks": 8,
+  "predicted": 8,
+  "clique_ok": true,
+  "witness_size": 8,
+  "witness_ok": true,
+  "exact_M_proved": 8,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    2
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    2
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    2
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    2
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    2
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    2
+   ]
+  ]
+ },
+ {
+  "c": 8,
+  "J": 5,
+  "n": 29,
+  "blocks": 9,
+  "predicted": 9,
+  "clique_ok": true,
+  "witness_size": 9,
+  "witness_ok": true,
+  "exact_M_proved": 9,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    4
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    4
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    4
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    4
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    4
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    4
+   ]
+  ]
+ },
+ {
+  "c": 12,
+  "J": 5,
+  "n": 43,
+  "blocks": 10,
+  "predicted": 10,
+  "clique_ok": true,
+  "witness_size": 10,
+  "witness_ok": true,
+  "exact_M_proved": 10,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    6
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    6
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    6
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    6
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    6
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    6
+   ]
+  ]
+ },
+ {
+  "c": 16,
+  "J": 5,
+  "n": 57,
+  "blocks": 11,
+  "predicted": 11,
+  "clique_ok": true,
+  "witness_size": 11,
+  "witness_ok": true,
+  "exact_M_proved": 11,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    8
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    8
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    8
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    8
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    8
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    8
+   ]
+  ]
+ },
+ {
+  "c": 20,
+  "J": 5,
+  "n": 71,
+  "blocks": 12,
+  "predicted": 12,
+  "clique_ok": true,
+  "witness_size": 12,
+  "witness_ok": true,
+  "exact_M_proved": 12,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    10
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    10
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    10
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    10
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    10
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    10
+   ]
+  ]
+ },
+ {
+  "c": 32,
+  "J": 5,
+  "n": 113,
+  "blocks": 15,
+  "predicted": 15,
+  "clique_ok": true,
+  "witness_size": 15,
+  "witness_ok": true,
+  "exact_M_proved": 15,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    16
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    16
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    16
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    16
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    16
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    16
+   ]
+  ]
+ },
+ {
+  "c": 48,
+  "J": 5,
+  "n": 169,
+  "blocks": 19,
+  "predicted": 19,
+  "clique_ok": true,
+  "witness_size": 19,
+  "witness_ok": true,
+  "exact_M_proved": 19,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    24
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    24
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    24
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    24
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    24
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    24
+   ]
+  ]
+ },
+ {
+  "c": 64,
+  "J": 5,
+  "n": 225,
+  "blocks": 23,
+  "predicted": 23,
+  "clique_ok": true,
+  "witness_size": 23,
+  "witness_ok": true,
+  "exact_M_proved": 23,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    32
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    32
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    32
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    32
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    32
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    32
+   ]
+  ]
+ },
+ {
+  "c": 96,
+  "J": 5,
+  "n": 337,
+  "blocks": 31,
+  "predicted": 31,
+  "clique_ok": true,
+  "witness_size": 31,
+  "witness_ok": true,
+  "exact_M_proved": 31,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    48
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    48
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    48
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    48
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    48
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    48
+   ]
+  ]
+ },
+ {
+  "c": 128,
+  "J": 5,
+  "n": 449,
+  "blocks": 39,
+  "predicted": 39,
+  "clique_ok": true,
+  "witness_size": 39,
+  "witness_ok": true,
+  "exact_M_proved": 39,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    64
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    64
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    64
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    64
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    64
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    64
+   ]
+  ]
+ },
+ {
+  "c": 256,
+  "J": 5,
+  "n": 897,
+  "blocks": 71,
+  "predicted": 71,
+  "clique_ok": true,
+  "witness_size": 71,
+  "witness_ok": true,
+  "exact_M_proved": 71,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    128
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    128
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    128
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    128
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    128
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    128
+   ]
+  ]
+ },
+ {
+  "c": 4,
+  "J": 6,
+  "n": 17,
+  "blocks": 9,
+  "predicted": 9,
+  "clique_ok": true,
+  "witness_size": 9,
+  "witness_ok": true,
+  "exact_M_proved": 9,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    2
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    2
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    2
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    2
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    2
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    2
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    2
+   ]
+  ]
+ },
+ {
+  "c": 8,
+  "J": 6,
+  "n": 33,
+  "blocks": 10,
+  "predicted": 10,
+  "clique_ok": true,
+  "witness_size": 10,
+  "witness_ok": true,
+  "exact_M_proved": 10,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    4
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    4
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    4
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    4
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    4
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    4
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    4
+   ]
+  ]
+ },
+ {
+  "c": 12,
+  "J": 6,
+  "n": 49,
+  "blocks": 11,
+  "predicted": 11,
+  "clique_ok": true,
+  "witness_size": 11,
+  "witness_ok": true,
+  "exact_M_proved": 11,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    6
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    6
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    6
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    6
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    6
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    6
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    6
+   ]
+  ]
+ },
+ {
+  "c": 16,
+  "J": 6,
+  "n": 65,
+  "blocks": 12,
+  "predicted": 12,
+  "clique_ok": true,
+  "witness_size": 12,
+  "witness_ok": true,
+  "exact_M_proved": 12,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    8
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    8
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    8
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    8
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    8
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    8
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    8
+   ]
+  ]
+ },
+ {
+  "c": 20,
+  "J": 6,
+  "n": 81,
+  "blocks": 13,
+  "predicted": 13,
+  "clique_ok": true,
+  "witness_size": 13,
+  "witness_ok": true,
+  "exact_M_proved": 13,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    10
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    10
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    10
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    10
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    10
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    10
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    10
+   ]
+  ]
+ },
+ {
+  "c": 32,
+  "J": 6,
+  "n": 129,
+  "blocks": 16,
+  "predicted": 16,
+  "clique_ok": true,
+  "witness_size": 16,
+  "witness_ok": true,
+  "exact_M_proved": 16,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    16
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    16
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    16
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    16
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    16
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    16
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    16
+   ]
+  ]
+ },
+ {
+  "c": 48,
+  "J": 6,
+  "n": 193,
+  "blocks": 20,
+  "predicted": 20,
+  "clique_ok": true,
+  "witness_size": 20,
+  "witness_ok": true,
+  "exact_M_proved": 20,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    24
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    24
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    24
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    24
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    24
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    24
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    24
+   ]
+  ]
+ },
+ {
+  "c": 64,
+  "J": 6,
+  "n": 257,
+  "blocks": 24,
+  "predicted": 24,
+  "clique_ok": true,
+  "witness_size": 24,
+  "witness_ok": true,
+  "exact_M_proved": 24,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    32
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    32
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    32
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    32
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    32
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    32
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    32
+   ]
+  ]
+ },
+ {
+  "c": 96,
+  "J": 6,
+  "n": 385,
+  "blocks": 32,
+  "predicted": 32,
+  "clique_ok": true,
+  "witness_size": 32,
+  "witness_ok": true,
+  "exact_M_proved": 32,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    48
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    48
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    48
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    48
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    48
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    48
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    48
+   ]
+  ]
+ },
+ {
+  "c": 128,
+  "J": 6,
+  "n": 513,
+  "blocks": 40,
+  "predicted": 40,
+  "clique_ok": true,
+  "witness_size": 40,
+  "witness_ok": true,
+  "exact_M_proved": 40,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    64
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    64
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    64
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    64
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    64
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    64
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    64
+   ]
+  ]
+ },
+ {
+  "c": 256,
+  "J": 6,
+  "n": 1025,
+  "blocks": 72,
+  "predicted": 72,
+  "clique_ok": true,
+  "witness_size": 72,
+  "witness_ok": true,
+  "exact_M_proved": 72,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    128
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    128
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    128
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    128
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    128
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    128
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    128
+   ]
+  ]
+ },
+ {
+  "c": 4,
+  "J": 7,
+  "n": 19,
+  "blocks": 10,
+  "predicted": 10,
+  "clique_ok": true,
+  "witness_size": 10,
+  "witness_ok": true,
+  "exact_M_proved": 10,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    2
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    2
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    2
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    2
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    2
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    2
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    2
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    2
+   ]
+  ]
+ },
+ {
+  "c": 8,
+  "J": 7,
+  "n": 37,
+  "blocks": 11,
+  "predicted": 11,
+  "clique_ok": true,
+  "witness_size": 11,
+  "witness_ok": true,
+  "exact_M_proved": 11,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    4
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    4
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    4
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    4
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    4
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    4
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    4
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    4
+   ]
+  ]
+ },
+ {
+  "c": 12,
+  "J": 7,
+  "n": 55,
+  "blocks": 12,
+  "predicted": 12,
+  "clique_ok": true,
+  "witness_size": 12,
+  "witness_ok": true,
+  "exact_M_proved": 12,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    6
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    6
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    6
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    6
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    6
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    6
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    6
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    6
+   ]
+  ]
+ },
+ {
+  "c": 16,
+  "J": 7,
+  "n": 73,
+  "blocks": 13,
+  "predicted": 13,
+  "clique_ok": true,
+  "witness_size": 13,
+  "witness_ok": true,
+  "exact_M_proved": 13,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    8
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    8
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    8
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    8
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    8
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    8
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    8
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    8
+   ]
+  ]
+ },
+ {
+  "c": 20,
+  "J": 7,
+  "n": 91,
+  "blocks": 14,
+  "predicted": 14,
+  "clique_ok": true,
+  "witness_size": 14,
+  "witness_ok": true,
+  "exact_M_proved": 14,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    10
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    10
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    10
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    10
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    10
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    10
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    10
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    10
+   ]
+  ]
+ },
+ {
+  "c": 32,
+  "J": 7,
+  "n": 145,
+  "blocks": 17,
+  "predicted": 17,
+  "clique_ok": true,
+  "witness_size": 17,
+  "witness_ok": true,
+  "exact_M_proved": 17,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    16
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    16
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    16
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    16
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    16
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    16
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    16
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    16
+   ]
+  ]
+ },
+ {
+  "c": 48,
+  "J": 7,
+  "n": 217,
+  "blocks": 21,
+  "predicted": 21,
+  "clique_ok": true,
+  "witness_size": 21,
+  "witness_ok": true,
+  "exact_M_proved": 21,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    24
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    24
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    24
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    24
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    24
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    24
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    24
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    24
+   ]
+  ]
+ },
+ {
+  "c": 64,
+  "J": 7,
+  "n": 289,
+  "blocks": 25,
+  "predicted": 25,
+  "clique_ok": true,
+  "witness_size": 25,
+  "witness_ok": true,
+  "exact_M_proved": 25,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    32
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    32
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    32
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    32
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    32
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    32
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    32
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    32
+   ]
+  ]
+ },
+ {
+  "c": 96,
+  "J": 7,
+  "n": 433,
+  "blocks": 33,
+  "predicted": 33,
+  "clique_ok": true,
+  "witness_size": 33,
+  "witness_ok": true,
+  "exact_M_proved": 33,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    48
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    48
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    48
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    48
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    48
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    48
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    48
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    48
+   ]
+  ]
+ },
+ {
+  "c": 128,
+  "J": 7,
+  "n": 577,
+  "blocks": 41,
+  "predicted": 41,
+  "clique_ok": true,
+  "witness_size": 41,
+  "witness_ok": true,
+  "exact_M_proved": 41,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    64
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    64
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    64
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    64
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    64
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    64
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    64
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    64
+   ]
+  ]
+ },
+ {
+  "c": 256,
+  "J": 7,
+  "n": 1153,
+  "blocks": 73,
+  "predicted": 73,
+  "clique_ok": true,
+  "witness_size": 73,
+  "witness_ok": true,
+  "exact_M_proved": 73,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    128
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    128
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    128
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    128
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    128
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    128
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    128
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    128
+   ]
+  ]
+ },
+ {
+  "c": 4,
+  "J": 8,
+  "n": 21,
+  "blocks": 11,
+  "predicted": 11,
+  "clique_ok": true,
+  "witness_size": 11,
+  "witness_ok": true,
+  "exact_M_proved": 11,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    2
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    2
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    2
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    2
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    2
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    2
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    2
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    2
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    2
+   ]
+  ]
+ },
+ {
+  "c": 8,
+  "J": 8,
+  "n": 41,
+  "blocks": 12,
+  "predicted": 12,
+  "clique_ok": true,
+  "witness_size": 12,
+  "witness_ok": true,
+  "exact_M_proved": 12,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    4
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    4
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    4
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    4
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    4
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    4
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    4
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    4
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    4
+   ]
+  ]
+ },
+ {
+  "c": 12,
+  "J": 8,
+  "n": 61,
+  "blocks": 13,
+  "predicted": 13,
+  "clique_ok": true,
+  "witness_size": 13,
+  "witness_ok": true,
+  "exact_M_proved": 13,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    6
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    6
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    6
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    6
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    6
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    6
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    6
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    6
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    6
+   ]
+  ]
+ },
+ {
+  "c": 16,
+  "J": 8,
+  "n": 81,
+  "blocks": 14,
+  "predicted": 14,
+  "clique_ok": true,
+  "witness_size": 14,
+  "witness_ok": true,
+  "exact_M_proved": 14,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    8
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    8
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    8
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    8
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    8
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    8
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    8
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    8
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    8
+   ]
+  ]
+ },
+ {
+  "c": 20,
+  "J": 8,
+  "n": 101,
+  "blocks": 15,
+  "predicted": 15,
+  "clique_ok": true,
+  "witness_size": 15,
+  "witness_ok": true,
+  "exact_M_proved": 15,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    10
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    10
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    10
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    10
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    10
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    10
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    10
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    10
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    10
+   ]
+  ]
+ },
+ {
+  "c": 32,
+  "J": 8,
+  "n": 161,
+  "blocks": 18,
+  "predicted": 18,
+  "clique_ok": true,
+  "witness_size": 18,
+  "witness_ok": true,
+  "exact_M_proved": 18,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    16
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    16
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    16
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    16
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    16
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    16
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    16
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    16
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    16
+   ]
+  ]
+ },
+ {
+  "c": 48,
+  "J": 8,
+  "n": 241,
+  "blocks": 22,
+  "predicted": 22,
+  "clique_ok": true,
+  "witness_size": 22,
+  "witness_ok": true,
+  "exact_M_proved": 22,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    24
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    24
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    24
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    24
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    24
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    24
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    24
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    24
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    24
+   ]
+  ]
+ },
+ {
+  "c": 64,
+  "J": 8,
+  "n": 321,
+  "blocks": 26,
+  "predicted": 26,
+  "clique_ok": true,
+  "witness_size": 26,
+  "witness_ok": true,
+  "exact_M_proved": 26,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    32
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    32
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    32
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    32
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    32
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    32
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    32
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    32
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    32
+   ]
+  ]
+ },
+ {
+  "c": 96,
+  "J": 8,
+  "n": 481,
+  "blocks": 34,
+  "predicted": 34,
+  "clique_ok": true,
+  "witness_size": 34,
+  "witness_ok": true,
+  "exact_M_proved": 34,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    48
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    48
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    48
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    48
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    48
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    48
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    48
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    48
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    48
+   ]
+  ]
+ },
+ {
+  "c": 128,
+  "J": 8,
+  "n": 641,
+  "blocks": 42,
+  "predicted": 42,
+  "clique_ok": true,
+  "witness_size": 42,
+  "witness_ok": true,
+  "exact_M_proved": 42,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    64
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    64
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    64
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    64
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    64
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    64
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    64
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    64
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    64
+   ]
+  ]
+ },
+ {
+  "c": 256,
+  "J": 8,
+  "n": 1281,
+  "blocks": 74,
+  "predicted": 74,
+  "clique_ok": true,
+  "witness_size": 74,
+  "witness_ok": true,
+  "exact_M_proved": 74,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    128
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    128
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    128
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    128
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    128
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    128
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    128
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    128
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    128
+   ]
+  ]
+ },
+ {
+  "c": 4,
+  "J": 9,
+  "n": 23,
+  "blocks": 12,
+  "predicted": 12,
+  "clique_ok": true,
+  "witness_size": 12,
+  "witness_ok": true,
+  "exact_M_proved": 12,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    2
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    2
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    2
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    2
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    2
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    2
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    2
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    2
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    2
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    2
+   ]
+  ]
+ },
+ {
+  "c": 8,
+  "J": 9,
+  "n": 45,
+  "blocks": 13,
+  "predicted": 13,
+  "clique_ok": true,
+  "witness_size": 13,
+  "witness_ok": true,
+  "exact_M_proved": 13,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    4
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    4
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    4
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    4
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    4
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    4
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    4
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    4
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    4
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    4
+   ]
+  ]
+ },
+ {
+  "c": 12,
+  "J": 9,
+  "n": 67,
+  "blocks": 14,
+  "predicted": 14,
+  "clique_ok": true,
+  "witness_size": 14,
+  "witness_ok": true,
+  "exact_M_proved": 14,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    6
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    6
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    6
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    6
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    6
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    6
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    6
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    6
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    6
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    6
+   ]
+  ]
+ },
+ {
+  "c": 16,
+  "J": 9,
+  "n": 89,
+  "blocks": 15,
+  "predicted": 15,
+  "clique_ok": true,
+  "witness_size": 15,
+  "witness_ok": true,
+  "exact_M_proved": 15,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    8
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    8
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    8
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    8
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    8
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    8
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    8
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    8
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    8
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    8
+   ]
+  ]
+ },
+ {
+  "c": 20,
+  "J": 9,
+  "n": 111,
+  "blocks": 16,
+  "predicted": 16,
+  "clique_ok": true,
+  "witness_size": 16,
+  "witness_ok": true,
+  "exact_M_proved": 16,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    10
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    10
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    10
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    10
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    10
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    10
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    10
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    10
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    10
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    10
+   ]
+  ]
+ },
+ {
+  "c": 32,
+  "J": 9,
+  "n": 177,
+  "blocks": 19,
+  "predicted": 19,
+  "clique_ok": true,
+  "witness_size": 19,
+  "witness_ok": true,
+  "exact_M_proved": 19,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    16
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    16
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    16
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    16
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    16
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    16
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    16
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    16
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    16
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    16
+   ]
+  ]
+ },
+ {
+  "c": 48,
+  "J": 9,
+  "n": 265,
+  "blocks": 23,
+  "predicted": 23,
+  "clique_ok": true,
+  "witness_size": 23,
+  "witness_ok": true,
+  "exact_M_proved": 23,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    24
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    24
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    24
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    24
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    24
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    24
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    24
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    24
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    24
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    24
+   ]
+  ]
+ },
+ {
+  "c": 64,
+  "J": 9,
+  "n": 353,
+  "blocks": 27,
+  "predicted": 27,
+  "clique_ok": true,
+  "witness_size": 27,
+  "witness_ok": true,
+  "exact_M_proved": 27,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    32
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    32
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    32
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    32
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    32
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    32
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    32
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    32
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    32
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    32
+   ]
+  ]
+ },
+ {
+  "c": 96,
+  "J": 9,
+  "n": 529,
+  "blocks": 35,
+  "predicted": 35,
+  "clique_ok": true,
+  "witness_size": 35,
+  "witness_ok": true,
+  "exact_M_proved": 35,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    48
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    48
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    48
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    48
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    48
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    48
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    48
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    48
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    48
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    48
+   ]
+  ]
+ },
+ {
+  "c": 128,
+  "J": 9,
+  "n": 705,
+  "blocks": 43,
+  "predicted": 43,
+  "clique_ok": true,
+  "witness_size": 43,
+  "witness_ok": true,
+  "exact_M_proved": 43,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    64
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    64
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    64
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    64
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    64
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    64
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    64
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    64
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    64
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    64
+   ]
+  ]
+ },
+ {
+  "c": 256,
+  "J": 9,
+  "n": 1409,
+  "blocks": 75,
+  "predicted": 75,
+  "clique_ok": true,
+  "witness_size": 75,
+  "witness_ok": true,
+  "exact_M_proved": 75,
+  "block_sizes": [
+   [
+    "D_0 v2=0 levels<J",
+    128
+   ],
+   [
+    "D_1 v2=1 levels<J",
+    128
+   ],
+   [
+    "D_2 v2=2 levels<J",
+    128
+   ],
+   [
+    "D_3 v2=3 levels<J",
+    128
+   ],
+   [
+    "D_4 v2=4 levels<J",
+    128
+   ],
+   [
+    "D_5 v2=5 levels<J",
+    128
+   ],
+   [
+    "D_6 v2=6 levels<J",
+    128
+   ],
+   [
+    "D_7 v2=7 levels<J",
+    128
+   ],
+   [
+    "D_8 v2=8 levels<J",
+    128
+   ],
+   [
+    "D_geJ v2>=J levels<J",
+    128
+   ]
+  ]
+ }
+]

@@ -1,0 +1,437 @@
+[
+  {
+    "ks": [
+      8,
+      8
+    ],
+    "n": 64,
+    "target_|Y|": 21,
+    "profiles": {
+      "uniform": {
+        "info": {
+          "q0": 0.09333333333333238,
+          "shapes_used": 0,
+          "expected": 20.9999999999998
+        },
+        "|Y|": 19,
+        "exact_alpha": 25,
+        "exact_status": "OPTIMAL",
+        "exact_U_verified": true,
+        "corner_box": {
+          "size": 4,
+          "greedy_alpha_lb": 4,
+          "U_verified": true,
+          "U": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "central_tile_half": {
+          "size": 16,
+          "greedy_alpha_lb": 9,
+          "U_verified": true
+        },
+        "parity_transversal_lb": 4
+      },
+      "improved": {
+        "info": {
+          "q0": 0.04400000000000004,
+          "shapes_used": 7,
+          "expected": 21.000000000000046
+        },
+        "|Y|": 17,
+        "exact_alpha": 24,
+        "exact_status": "OPTIMAL",
+        "exact_U_verified": true,
+        "corner_box": {
+          "size": 4,
+          "greedy_alpha_lb": 4,
+          "U_verified": true,
+          "U": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "central_tile_half": {
+          "size": 16,
+          "greedy_alpha_lb": 9,
+          "U_verified": true
+        },
+        "parity_transversal_lb": 4
+      },
+      "fractal_all": {
+        "info": {
+          "q0": 0.06000000000000005,
+          "shapes_used": 16,
+          "expected": 20.999999999999968
+        },
+        "|Y|": 18,
+        "exact_alpha": 24,
+        "exact_status": "OPTIMAL",
+        "exact_U_verified": true,
+        "corner_box": {
+          "size": 4,
+          "greedy_alpha_lb": 4,
+          "U_verified": true,
+          "U": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ]
+          ]
+        },
+        "central_tile_half": {
+          "size": 16,
+          "greedy_alpha_lb": 9,
+          "U_verified": true
+        },
+        "parity_transversal_lb": 4
+      }
+    }
+  },
+  {
+    "ks": [
+      4,
+      4,
+      4
+    ],
+    "n": 64,
+    "target_|Y|": 21,
+    "profiles": {
+      "uniform": {
+        "info": {
+          "q0": 0.06122448979591821,
+          "shapes_used": 0,
+          "expected": 21.000000000000068
+        },
+        "|Y|": 22,
+        "exact_alpha": 29,
+        "exact_status": "OPTIMAL",
+        "exact_U_verified": true,
+        "corner_box": {
+          "size": 8,
+          "greedy_alpha_lb": 6,
+          "U_verified": true,
+          "U": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1
+            ]
+          ]
+        },
+        "central_tile_half": {
+          "size": 8,
+          "greedy_alpha_lb": 6,
+          "U_verified": true
+        },
+        "parity_transversal_lb": 8
+      },
+      "improved": {
+        "info": {
+          "q0": 0.03551020408163241,
+          "shapes_used": 7,
+          "expected": 20.99999999999993
+        },
+        "|Y|": 24,
+        "exact_alpha": 28,
+        "exact_status": "OPTIMAL",
+        "exact_U_verified": true,
+        "corner_box": {
+          "size": 8,
+          "greedy_alpha_lb": 5,
+          "U_verified": true,
+          "U": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "central_tile_half": {
+          "size": 8,
+          "greedy_alpha_lb": 5,
+          "U_verified": true
+        },
+        "parity_transversal_lb": 8
+      },
+      "fractal_all": {
+        "info": {
+          "q0": 0.03572011661807606,
+          "shapes_used": 27,
+          "expected": 21.000000000000117
+        },
+        "|Y|": 23,
+        "exact_alpha": 30,
+        "exact_status": "OPTIMAL",
+        "exact_U_verified": true,
+        "corner_box": {
+          "size": 8,
+          "greedy_alpha_lb": 5,
+          "U_verified": true,
+          "U": [
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              1,
+              1
+            ]
+          ]
+        },
+        "central_tile_half": {
+          "size": 8,
+          "greedy_alpha_lb": 6,
+          "U_verified": true
+        },
+        "parity_transversal_lb": 8
+      }
+    }
+  },
+  {
+    "ks": [
+      16,
+      8
+    ],
+    "n": 128,
+    "target_|Y|": 42,
+    "profiles": {
+      "uniform": {
+        "info": {
+          "q0": 0.09032258064516041,
+          "shapes_used": 0,
+          "expected": 41.99999999999938
+        },
+        "|Y|": 38,
+        "exact_alpha": 36,
+        "exact_status": "OPTIMAL",
+        "exact_U_verified": true,
+        "corner_box": {
+          "size": 8,
+          "greedy_alpha_lb": 5,
+          "U_verified": true,
+          "U": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "central_tile_half": {
+          "size": 32,
+          "greedy_alpha_lb": 17,
+          "U_verified": true
+        },
+        "parity_transversal_lb": 4
+      },
+      "improved": {
+        "info": {
+          "q0": 0.03393548387096734,
+          "shapes_used": 8,
+          "expected": 41.999999999999936
+        },
+        "|Y|": 40,
+        "exact_alpha": 32,
+        "exact_status": "OPTIMAL",
+        "exact_U_verified": true,
+        "corner_box": {
+          "size": 8,
+          "greedy_alpha_lb": 5,
+          "U_verified": true,
+          "U": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "central_tile_half": {
+          "size": 32,
+          "greedy_alpha_lb": 15,
+          "U_verified": true
+        },
+        "parity_transversal_lb": 4
+      },
+      "fractal_all": {
+        "info": {
+          "q0": 0.048387096774193505,
+          "shapes_used": 20,
+          "expected": 41.99999999999998
+        },
+        "|Y|": 37,
+        "exact_alpha": 33,
+        "exact_status": "OPTIMAL",
+        "exact_U_verified": true,
+        "corner_box": {
+          "size": 8,
+          "greedy_alpha_lb": 5,
+          "U_verified": true,
+          "U": [
+            [
+              3,
+              0
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              1
+            ]
+          ]
+        },
+        "central_tile_half": {
+          "size": 32,
+          "greedy_alpha_lb": 15,
+          "U_verified": true
+        },
+        "parity_transversal_lb": 4
+      }
+    }
+  }
+]

@@ -1,0 +1,67 @@
+[
+  {
+    "lambda": 100,
+    "log10A": 6.0,
+    "k": 252,
+    "log10N": 43.1284181946612,
+    "log10X0": 38.401400540781545,
+    "log10n_approx": 7.128418194661201,
+    "log10_R1_ASumB_over_n": 9.674382886901888,
+    "log10_Wupper_over_thr": -17.692048940117004,
+    "log10_product_over_budget_ratio": 9676.626578073616,
+    "log10_k2delta": -31.19719891843691,
+    "note": "C=1 table; crossover at small lambda is expected (proofs are asymptotic)"
+  },
+  {
+    "lambda": 1000,
+    "log10A": 9.0,
+    "k": 3982,
+    "log10N": 433.9934519075878,
+    "log10X0": 57.60010125569139,
+    "log10n_approx": 379.9934519075878,
+    "log10_R1_ASumB_over_n": -36.30102999566395,
+    "log10_Wupper_over_thr": -27.294647510297352,
+    "log10_product_over_budget_ratio": 228993.21180824685,
+    "log10_k2delta": -46.799797488617216,
+    "note": "C=1 table; crossover at small lambda is expected (proofs are asymptotic)"
+  },
+  {
+    "lambda": 10000,
+    "log10A": 12.0,
+    "k": 63096,
+    "log10N": 4342.643789036853,
+    "log10X0": 76.80000182781797,
+    "log10n_approx": 4270.643789036853,
+    "log10_R1_ASumB_over_n": -48.30102999566407,
+    "log10_Wupper_over_thr": -36.894846366043566,
+    "log10_product_over_budget_ratio": 4841514.873598957,
+    "log10_k2delta": -62.39999634436406,
+    "note": "C=1 table; crossover at small lambda is expected (proofs are asymptotic)"
+  },
+  {
+    "lambda": 100000,
+    "log10A": 15.0,
+    "k": 1000001,
+    "log10N": 43429.147160329514,
+    "log10X0": 96.00000043429426,
+    "log10n_approx": 43339.147160329514,
+    "log10_R1_ASumB_over_n": -60.301029995665886,
+    "log10_Wupper_over_thr": -46.494849153095856,
+    "log10_product_over_budget_ratio": 95956772.88919437,
+    "log10_k2delta": -77.99999913141147,
+    "note": "C=1 table; crossover at small lambda is expected (proofs are asymptotic)"
+  },
+  {
+    "lambda": 1000000,
+    "log10A": 18.0,
+    "k": 15848932,
+    "log10N": 434294.1808732561,
+    "log10X0": 115.20000000206582,
+    "log10n_approx": 434186.1808732561,
+    "log10_R1_ASumB_over_n": -72.30102999566589,
+    "log10_Wupper_over_thr": -56.094850017514545,
+    "log10_product_over_budget_ratio": 1825362798.8539279,
+    "log10_k2delta": -93.59999999586837,
+    "note": "C=1 table; crossover at small lambda is expected (proofs are asymptotic)"
+  }
+]

@@ -1,0 +1,8 @@
+{
+ "c": 256,
+ "J": 9,
+ "n": 1409,
+ "LJ": 197120,
+ "blocks": 75,
+ "note": "regenerate via scripts/dyadic_v2partition.py v2_partition(256,9); verified in results/dyadic_v2partition.json"
+}

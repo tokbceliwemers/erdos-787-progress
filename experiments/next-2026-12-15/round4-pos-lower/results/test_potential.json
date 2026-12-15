@@ -1,0 +1,13 @@
+{
+ "max_excess_SplusR_minus_i2": -1,
+ "worst": [
+  "dyadic40,3",
+  1,
+  0,
+  0,
+  0,
+  320
+ ],
+ "max_final_sumU_minus_k2": -67,
+ "n_hosts": 497
+}

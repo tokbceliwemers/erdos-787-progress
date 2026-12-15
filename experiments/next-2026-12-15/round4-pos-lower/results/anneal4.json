@@ -1,0 +1,78 @@
+[
+ {
+  "label": "dyadic c40 J3 n101",
+  "n": 101,
+  "screen_lb": 15,
+  "screen_ub": 15,
+  "max": 488,
+  "seed": {
+   "M": 15,
+   "status": "EXACT-lb=ub",
+   "lb": 15,
+   "ub": 15
+  },
+  "annealed_best": {
+   "M": 15,
+   "status": "EXACT-lb=ub",
+   "lb": 15,
+   "ub": 15
+  }
+ },
+ {
+  "label": "rho1.8 n84 [24, 9, 9, 8, 7, 7, 5, 5, 5, 4]",
+  "n": 84,
+  "screen_lb": 13,
+  "screen_ub": 13,
+  "max": 7680,
+  "seed": {
+   "M": 13,
+   "status": "EXACT-lb=ub",
+   "lb": 13,
+   "ub": 13
+  },
+  "annealed_best": {
+   "M": 13,
+   "status": "EXACT-lb=ub",
+   "lb": 13,
+   "ub": 13
+  }
+ },
+ {
+  "label": "dyadic c64 J5 n225",
+  "n": 225,
+  "screen_lb": 23,
+  "screen_ub": 23,
+  "max": 3104,
+  "seed": {
+   "M": 23,
+   "status": "EXACT-lb=ub",
+   "lb": 23,
+   "ub": 23
+  },
+  "annealed_best": {
+   "M": 23,
+   "status": "EXACT-lb=ub",
+   "lb": 23,
+   "ub": 23
+  }
+ },
+ {
+  "label": "dyadic-ish c32 J8 n161",
+  "n": 161,
+  "screen_lb": 18,
+  "screen_ub": 18,
+  "max": 12544,
+  "seed": {
+   "M": 18,
+   "status": "EXACT-lb=ub",
+   "lb": 18,
+   "ub": 18
+  },
+  "annealed_best": {
+   "M": 18,
+   "status": "EXACT-lb=ub",
+   "lb": 18,
+   "ub": 18
+  }
+ }
+]

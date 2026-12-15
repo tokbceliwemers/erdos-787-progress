@@ -1,0 +1,521 @@
+{
+ "screen_best": [
+  {
+   "n": 85,
+   "lb": 13,
+   "ub": 13,
+   "desc": "layered rho=2.0 sigma=2.0 J=5 c=24 resskip=0 sizes=[24, 12, 12, 12, 12, 12]"
+  },
+  {
+   "n": 181,
+   "lb": 19,
+   "ub": 19,
+   "desc": "layered rho=2.0 sigma=2.0 J=7 c=40 resskip=0 sizes=[40, 20, 20, 20, 20, 20, 20, 20]"
+  },
+  {
+   "n": 221,
+   "lb": 21,
+   "ub": 21,
+   "desc": "layered rho=2.0 sigma=2.0 J=9 c=40 resskip=0 sizes=[40, 20, 20, 20, 20, 20, 20, 20, 20, 20]"
+  },
+  {
+   "n": 84,
+   "lb": 13,
+   "ub": 13,
+   "desc": "layered rho=1.8 sigma=2.0 J=9 c=24 resskip=0 sizes=[24, 9, 9, 8, 7, 7, 5, 5, 5, 4]"
+  },
+  {
+   "n": 141,
+   "lb": 17,
+   "ub": 17,
+   "desc": "layered rho=2.0 sigma=2.0 J=5 c=40 resskip=0 sizes=[40, 20, 20, 20, 20, 20]"
+  },
+  {
+   "n": 109,
+   "lb": 15,
+   "ub": 15,
+   "desc": "layered rho=2.0 sigma=2.0 J=7 c=24 resskip=0 sizes=[24, 12, 12, 12, 12, 12, 12, 12]"
+  },
+  {
+   "n": 353,
+   "lb": 27,
+   "ub": 27,
+   "desc": "layered rho=2.0 sigma=2.0 J=9 c=64 resskip=0 sizes=[64, 32, 32, 32, 32, 32, 32, 32, 32, 32]"
+  },
+  {
+   "n": 289,
+   "lb": 25,
+   "ub": 25,
+   "desc": "layered rho=2.0 sigma=2.0 J=7 c=64 resskip=0 sizes=[64, 32, 32, 32, 32, 32, 32, 32]"
+  },
+  {
+   "n": 133,
+   "lb": 17,
+   "ub": 17,
+   "desc": "layered rho=2.0 sigma=2.0 J=9 c=24 resskip=0 sizes=[24, 12, 12, 12, 12, 12, 12, 12, 12, 12]"
+  },
+  {
+   "n": 101,
+   "lb": 15,
+   "ub": 15,
+   "desc": "layered rho=2.0 sigma=2.0 J=3 c=40 resskip=0 sizes=[40, 20, 20, 20]"
+  },
+  {
+   "n": 145,
+   "lb": 18,
+   "ub": 18,
+   "desc": "randlayer rho=2.0 J=10 c=24 dens=1.0 ep=[37888]"
+  },
+  {
+   "n": 145,
+   "lb": 18,
+   "ub": 18,
+   "desc": "randlayer rho=2.0 J=10 c=24 dens=1.0 ep=[37888]"
+  },
+  {
+   "n": 225,
+   "lb": 23,
+   "ub": 23,
+   "desc": "layered rho=2.0 sigma=2.0 J=5 c=64 resskip=0 sizes=[64, 32, 32, 32, 32, 32]"
+  },
+  {
+   "n": 81,
+   "lb": 14,
+   "ub": 14,
+   "desc": "randlayer rho=1.8 J=8 c=24 dens=1.0 ep=[68, 120, 216, 384, 704, 1280, 2304, 4096]"
+  },
+  {
+   "n": 146,
+   "lb": 19,
+   "ub": 19,
+   "desc": "randlayer rho=2.0 J=10 c=24 dens=1.0 ep=[37888]"
+  },
+  {
+   "n": 140,
+   "lb": 19,
+   "ub": 19,
+   "desc": "layered rho=1.8 sigma=2.0 J=9 c=40 resskip=0 sizes=[40, 16, 14, 13, 12, 10, 10, 9, 8, 7]"
+  },
+  {
+   "n": 125,
+   "lb": 18,
+   "ub": 18,
+   "desc": "layered rho=1.8 sigma=2.0 J=7 c=40 resskip=0 sizes=[40, 16, 14, 13, 12, 10, 10, 9]"
+  },
+  {
+   "n": 95,
+   "lb": 15,
+   "ub": 16,
+   "desc": "randlayer rho=1.8 J=6 c=32 dens=1.0 ep=[1728]"
+  },
+  {
+   "n": 83,
+   "lb": 15,
+   "ub": 15,
+   "desc": "dyadic-perlevel J=3 c=32"
+  },
+  {
+   "n": 106,
+   "lb": 17,
+   "ub": 17,
+   "desc": "layered rho=1.8 sigma=2.0 J=5 c=40 resskip=0 sizes=[40, 16, 14, 13, 12, 10]"
+  },
+  {
+   "n": 161,
+   "lb": 21,
+   "ub": 21,
+   "desc": "layered rho=2.0 sigma=2.0 J=3 c=64 resskip=0 sizes=[64, 32, 32, 32]"
+  },
+  {
+   "n": 92,
+   "lb": 16,
+   "ub": 16,
+   "desc": "randlayer rho=2.2 J=4 c=24 dens=1.0 ep=[832]"
+  },
+  {
+   "n": 100,
+   "lb": 17,
+   "ub": 17,
+   "desc": "dyadic-perlevel J=4 c=32"
+  },
+  {
+   "n": 123,
+   "lb": 19,
+   "ub": 19,
+   "desc": "dyadic-perlevel J=3 c=48"
+  },
+  {
+   "n": 98,
+   "lb": 17,
+   "ub": 17,
+   "desc": "dyadic-perlevel J=2 c=48"
+  },
+  {
+   "n": 148,
+   "lb": 21,
+   "ub": 21,
+   "desc": "dyadic-perlevel J=4 c=48"
+  },
+  {
+   "n": 84,
+   "lb": 16,
+   "ub": 16,
+   "desc": "layered rho=1.8 sigma=2.0 J=3 c=40 resskip=0 sizes=[40, 16, 14, 13]"
+  },
+  {
+   "n": 173,
+   "lb": 23,
+   "ub": 23,
+   "desc": "dyadic-perlevel J=5 c=48"
+  },
+  {
+   "n": 221,
+   "lb": 26,
+   "ub": 26,
+   "desc": "layered rho=1.8 sigma=2.0 J=9 c=64 resskip=0 sizes=[64, 25, 23, 21, 19, 16, 16, 13, 12, 11]"
+  },
+  {
+   "n": 117,
+   "lb": 19,
+   "ub": 19,
+   "desc": "dyadic-perlevel J=5 c=32"
+  },
+  {
+   "n": 169,
+   "lb": 23,
+   "ub": 23,
+   "desc": "layered rho=1.8 sigma=2.0 J=5 c=64 resskip=0 sizes=[64, 25, 23, 21, 19, 16]"
+  },
+  {
+   "n": 198,
+   "lb": 25,
+   "ub": 25,
+   "desc": "layered rho=1.8 sigma=2.0 J=7 c=64 resskip=0 sizes=[64, 25, 23, 21, 19, 16, 16, 13]"
+  },
+  {
+   "n": 198,
+   "lb": 25,
+   "ub": 25,
+   "desc": "dyadic-perlevel J=6 c=48"
+  },
+  {
+   "n": 102,
+   "lb": 18,
+   "ub": 18,
+   "desc": "layered rho=1.8 sigma=2.0 J=7 c=40 resskip=1 sizes=[40, 12, 11, 9, 9, 7, 7, 6]"
+  },
+  {
+   "n": 229,
+   "lb": 27,
+   "ub": 27,
+   "desc": "dyadic-perlevel J=5 c=64"
+  },
+  {
+   "n": 196,
+   "lb": 25,
+   "ub": 25,
+   "desc": "dyadic-perlevel J=4 c=64"
+  },
+  {
+   "n": 113,
+   "lb": 19,
+   "ub": 19,
+   "desc": "layered rho=1.8 sigma=2.0 J=9 c=40 resskip=1 sizes=[40, 12, 11, 9, 9, 7, 7, 6, 6, 5]"
+  },
+  {
+   "n": 262,
+   "lb": 29,
+   "ub": 29,
+   "desc": "dyadic-perlevel J=6 c=64"
+  },
+  {
+   "n": 163,
+   "lb": 23,
+   "ub": 23,
+   "desc": "dyadic-perlevel J=3 c=64"
+  },
+  {
+   "n": 89,
+   "lb": 17,
+   "ub": 17,
+   "desc": "dyadic-perlevel J=5 c=24"
+  },
+  {
+   "n": 176,
+   "lb": 24,
+   "ub": 24,
+   "desc": "layered rho=2.0 sigma=2.0 J=9 c=40 resskip=1 sizes=[40, 15, 15, 15, 15, 15, 15, 15, 15, 15]"
+  },
+  {
+   "n": 88,
+   "lb": 17,
+   "ub": 17,
+   "desc": "layered rho=2.0 sigma=2.0 J=7 c=24 resskip=1 sizes=[24, 9, 9, 9, 9, 9, 9, 9]"
+  },
+  {
+   "n": 134,
+   "lb": 21,
+   "ub": 21,
+   "desc": "dyadic-perlevel J=6 c=32"
+  },
+  {
+   "n": 146,
+   "lb": 22,
+   "ub": 22,
+   "desc": "layered rho=2.0 sigma=2.0 J=7 c=40 resskip=1 sizes=[40, 15, 15, 15, 15, 15, 15, 15]"
+  },
+  {
+   "n": 328,
+   "lb": 33,
+   "ub": 33,
+   "desc": "dyadic-perlevel J=8 c=64"
+  },
+  {
+   "n": 326,
+   "lb": 33,
+   "ub": 33,
+   "desc": "dyadic-perlevel J=6 c=80"
+  },
+  {
+   "n": 408,
+   "lb": 37,
+   "ub": 37,
+   "desc": "dyadic-perlevel J=8 c=80"
+  },
+  {
+   "n": 285,
+   "lb": 31,
+   "ub": 31,
+   "desc": "dyadic-perlevel J=5 c=80"
+  },
+  {
+   "n": 248,
+   "lb": 29,
+   "ub": 29,
+   "desc": "dyadic-perlevel J=8 c=48"
+  },
+  {
+   "n": 130,
+   "lb": 21,
+   "ub": 21,
+   "desc": "dyadic-perlevel J=2 c=64"
+  },
+  {
+   "n": 106,
+   "lb": 19,
+   "ub": 19,
+   "desc": "layered rho=2.0 sigma=2.0 J=9 c=24 resskip=1 sizes=[24, 9, 9, 9, 9, 9, 9, 9, 9, 9]"
+  },
+  {
+   "n": 244,
+   "lb": 29,
+   "ub": 29,
+   "desc": "dyadic-perlevel J=4 c=80"
+  },
+  {
+   "n": 116,
+   "lb": 20,
+   "ub": 20,
+   "desc": "layered rho=2.0 sigma=2.0 J=5 c=40 resskip=1 sizes=[40, 15, 15, 15, 15, 15]"
+  },
+  {
+   "n": 92,
+   "lb": 18,
+   "ub": 18,
+   "desc": "layered rho=1.6 sigma=2.0 J=9 c=40 resskip=0 sizes=[40, 12, 9, 8, 6, 5, 4, 3, 2, 2]"
+  },
+  {
+   "n": 102,
+   "lb": 19,
+   "ub": 19,
+   "desc": "dyadic-perlevel J=6 c=24"
+  },
+  {
+   "n": 81,
+   "lb": 17,
+   "ub": 17,
+   "desc": "layered rho=1.6 sigma=2.0 J=5 c=40 resskip=0 sizes=[40, 12, 9, 8, 6, 5]"
+  },
+  {
+   "n": 203,
+   "lb": 27,
+   "ub": 27,
+   "desc": "dyadic-perlevel J=3 c=80"
+  },
+  {
+   "n": 134,
+   "lb": 22,
+   "ub": 22,
+   "desc": "layered rho=1.8 sigma=2.0 J=3 c=64 resskip=0 sizes=[64, 25, 23, 21]"
+  },
+  {
+   "n": 89,
+   "lb": 18,
+   "ub": 18,
+   "desc": "layered rho=1.8 sigma=2.0 J=5 c=40 resskip=1 sizes=[40, 12, 11, 9, 9, 7]"
+  },
+  {
+   "n": 281,
+   "lb": 32,
+   "ub": 32,
+   "desc": "layered rho=2.0 sigma=2.0 J=9 c=64 resskip=1 sizes=[64, 24, 24, 24, 24, 24, 24, 24, 24, 24]"
+  }
+ ],
+ "exact_finalists": [
+  {
+   "n": 101,
+   "desc": "layered rho=2.0 sigma=2.0 J=3 c=40 resskip=0 sizes=[40, 20, 20, 20]",
+   "screen_lb": 15,
+   "screen_ub": 15,
+   "exact_M": 15,
+   "status": "EXACT-lb=ub",
+   "lb": 15,
+   "ub": 15,
+   "time": 0.0
+  },
+  {
+   "n": 109,
+   "desc": "layered rho=2.0 sigma=2.0 J=7 c=24 resskip=0 sizes=[24, 12, 12, 12, 12, 12, 12, 12]",
+   "screen_lb": 15,
+   "screen_ub": 15,
+   "exact_M": 15,
+   "status": "EXACT-lb=ub",
+   "lb": 15,
+   "ub": 15,
+   "time": 0.0
+  },
+  {
+   "n": 92,
+   "desc": "randlayer rho=2.2 J=4 c=24 dens=1.0 ep=[832]",
+   "screen_lb": 16,
+   "screen_ub": 16,
+   "exact_M": 16,
+   "status": "EXACT-lb=ub",
+   "lb": 16,
+   "ub": 16,
+   "time": 0.0
+  },
+  {
+   "n": 95,
+   "desc": "randlayer rho=1.8 J=6 c=32 dens=1.0 ep=[1728]",
+   "screen_lb": 15,
+   "screen_ub": 16,
+   "exact_M": 15,
+   "status": "EXACT-CPSAT-OPTIMAL",
+   "lb": 15,
+   "ub": 16,
+   "time": 4.4
+  },
+  {
+   "n": 181,
+   "desc": "layered rho=2.0 sigma=2.0 J=7 c=40 resskip=0 sizes=[40, 20, 20, 20, 20, 20, 20, 20]",
+   "screen_lb": 19,
+   "screen_ub": 19,
+   "exact_M": 19,
+   "status": "EXACT-lb=ub",
+   "lb": 19,
+   "ub": 19,
+   "time": 0.0
+  },
+  {
+   "n": 198,
+   "desc": "layered rho=1.8 sigma=2.0 J=7 c=64 resskip=0 sizes=[64, 25, 23, 21, 19, 16, 16, 13]",
+   "screen_lb": 25,
+   "screen_ub": 25,
+   "exact_M": 25,
+   "status": "EXACT-lb=ub",
+   "lb": 25,
+   "ub": 25,
+   "time": 0.0
+  },
+  {
+   "n": 196,
+   "desc": "dyadic-perlevel J=4 c=64",
+   "screen_lb": 25,
+   "screen_ub": 25,
+   "exact_M": 25,
+   "status": "EXACT-lb=ub",
+   "lb": 25,
+   "ub": 25,
+   "time": 0.0
+  },
+  {
+   "n": 408,
+   "desc": "dyadic-perlevel J=8 c=80",
+   "screen_lb": 37,
+   "screen_ub": 37,
+   "exact_M": 37,
+   "status": "EXACT-lb=ub",
+   "lb": 37,
+   "ub": 37,
+   "time": 0.1
+  },
+  {
+   "n": 374,
+   "desc": "layered rho=2.5 sigma=2.0 J=9 c=24 resskip=1 sizes=[24, 14, 16, 21, 27, 33, 41, 52, 64, 81]",
+   "screen_lb": 57,
+   "screen_ub": 57,
+   "exact_M": 57,
+   "status": "EXACT-lb=ub",
+   "lb": 57,
+   "ub": 57,
+   "time": 0.1
+  },
+  {
+   "n": 360,
+   "desc": "layered rho=2.5 sigma=2.0 J=5 c=64 resskip=1 sizes=[64, 36, 45, 56, 71, 87]",
+   "screen_lb": 58,
+   "screen_ub": 58,
+   "exact_M": 58,
+   "status": "EXACT-lb=ub",
+   "lb": 58,
+   "ub": 58,
+   "time": 0.1
+  },
+  {
+   "n": 380,
+   "desc": "layered rho=2.5 sigma=2.0 J=7 c=40 resskip=1 sizes=[40, 23, 28, 35, 43, 56, 68, 86]",
+   "screen_lb": 58,
+   "screen_ub": 58,
+   "exact_M": 58,
+   "status": "EXACT-lb=ub",
+   "lb": 58,
+   "ub": 58,
+   "time": 0.1
+  },
+  {
+   "n": 84,
+   "desc": "layered rho=1.8 sigma=2.0 J=9 c=24 resskip=0 sizes=[24, 9, 9, 8, 7, 7, 5, 5, 5, 4]",
+   "screen_lb": 13,
+   "screen_ub": 13,
+   "exact_M": 13,
+   "status": "EXACT-lb=ub",
+   "lb": 13,
+   "ub": 13,
+   "time": 0.0
+  },
+  {
+   "n": 85,
+   "desc": "layered rho=2.0 sigma=2.0 J=5 c=24 resskip=0 sizes=[24, 12, 12, 12, 12, 12]",
+   "screen_lb": 13,
+   "screen_ub": 13,
+   "exact_M": 13,
+   "status": "EXACT-lb=ub",
+   "lb": 13,
+   "ub": 13,
+   "time": 0.0
+  },
+  {
+   "n": 81,
+   "desc": "randlayer rho=1.8 J=8 c=24 dens=1.0 ep=[68, 120, 216, 384, 704, 1280, 2304, 4096]",
+   "screen_lb": 14,
+   "screen_ub": 14,
+   "exact_M": 14,
+   "status": "EXACT-lb=ub",
+   "lb": 14,
+   "ub": 14,
+   "time": 0.0
+  }
+ ],
+ "n_screened": 392
+}
