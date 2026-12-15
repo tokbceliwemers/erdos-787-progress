@@ -20,7 +20,8 @@ def build(c, rho, Kstop=48):
         j+=1; step=2**j
         Ej=int(round((rho**j)*c/step))*step
         if Ej<=Eprev: Ej=Eprev+step
-        Sj=[x for x in range(Eprev+1,Ej+1) if x%step==0]
+        first=((Eprev//step)+1)*step
+        Sj=list(range(first,Ej+1,step))
         if not Sj: break
         levels.append(Sj); Es.append(Ej); Eprev=Ej
         if Ej/step <= Kstop: break
@@ -72,7 +73,11 @@ def main():
         # greedy LB only if n<=4000 (O(n^2) masks)
         lb=None; wit=None
         if n<=4000:
-            lb,wit,ubc,adj=lb_ub(A,trials=8,seed=5)
+            from alpha_fast import build_masks, greedy_lb
+            import random as _r
+            adj=build_masks(A)
+            lb,wit=greedy_lb(adj,A,_r.Random(5),random_trials=6)
+            ubc=None
         rec={"c":c,"rho":rho,"J":J,"n":n,"Es_last":Es[-1],"LJ":LJ,
              "level_sizes":[len(x) for x in levels],
              "partition_blocks":len(blocks),"clique_ok":ok,

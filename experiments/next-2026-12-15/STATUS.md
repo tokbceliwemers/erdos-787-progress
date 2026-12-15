@@ -93,3 +93,13 @@ improved; the main problem (asymptotic order of g) remains open.**
 4. G1′′ α upper bound or impossibility (multiscale tile proof).
 5. Larger-n computation only with new solver ideas (CEGIS at k−1 timed out
    uniformly; POS staircase theory check via Track 5 barriers).
+
+## Round 3 addendum (2026-12-15)
+
+- **R3-A Integration:** ChangGeneral (Theorem A) and W1 (Motzkin-Straus) integrated as Sub570ChangGeneral/Sub571W1, registered, built, selected-verify PASS; main @ a6f236e (pre-addendum).
+- **R3-B ML3-extract':** REFUTED as stated (k-AP union family, modulo quoted PNT); ML3 two-AP formula corrected (B_s ~ n+2sA, not 2n+2sA). ML3-min still open; gap = simultaneous multi-modulus capacity / chain history.
+- **R3-C Pivot:** blocked at averaged pinned Lemma M (pointwise false, spike rows); PIVOT' exponent k^2/d sharp (spike), d>=2 necessary; conditional E->9 floor. Downstream tolerance proved (m_min unchanged).
+- **R3-D G1'':** literal candidate impossible (proved); improved candidate open at Lemma TOP (top-density per dyadic tile); retention not refuted.
+- **R3-E POS theory:** staircase M=ceil(t/2)+3 proved for 1-endpoint family; dyadic levels beat it (n=400: 30<70); ****M_pos(n)=O(sqrt(n)) proved**** upper bound, Theta(sqrt(n)) conjectured (lower bound open); rho<2 dyadic refuted (mod-4 obstruction).
+
+Smallest remaining inputs: ML3-extract' successor (simultaneous multi-modulus), averaged pinned Lemma M (pivot), Lemma TOP (G1''), dyadic exact M formula + Omega(sqrt(n)) positive lower bound, W2/W3 formalization. No unrestricted bound improved; main problem remains open.

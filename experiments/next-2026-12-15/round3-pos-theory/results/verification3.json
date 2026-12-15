@@ -1,0 +1,69 @@
+[
+ {
+  "label": "baseline_n48_c31t16",
+  "n": 48,
+  "claimed_M": 11,
+  "method": "cpsat",
+  "fresh_cpsat_val": 11,
+  "fresh_cpsat_status": "OPTIMAL",
+  "witness_valid": true,
+  "PASS": true,
+  "time_s": 0.0
+ },
+ {
+  "label": "baseline_n64_c35t28L138",
+  "n": 64,
+  "claimed_M": 14,
+  "method": "cpsat",
+  "fresh_cpsat_val": 14,
+  "fresh_cpsat_status": "OPTIMAL",
+  "witness_valid": true,
+  "PASS": true,
+  "time_s": 0.0
+ },
+ {
+  "label": "dyadic2_n64_c31",
+  "n": 64,
+  "claimed_M": 12,
+  "method": "cpsat",
+  "fresh_cpsat_val": 12,
+  "fresh_cpsat_status": "OPTIMAL",
+  "witness_valid": true,
+  "PASS": true,
+  "time_s": 0.0
+ },
+ {
+  "label": "dyadicJ3_n100_c39",
+  "n": 100,
+  "claimed_M": 15,
+  "method": "cpsat",
+  "fresh_cpsat_val": 15,
+  "fresh_cpsat_status": "OPTIMAL",
+  "witness_valid": true,
+  "PASS": true,
+  "time_s": 0.0
+ },
+ {
+  "label": "dyadicJ8_n200_c39",
+  "n": 200,
+  "claimed_M": 20,
+  "method": "cpsat",
+  "fresh_cpsat_val": 20,
+  "fresh_cpsat_status": "OPTIMAL",
+  "witness_valid": true,
+  "PASS": true,
+  "time_s": 0.1
+ },
+ {
+  "label": "dyadicJ8_n400_c79",
+  "n": 400,
+  "claimed_M": 30,
+  "method": "coloring",
+  "fresh_coloring_ub": 38,
+  "fresh_cpsat_val": 30,
+  "fresh_cpsat_status": "OPTIMAL",
+  "witness_valid": true,
+  "PASS": true,
+  "time_s": 0.2
+ }
+]
