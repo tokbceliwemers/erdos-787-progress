@@ -1,0 +1,142 @@
+[
+ {
+  "name": "Zrand20_L800_repro",
+  "n": 220,
+  "t_bands": [
+   20,
+   200
+  ],
+  "lb": 68,
+  "asc": 56,
+  "desc": 58,
+  "local": 68,
+  "clique_ub_greedy": 115,
+  "cpsat_status": "FEASIBLE",
+  "cpsat_alpha": 72,
+  "cpsat_bound": 78.0,
+  "max_t_over_alpha_interval": [
+   2.5641025641025643,
+   2.9411764705882355
+  ]
+ },
+ {
+  "name": "Zrand50_L800_repro",
+  "n": 250,
+  "t_bands": [
+   51,
+   199
+  ],
+  "lb": 65,
+  "asc": 55,
+  "desc": 61,
+  "local": 65,
+  "clique_ub_greedy": 117,
+  "cpsat_status": "FEASIBLE",
+  "cpsat_alpha": 71,
+  "cpsat_bound": 82.0,
+  "max_t_over_alpha_interval": [
+   2.426829268292683,
+   3.0615384615384613
+  ]
+ },
+ {
+  "name": "Zrand100_L800_repro",
+  "n": 300,
+  "t_bands": [
+   100,
+   200
+  ],
+  "lb": 104,
+  "asc": 64,
+  "desc": 104,
+  "local": 104,
+  "clique_ub_greedy": 126,
+  "cpsat_status": "OPTIMAL",
+  "cpsat_alpha": 105,
+  "cpsat_bound": 105.0,
+  "max_t_over_alpha_interval": [
+   1.9047619047619047,
+   1.9230769230769231
+  ]
+ },
+ {
+  "name": "Zrand32_L2000_seed21",
+  "n": 532,
+  "t_bands": [
+   39,
+   493
+  ],
+  "lb": 125,
+  "asc": 104,
+  "desc": 103,
+  "local": 125,
+  "clique_ub_greedy": 261,
+  "cpsat_status": "FEASIBLE",
+  "cpsat_alpha": 143,
+  "cpsat_bound": 197.0,
+  "max_t_over_alpha_interval": [
+   2.50253807106599,
+   3.944
+  ]
+ },
+ {
+  "name": "Zrand50_L2000_seed22",
+  "n": 550,
+  "t_bands": [
+   50,
+   500
+  ],
+  "lb": 113,
+  "asc": 99,
+  "desc": 98,
+  "local": 113,
+  "clique_ub_greedy": 254,
+  "cpsat_status": "FEASIBLE",
+  "cpsat_alpha": 127,
+  "cpsat_bound": 199.0,
+  "max_t_over_alpha_interval": [
+   2.512562814070352,
+   4.424778761061947
+  ]
+ },
+ {
+  "name": "Zrand50_L4000_seed23",
+  "n": 1050,
+  "t_bands": [
+   56,
+   994
+  ],
+  "lb": 187,
+  "asc": 141,
+  "desc": 165,
+  "local": 187,
+  "clique_ub_greedy": 499,
+  "cpsat_status": "FEASIBLE",
+  "cpsat_alpha": 209,
+  "cpsat_bound": 367.0,
+  "max_t_over_alpha_interval": [
+   2.7084468664850134,
+   5.315508021390374
+  ]
+ },
+ {
+  "name": "Zrand100_L4000_seed24",
+  "n": 1100,
+  "t_bands": [
+   103,
+   997
+  ],
+  "lb": 167,
+  "asc": 133,
+  "desc": 154,
+  "local": 167,
+  "clique_ub_greedy": 465,
+  "cpsat_status": "FEASIBLE",
+  "cpsat_alpha": 175,
+  "cpsat_bound": 358.0,
+  "max_t_over_alpha_interval": [
+   2.7849162011173183,
+   5.970059880239521
+  ]
+ }
+]

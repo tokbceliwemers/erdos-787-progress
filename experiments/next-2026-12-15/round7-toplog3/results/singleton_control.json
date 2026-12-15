@@ -1,0 +1,29 @@
+[
+ {
+  "N": 16,
+  "B=|C|/2": 8,
+  "singleton_sigma": 15,
+  "mu_count": 1,
+  "verified_alpha_singleton": 8,
+  "verify_status": "OPTIMAL",
+  "note": "mu=1 optimal: alpha=N/2<=B and mu>=1 since B<N (any Y empty gives alpha=N>B)"
+ },
+ {
+  "N": 32,
+  "B=|C|/2": 16,
+  "singleton_sigma": 31,
+  "mu_count": 1,
+  "verified_alpha_singleton": 16,
+  "verify_status": "OPTIMAL",
+  "note": "mu=1 optimal: alpha=N/2<=B and mu>=1 since B<N (any Y empty gives alpha=N>B)"
+ },
+ {
+  "N": 64,
+  "B=|C|/2": 32,
+  "singleton_sigma": 63,
+  "mu_count": 1,
+  "verified_alpha_singleton": 32,
+  "verify_status": "OPTIMAL",
+  "note": "mu=1 optimal: alpha=N/2<=B and mu>=1 since B<N (any Y empty gives alpha=N>B)"
+ }
+]

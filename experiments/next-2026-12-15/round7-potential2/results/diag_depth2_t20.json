@@ -1,0 +1,12 @@
+{
+ "name": "layered_depth2_t20",
+ "n": 7876,
+ "edges": 21186,
+ "k_desc": 60,
+ "asc": 7704,
+ "cpsat_status": "OPTIMAL",
+ "cpsat_alpha": 7711,
+ "cpsat_bound": 7711.0,
+ "alpha_over_n": 0.979050279329609,
+ "alpha_over_sqrtn": 86.88760961098316
+}
